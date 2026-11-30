@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261130025438",
-  "updatedAt": "2026-11-30T02:54:38.040103+00:00",
+  "version": "20261130032915",
+  "updatedAt": "2026-11-30T03:29:15.763459+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -4354,8 +4354,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.btn_bx",
-          "a.ico_qq"
+          "a.ico_qq",
+          "a.btn_bx"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -5059,8 +5059,8 @@
           "a",
           "a.flex",
           "a.flex-1",
-          "*.py-2 a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.py-2 a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -8545,8 +8545,8 @@
         "detailChapterSelectors": [
           "a.flex",
           "a.ml-rose-btn",
-          "*.grid a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.grid a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -10655,8 +10655,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.chapter-item a[href]",
-          "*.social-links a[href]"
+          "*.social-links a[href]",
+          "*.chapter-item a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -11138,7 +11138,28 @@
           "f4601c9e0bd7fd46"
         ],
         "replayWorkCount": 30,
-        "failures": [],
+        "failures": [
+          {
+            "workId": "e9a74dba990022eb",
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://aquarium-comic.com/chapter/194/%E7%95%AA%E5%A4%962"
+          },
+          {
+            "workId": "eb0ee3a512fece6c",
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://aquarium-comic.com/comic/51"
+          },
+          {
+            "workId": "018c5a4eca726156",
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://aquarium-comic.com/comic/345"
+          },
+          {
+            "workId": "46179cce40d2cf9e",
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://aquarium-comic.com/comic/257"
+          },
+          {
+            "workId": "7936ab92ee7f7caf",
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://aquarium-comic.com/comic/196"
+          }
+        ],
         "status": "rejected"
       },
       {
