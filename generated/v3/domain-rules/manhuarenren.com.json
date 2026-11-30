@@ -1,0 +1,30 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "manhuarenren_com",
+  "domain": "manhuarenren.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "* a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "2d244ba935105b86",
+    "4bbf03a80f8e0cfc"
+  ],
+  "replayWorkCount": 2,
+  "failures": [],
+  "status": "rejected"
+}

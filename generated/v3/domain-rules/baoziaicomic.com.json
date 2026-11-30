@@ -1,0 +1,31 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "baoziaicomic_com",
+  "domain": "baoziaicomic.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "de484ba3a4c76304"
+  ],
+  "replayWorkCount": 1,
+  "failures": [
+    {
+      "workId": "de484ba3a4c76304",
+      "reason": "HTTPError: 404 Client Error: Server Error for url: https://www.baoziaicomic.com/comic/831882025369669/%E8%A7%A3%E5%89%96%E6%80%AA%E5%85%BD"
+    }
+  ],
+  "status": "rejected"
+}

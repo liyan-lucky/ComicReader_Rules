@@ -1,0 +1,33 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "miaoerks_com",
+  "domain": "miaoerks.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "*.grid a[href]",
+    "a.text-blue-600"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img",
+    "* img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "ebe16983b69e9c41",
+    "83d611c29228c8a9"
+  ],
+  "replayWorkCount": 2,
+  "failures": [],
+  "status": "verified"
+}

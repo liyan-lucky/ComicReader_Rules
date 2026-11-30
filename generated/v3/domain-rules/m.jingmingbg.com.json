@@ -1,0 +1,35 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "m_jingmingbg_com",
+  "domain": "m.jingmingbg.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "a.flex-1",
+    "* a[href]",
+    "*.article-buttom a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img.lazy-img",
+    "*.hide-scrollbars img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "d688bc254f8db2ac",
+    "e6363f4a1c9a16ec"
+  ],
+  "replayWorkCount": 2,
+  "failures": [],
+  "status": "verified"
+}
