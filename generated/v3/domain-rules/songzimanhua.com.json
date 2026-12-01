@@ -6,9 +6,18 @@
     "zh-Hans"
   ],
   "policyVersion": "readability-v5",
-  "detailChapterSelectors": [],
+  "detailChapterSelectors": [
+    "a",
+    "a.btn",
+    "* a[href]",
+    "a.chapter-collapsed",
+    "*.detail-actions a[href]"
+  ],
   "detailUrlAttribute": "href",
-  "readerImageSelectors": [],
+  "readerImageSelectors": [
+    "img.reader-page-image",
+    "*.reader-page-img img"
+  ],
   "readerImageAttributes": [
     "data-original",
     "data-src",
@@ -21,11 +30,6 @@
     "1e2354e038357d44"
   ],
   "replayWorkCount": 1,
-  "failures": [
-    {
-      "workId": "1e2354e038357d44",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='songzimanhua.com', port=443): Max retries exceeded with url: /book/15632/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='songzimanhua.com', port=443) at 0x70ed5e4bb1d0>, 'Connection to songzimanhua.com timed out. (connect timeout=15)'))"
-    }
-  ],
-  "status": "rejected"
+  "failures": [],
+  "status": "verified"
 }
