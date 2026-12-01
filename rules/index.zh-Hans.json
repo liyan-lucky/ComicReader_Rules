@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261201210734",
-  "updatedAt": "2026-12-01T21:07:34.967563+00:00",
+  "version": "20261201213655",
+  "updatedAt": "2026-12-01T21:36:55.644274+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -219,8 +219,8 @@
           "a",
           "a.bds_sqq",
           "* a[href]",
-          "a.bds_tsina",
-          "a.bds_qzone"
+          "a.bds_qzone",
+          "a.bds_tsina"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -4354,8 +4354,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.ico_qq",
-          "a.btn_bx"
+          "a.btn_bx",
+          "a.ico_qq"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -8545,8 +8545,8 @@
         "detailChapterSelectors": [
           "a.flex",
           "a.ml-rose-btn",
-          "*.grid a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.grid a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -11199,11 +11199,11 @@
         "failures": [
           {
             "workId": "7d5fc8c81bebdf60",
-            "reason": "HTTPError: 404 Client Error: Not Found for url: https://cmanhua.com/comic/kuaichuannvpeilengjingdian"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='cmanhua.com', port=443): Read timed out. (read timeout=15)"
           },
           {
             "workId": "a24192be50ac570e",
-            "reason": "HTTPError: 404 Client Error: Not Found for url: https://cmanhua.com/comic/kuaichuannvpeilengjingdian"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='cmanhua.com', port=443): Read timed out. (read timeout=15)"
           }
         ],
         "status": "rejected"
