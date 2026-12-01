@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261201111902",
-  "updatedAt": "2026-12-01T11:19:02.107344+00:00",
+  "version": "20261201115132",
+  "updatedAt": "2026-12-01T11:51:32.376632+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -217,10 +217,10 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a",
-          "a.bds_sqq",
           "* a[href]",
-          "a.bds_qzone",
-          "a.bds_tsina"
+          "a.bds_sqq",
+          "a.bds_tsina",
+          "a.bds_qzone"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -2496,8 +2496,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.btn_bx",
-          "a.ico_qq"
+          "a.ico_qq",
+          "a.btn_bx"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -4354,8 +4354,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.ico_qq",
-          "a.btn_bx"
+          "a.btn_bx",
+          "a.ico_qq"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -5059,15 +5059,15 @@
           "a",
           "a.flex",
           "a.flex-1",
-          "*.py-2 a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.py-2 a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
           "* img",
           "img.h-auto",
-          "*.w-full img",
-          "img.lazyload"
+          "img.lazyload",
+          "*.w-full img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -8545,8 +8545,8 @@
         "detailChapterSelectors": [
           "a.flex",
           "a.ml-rose-btn",
-          "*.flex a[href]",
-          "*.grid a[href]"
+          "*.grid a[href]",
+          "*.flex a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -10655,8 +10655,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.chapter-item a[href]",
-          "*.social-links a[href]"
+          "*.social-links a[href]",
+          "*.chapter-item a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -11340,7 +11340,13 @@
           "zh-Hans"
         ],
         "policyVersion": "readability-v5",
-        "detailChapterSelectors": [],
+        "detailChapterSelectors": [
+          "a",
+          "a.btn",
+          "* a[href]",
+          "a.mobile-primary-btn",
+          "*.hero-actions a[href]"
+        ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
         "readerImageAttributes": [
@@ -11436,336 +11442,7 @@
           "5ab3716ae33cd036"
         ],
         "replayWorkCount": 82,
-        "failures": [
-          {
-            "workId": "19e4e5372592ae8c",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18981"
-          },
-          {
-            "workId": "1b692dbde0ff7630",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20431"
-          },
-          {
-            "workId": "33ea212cee8f904a",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31623"
-          },
-          {
-            "workId": "35b5d50b759281d3",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32072"
-          },
-          {
-            "workId": "66c5383cf77fcfe2",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29342"
-          },
-          {
-            "workId": "6badd7a97280cafa",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18401"
-          },
-          {
-            "workId": "70167161e82e3331",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28580"
-          },
-          {
-            "workId": "7b08f687ec33bac6",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31225"
-          },
-          {
-            "workId": "7e9c787cfe72be4b",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=34048"
-          },
-          {
-            "workId": "8806c47a6747b9a4",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23137"
-          },
-          {
-            "workId": "89d3a9196a016b94",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31322"
-          },
-          {
-            "workId": "8ba2fd1b3d5ed9f4",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30980"
-          },
-          {
-            "workId": "937f3f57a2ab4f30",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18857"
-          },
-          {
-            "workId": "9a4132f4c26dc79a",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18053"
-          },
-          {
-            "workId": "9e85002eccc8df68",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22537"
-          },
-          {
-            "workId": "a2778e5d9f116357",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28967"
-          },
-          {
-            "workId": "a667813e3c8a5e6d",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=37323"
-          },
-          {
-            "workId": "af35c6adc1f57e17",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32456"
-          },
-          {
-            "workId": "b588f23aebf23cac",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29096"
-          },
-          {
-            "workId": "c9ebc4c033da6123",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28822"
-          },
-          {
-            "workId": "cb72a1714322cd9c",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=35352"
-          },
-          {
-            "workId": "e4702d54dc4c4acb",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28518"
-          },
-          {
-            "workId": "f1904095b83264be",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18241"
-          },
-          {
-            "workId": "2f39c4264c0f86de",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17826"
-          },
-          {
-            "workId": "4ef51d5dc2cc1e8b",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32466"
-          },
-          {
-            "workId": "d88421ad167edd25",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30076"
-          },
-          {
-            "workId": "eff32cc4ff2cd42d",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28857"
-          },
-          {
-            "workId": "04eafbaf130f2d37",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14649"
-          },
-          {
-            "workId": "0b0934c873019d7a",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14857"
-          },
-          {
-            "workId": "0ee6e655e55661b8",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29422"
-          },
-          {
-            "workId": "220e65c077fdda6e",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22031"
-          },
-          {
-            "workId": "2fab0a727dbedf71",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31460"
-          },
-          {
-            "workId": "30436123a009fbe1",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21469"
-          },
-          {
-            "workId": "393a303f35d02b0e",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25342"
-          },
-          {
-            "workId": "da4fbff861b4f801",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=16765"
-          },
-          {
-            "workId": "6e11bf056589cb92",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=12862"
-          },
-          {
-            "workId": "9f6cfeb31d8eb910",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20528"
-          },
-          {
-            "workId": "09f0f6a176217276",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23485"
-          },
-          {
-            "workId": "12d5933804bfcc85",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21249"
-          },
-          {
-            "workId": "162cd73fcf9589e9",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18702"
-          },
-          {
-            "workId": "1a8d2994649915d3",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28990"
-          },
-          {
-            "workId": "2a1e0ae63f37acb9",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29084"
-          },
-          {
-            "workId": "630e761a7260f135",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24183"
-          },
-          {
-            "workId": "7a4d0ea13031e784",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23398"
-          },
-          {
-            "workId": "7d763be408edaf72",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30553"
-          },
-          {
-            "workId": "7e9e98abea31f2af",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23364"
-          },
-          {
-            "workId": "846f318fe047ed35",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28652"
-          },
-          {
-            "workId": "99796800acc7bfb7",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18019"
-          },
-          {
-            "workId": "a66b0c7315570d9d",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30407"
-          },
-          {
-            "workId": "aabf67a77dcc027a",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20185"
-          },
-          {
-            "workId": "adba61019be0c122",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17824"
-          },
-          {
-            "workId": "d70e80502362d52d",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20110"
-          },
-          {
-            "workId": "e3e445b10adc1be7",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=13845"
-          },
-          {
-            "workId": "f7fe91c19d103aa7",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24631"
-          },
-          {
-            "workId": "fbdaf57b2dc8942f",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14544"
-          },
-          {
-            "workId": "0fdf24524fbfbfa1",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23137"
-          },
-          {
-            "workId": "2644575ca1013084",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=12306"
-          },
-          {
-            "workId": "27be24ce16496300",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=19533"
-          },
-          {
-            "workId": "7c1f4685a6c0f8e8",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21196"
-          },
-          {
-            "workId": "93f55a4e8e423a11",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30582"
-          },
-          {
-            "workId": "a6257dbf6f4c34d7",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24275"
-          },
-          {
-            "workId": "af84afa5c21dcb2e",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25517"
-          },
-          {
-            "workId": "ba556120fe1fd8e0",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23330"
-          },
-          {
-            "workId": "e4fc49f0d5293e41",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20110"
-          },
-          {
-            "workId": "ea9e048cd6a2b853",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25575"
-          },
-          {
-            "workId": "1b08126b1c22fd47",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29422"
-          },
-          {
-            "workId": "59b49ee283ab6d17",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30914"
-          },
-          {
-            "workId": "6f268dc1ef80eeba",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25517"
-          },
-          {
-            "workId": "a994329fade274ac",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30980"
-          },
-          {
-            "workId": "ac0dbcc0511ac71e",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17065"
-          },
-          {
-            "workId": "b45c84733fe4cd75",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29220"
-          },
-          {
-            "workId": "e436158347a5d98f",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30553"
-          },
-          {
-            "workId": "f2a4c6b5521c9fc8",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31343"
-          },
-          {
-            "workId": "76662ed8eab9f3cc",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29860"
-          },
-          {
-            "workId": "dcbabb6e10824fdf",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29074"
-          },
-          {
-            "workId": "df57ec18d85847c3",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32772"
-          },
-          {
-            "workId": "3d80b2d6cdd3cac1",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25119"
-          },
-          {
-            "workId": "5936231a29304a15",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22643"
-          },
-          {
-            "workId": "5a07a1405059692b",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=19321"
-          },
-          {
-            "workId": "7834444774f4c689",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31481"
-          },
-          {
-            "workId": "b986ba6ec6bd4b57",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=11078"
-          },
-          {
-            "workId": "5ab3716ae33cd036",
-            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32772"
-          }
-        ],
+        "failures": [],
         "status": "rejected"
       },
       {
@@ -11778,8 +11455,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a",
-          "*.item a[href]",
           "a.chapter-name",
+          "*.item a[href]",
           "*.flex-1 a[href]"
         ],
         "detailUrlAttribute": "href",
@@ -11871,8 +11548,12 @@
         "replayWorkCount": 15,
         "failures": [
           {
+            "workId": "1758f2dc479d1eaf",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1fc3c"
+          },
+          {
             "workId": "4b5c82290e3d1dd4",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zaxz"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zax2"
           },
           {
             "workId": "b6aa05fac0a818a9",
@@ -11892,7 +11573,7 @@
           },
           {
             "workId": "326d20bf2df36824",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zb2g"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zaxz"
           },
           {
             "workId": "8941fc658535dbe4",
@@ -11904,7 +11585,7 @@
           },
           {
             "workId": "43643d9cebc02830",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-vmqr"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-vf4b"
           }
         ],
         "status": "rejected"
@@ -11964,6 +11645,279 @@
         ],
         "replayWorkCount": 1,
         "failures": [],
+        "status": "rejected"
+      },
+      {
+        "schema": "comic_domain_rule_v1",
+        "id": "kkwebtoon_com",
+        "domain": "kkwebtoon.com",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [
+          "a",
+          "a.lz-btn",
+          "*.chapter-item a[href]",
+          "*.lz-detail-actions a[href]"
+        ],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [
+          "img",
+          "*.comic-page img"
+        ],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "048b47384ffa3262",
+          "05cc94faece66a2a",
+          "0ea7d49d98d8b226",
+          "105f224877518e02",
+          "10a58db3a8136ea4",
+          "18524dd0c7a8d34f",
+          "1c54b863fc645f38",
+          "2226e27aa5436794",
+          "22489324998d4ea6",
+          "22cb56ba1e7ef40e",
+          "30bd1efae1084bba",
+          "3aae1a5633be8319",
+          "3c4810afabb47732",
+          "41bf2d400fa084ff",
+          "45fe8bee7c546c7a",
+          "48a54e69099c5eac",
+          "49cf6651125ec63a",
+          "4a11a4e819dcaeb7",
+          "5ae624c4e86f1827",
+          "5dd954afe06e28ee",
+          "601a625c95281481",
+          "61a0d684f9fbca80",
+          "6cf72da1d2f1e2d2",
+          "7052ef2a0cf902b1",
+          "72155b3baaabc25d",
+          "735b033b1e4b596f",
+          "776fc4a43510e03e",
+          "843e361b7e6879c5",
+          "9e9a99e7a0784065",
+          "ac78aff98d8697e5",
+          "ac7c4a3f8cc8f215",
+          "bc1234cca92f4615",
+          "bd06ac8847e3dc91",
+          "bd4580d0d2636cc7",
+          "bf01f306381c6fc7",
+          "c9e92b5fffa62ba3",
+          "d2ee75f6b8e67a9b",
+          "dc10534e9829d630",
+          "dd32d309a74fcfd0",
+          "e70ce5fee309cebe",
+          "f231d44f86c9ffb0",
+          "fef5858e17bbf4c1",
+          "04eafbaf130f2d37",
+          "0b3d76c8ac025ca2",
+          "0bb91d7bbd5c8cdc",
+          "0d3228a912b06276",
+          "72af699cfc7c45d8",
+          "9799b637171e415e",
+          "9ae465aba6846e5f",
+          "b7f9c8dc32689f94",
+          "db0371bbf599fd3a",
+          "ea46c2134bb3e181",
+          "febb9c071e3f07ca",
+          "47471b620367202c",
+          "6812306899119af1",
+          "7adaa6c415ee269a",
+          "c6272323baa3f644",
+          "e4745ce462f96b9e",
+          "fdd14a7a8d70bda0",
+          "027ab737eb71f930",
+          "09df14375c06bfc7",
+          "0feef5e9ef5ecdc8",
+          "29248bbf93d2a030",
+          "296cc992d3eebc2d",
+          "2fc03b3a2c3feca2",
+          "3025515061e2ed7f",
+          "421e2c79fcb5e442",
+          "47d5f0768986aeba",
+          "51348697566b19dc",
+          "520a3143eb9288af",
+          "5825b9b2d3abc874",
+          "5f8525a7e7a5d83e",
+          "6732198b60c16b40",
+          "6bd326bf224c3956",
+          "723abdf61b9c5fff",
+          "75d504ba4fb78898",
+          "777e3ea168445e28",
+          "80f756a70ed2675a",
+          "843a4933490d5f77",
+          "87056b3d83c0b077",
+          "887abb057ef710b6",
+          "89726f9bad773739",
+          "8dfb9055ef25dcbd",
+          "9037fdb41a7166c0",
+          "98564ab8fb1295a6",
+          "9fbc58e6e94c69b5",
+          "a22bbfe4734364b3",
+          "a764c93c64023486",
+          "b5f40b382fdb7d6e",
+          "b7ab359ba681d4b2",
+          "cad09479cb706451",
+          "cae8262dc0159778",
+          "cdab59c92d7c16e2",
+          "d2f5a01493bdde03",
+          "d4094b89d897990e",
+          "d49c04540332da58",
+          "e26a824bac3283d8",
+          "e39fab94b955e4a5",
+          "e45b4b57a38e3b1c",
+          "e4958df50fff5d7c",
+          "e8f39c8fc56eb2df",
+          "e9ea680c52d80f14",
+          "ebea5f04be794b97",
+          "f969a891b533c193",
+          "fc161ca8586d4f68",
+          "fc1960fbfe6d2a05",
+          "fc2739d9e3ff3cc9",
+          "feeddb66aa145470",
+          "f68a7581c01df5ac",
+          "2b451b469ff83488",
+          "fe45d8be7c65ac68",
+          "0852f082eb8c43c8",
+          "112d6a7df39ca80b",
+          "3c0b2590b8727f41",
+          "4a0e4a4a5319f6e1",
+          "90113a228d169810",
+          "bcee2e24d592f415",
+          "e3000ed03eef5c94",
+          "feb358ca735f7733",
+          "15eb225494271b3e",
+          "18c5be65424ecb89",
+          "2613b593d85ae9a4",
+          "2bb510e23bb4b94e",
+          "2f6fc31264109c3b",
+          "2f9d9d0cf5b408a5",
+          "4b0fc6b4c125fd61",
+          "541038dd878cce88",
+          "817a6975a038193d",
+          "a020818efba851de",
+          "d77c87c201d6d358",
+          "1604b44701ae0289",
+          "2aabf581e45e7923",
+          "2adbbe8df18c559a",
+          "46bcf12d2430889f",
+          "476afd10b99d28a5",
+          "928909412eff4f86",
+          "995000d8b86e81d3",
+          "b7cd7fa69e117548",
+          "bb6da1ad18c1459f",
+          "c41685bcbe4f2b53",
+          "dee3f40aa50e88c8",
+          "6d8467ca7a096698",
+          "b545e6f3ac8237c2"
+        ],
+        "replayWorkCount": 143,
+        "failures": [
+          {
+            "workId": "22489324998d4ea6",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/11640"
+          },
+          {
+            "workId": "3c4810afabb47732",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/30114"
+          },
+          {
+            "workId": "49cf6651125ec63a",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/268"
+          },
+          {
+            "workId": "61a0d684f9fbca80",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/23565"
+          },
+          {
+            "workId": "6cf72da1d2f1e2d2",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/29313"
+          },
+          {
+            "workId": "7052ef2a0cf902b1",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/9660"
+          },
+          {
+            "workId": "d2ee75f6b8e67a9b",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/8965"
+          },
+          {
+            "workId": "dc10534e9829d630",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/6449"
+          },
+          {
+            "workId": "0d3228a912b06276",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/29075"
+          },
+          {
+            "workId": "72af699cfc7c45d8",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/667"
+          },
+          {
+            "workId": "9ae465aba6846e5f",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/30579"
+          },
+          {
+            "workId": "47471b620367202c",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/416"
+          },
+          {
+            "workId": "e4745ce462f96b9e",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/1097"
+          },
+          {
+            "workId": "09df14375c06bfc7",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/7044"
+          },
+          {
+            "workId": "2fc03b3a2c3feca2",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/29075"
+          },
+          {
+            "workId": "3025515061e2ed7f",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/29313"
+          },
+          {
+            "workId": "723abdf61b9c5fff",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/30579"
+          },
+          {
+            "workId": "887abb057ef710b6",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/30696"
+          },
+          {
+            "workId": "8dfb9055ef25dcbd",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/28550"
+          },
+          {
+            "workId": "9037fdb41a7166c0",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/349"
+          },
+          {
+            "workId": "9fbc58e6e94c69b5",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/30256"
+          },
+          {
+            "workId": "d2f5a01493bdde03",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/2849"
+          },
+          {
+            "workId": "f969a891b533c193",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/416"
+          },
+          {
+            "workId": "fc1960fbfe6d2a05",
+            "reason": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.kkwebtoon.com/comic/323"
+          }
+        ],
         "status": "rejected"
       },
       {
@@ -12316,8 +12270,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.v-btn",
-          "*.read-action-content a[href]",
-          "*.detail-chapter-grid a[href]"
+          "*.detail-chapter-grid a[href]",
+          "*.read-action-content a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
@@ -12375,7 +12329,10 @@
           "zh-Hans"
         ],
         "policyVersion": "readability-v5",
-        "detailChapterSelectors": [],
+        "detailChapterSelectors": [
+          "a",
+          "* a[href]"
+        ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
         "readerImageAttributes": [
