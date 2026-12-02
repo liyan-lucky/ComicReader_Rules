@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261202155746",
-  "updatedAt": "2026-12-02T15:57:46.774153+00:00",
+  "version": "20261202163502",
+  "updatedAt": "2026-12-02T16:35:02.228081+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -2496,8 +2496,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.ico_qq",
-          "a.btn_bx"
+          "a.btn_bx",
+          "a.ico_qq"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -4354,8 +4354,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.ico_qq",
-          "a.btn_bx"
+          "a.btn_bx",
+          "a.ico_qq"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -8545,8 +8545,8 @@
         "detailChapterSelectors": [
           "a.flex",
           "a.ml-rose-btn",
-          "*.flex a[href]",
-          "*.grid a[href]"
+          "*.grid a[href]",
+          "*.flex a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -10655,8 +10655,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.social-links a[href]",
-          "*.chapter-item a[href]"
+          "*.chapter-item a[href]",
+          "*.social-links a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -11274,37 +11274,6 @@
       },
       {
         "schema": "comic_domain_rule_v1",
-        "id": "dgmanhua_com",
-        "domain": "dgmanhua.com",
-        "languages": [
-          "zh-Hans"
-        ],
-        "policyVersion": "readability-v5",
-        "detailChapterSelectors": [],
-        "detailUrlAttribute": "href",
-        "readerImageSelectors": [],
-        "readerImageAttributes": [
-          "data-original",
-          "data-src",
-          "data-lazy-src",
-          "data-url",
-          "src",
-          "srcset"
-        ],
-        "verifiedWorkIds": [
-          "5ecc24ade199a0d6"
-        ],
-        "replayWorkCount": 1,
-        "failures": [
-          {
-            "workId": "5ecc24ade199a0d6",
-            "reason": "ConnectTimeout: HTTPConnectionPool(host='www.dagumanhua.cc', port=80): Max retries exceeded with url: /danmeimanhua/2605/ (Caused by ConnectTimeoutError(<HTTPConnection(host='www.dagumanhua.cc', port=80) at 0x7b0346ac70e0>, 'Connection to www.dagumanhua.cc timed out. (connect timeout=15)'))"
-          }
-        ],
-        "status": "rejected"
-      },
-      {
-        "schema": "comic_domain_rule_v1",
         "id": "duiduimanhua_com",
         "domain": "duiduimanhua.com",
         "languages": [
@@ -11579,16 +11548,16 @@
         "replayWorkCount": 15,
         "failures": [
           {
-            "workId": "4b5c82290e3d1dd4",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zax2"
-          },
-          {
-            "workId": "b6aa05fac0a818a9",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1emfi"
-          },
-          {
             "workId": "da5a6a8e09f1c8a5",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zxim"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zxfa"
+          },
+          {
+            "workId": "b8692668c39007e2",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1esp0"
+          },
+          {
+            "workId": "3211af59c13509a5",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-v4ud"
           },
           {
             "workId": "326d20bf2df36824",
@@ -11600,7 +11569,7 @@
           },
           {
             "workId": "b45c84733fe4cd75",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1b6ob"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1b6l4"
           },
           {
             "workId": "43643d9cebc02830",
@@ -12016,8 +11985,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.v-btn",
-          "*.read-action-content a[href]",
-          "*.detail-chapter-grid a[href]"
+          "*.detail-chapter-grid a[href]",
+          "*.read-action-content a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
@@ -12112,7 +12081,7 @@
         "failures": [
           {
             "workId": "e8f4e36eb9963c34",
-            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/12446/"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
           },
           {
             "workId": "f91e413fd2f81bc8",
@@ -12120,7 +12089,7 @@
           },
           {
             "workId": "fdb8d98a060761dd",
-            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/2361/"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
           },
           {
             "workId": "39dc7ada7dc438ed",
@@ -12128,7 +12097,7 @@
           },
           {
             "workId": "40e8d93765c59dde",
-            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/15554/"
           },
           {
             "workId": "5ce33c7843b444ce",
@@ -12140,7 +12109,7 @@
           },
           {
             "workId": "934ad50894897f5d",
-            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/16440/"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
           },
           {
             "workId": "2720b505f63f7759",
@@ -12148,7 +12117,7 @@
           },
           {
             "workId": "a3ec21609ce617f0",
-            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/8139/"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
           },
           {
             "workId": "0f815ca96545182d",
@@ -12168,7 +12137,7 @@
           },
           {
             "workId": "6d62962a7466c854",
-            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/16440/"
+            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
           }
         ],
         "status": "rejected"
