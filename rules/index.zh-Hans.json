@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261202163502",
-  "updatedAt": "2026-12-02T16:35:02.228081+00:00",
+  "version": "20261202173859",
+  "updatedAt": "2026-12-02T17:38:59.870867+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -4354,8 +4354,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.btn_bx",
-          "a.ico_qq"
+          "a.ico_qq",
+          "a.btn_bx"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -5059,15 +5059,15 @@
           "a",
           "a.flex",
           "a.flex-1",
-          "*.py-2 a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.py-2 a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
           "* img",
           "img.h-auto",
-          "*.w-full img",
-          "img.lazyload"
+          "img.lazyload",
+          "*.w-full img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -8545,8 +8545,8 @@
         "detailChapterSelectors": [
           "a.flex",
           "a.ml-rose-btn",
-          "*.grid a[href]",
-          "*.flex a[href]"
+          "*.flex a[href]",
+          "*.grid a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -11274,6 +11274,68 @@
       },
       {
         "schema": "comic_domain_rule_v1",
+        "id": "cxjob_com_cn",
+        "domain": "cxjob.com.cn",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "db660385795e6036"
+        ],
+        "replayWorkCount": 1,
+        "failures": [
+          {
+            "workId": "db660385795e6036",
+            "reason": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.cxjob.com.cn/book/875/"
+          }
+        ],
+        "status": "rejected"
+      },
+      {
+        "schema": "comic_domain_rule_v1",
+        "id": "dgmanhua_com",
+        "domain": "dgmanhua.com",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "5ecc24ade199a0d6"
+        ],
+        "replayWorkCount": 1,
+        "failures": [
+          {
+            "workId": "5ecc24ade199a0d6",
+            "reason": "ConnectionError: HTTPConnectionPool(host='www.dgmanhua.com', port=80): Max retries exceeded with url: /danmeimanhua/2605/ (Caused by NewConnectionError(\"HTTPConnection(host='www.dgmanhua.com', port=80): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+          }
+        ],
+        "status": "rejected"
+      },
+      {
+        "schema": "comic_domain_rule_v1",
         "id": "duiduimanhua_com",
         "domain": "duiduimanhua.com",
         "languages": [
@@ -11340,13 +11402,7 @@
           "zh-Hans"
         ],
         "policyVersion": "readability-v5",
-        "detailChapterSelectors": [
-          "a",
-          "a.btn",
-          "* a[href]",
-          "a.mobile-primary-btn",
-          "*.hero-actions a[href]"
-        ],
+        "detailChapterSelectors": [],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
         "readerImageAttributes": [
@@ -11442,7 +11498,336 @@
           "5ab3716ae33cd036"
         ],
         "replayWorkCount": 82,
-        "failures": [],
+        "failures": [
+          {
+            "workId": "19e4e5372592ae8c",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18981"
+          },
+          {
+            "workId": "1b692dbde0ff7630",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20431"
+          },
+          {
+            "workId": "33ea212cee8f904a",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31623"
+          },
+          {
+            "workId": "35b5d50b759281d3",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32072"
+          },
+          {
+            "workId": "66c5383cf77fcfe2",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29342"
+          },
+          {
+            "workId": "6badd7a97280cafa",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18401"
+          },
+          {
+            "workId": "70167161e82e3331",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28580"
+          },
+          {
+            "workId": "7b08f687ec33bac6",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31225"
+          },
+          {
+            "workId": "7e9c787cfe72be4b",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=34048"
+          },
+          {
+            "workId": "8806c47a6747b9a4",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23137"
+          },
+          {
+            "workId": "89d3a9196a016b94",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31322"
+          },
+          {
+            "workId": "8ba2fd1b3d5ed9f4",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30980"
+          },
+          {
+            "workId": "937f3f57a2ab4f30",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18857"
+          },
+          {
+            "workId": "9a4132f4c26dc79a",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18053"
+          },
+          {
+            "workId": "9e85002eccc8df68",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22537"
+          },
+          {
+            "workId": "a2778e5d9f116357",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28967"
+          },
+          {
+            "workId": "a667813e3c8a5e6d",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=37323"
+          },
+          {
+            "workId": "af35c6adc1f57e17",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32456"
+          },
+          {
+            "workId": "b588f23aebf23cac",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29096"
+          },
+          {
+            "workId": "c9ebc4c033da6123",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28822"
+          },
+          {
+            "workId": "cb72a1714322cd9c",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=35352"
+          },
+          {
+            "workId": "e4702d54dc4c4acb",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28518"
+          },
+          {
+            "workId": "f1904095b83264be",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18241"
+          },
+          {
+            "workId": "2f39c4264c0f86de",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17826"
+          },
+          {
+            "workId": "4ef51d5dc2cc1e8b",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32466"
+          },
+          {
+            "workId": "d88421ad167edd25",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30076"
+          },
+          {
+            "workId": "eff32cc4ff2cd42d",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28857"
+          },
+          {
+            "workId": "04eafbaf130f2d37",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14649"
+          },
+          {
+            "workId": "0b0934c873019d7a",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14857"
+          },
+          {
+            "workId": "0ee6e655e55661b8",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29422"
+          },
+          {
+            "workId": "220e65c077fdda6e",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22031"
+          },
+          {
+            "workId": "2fab0a727dbedf71",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31460"
+          },
+          {
+            "workId": "30436123a009fbe1",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21469"
+          },
+          {
+            "workId": "393a303f35d02b0e",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25342"
+          },
+          {
+            "workId": "da4fbff861b4f801",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=16765"
+          },
+          {
+            "workId": "6e11bf056589cb92",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=12862"
+          },
+          {
+            "workId": "9f6cfeb31d8eb910",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20528"
+          },
+          {
+            "workId": "09f0f6a176217276",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23485"
+          },
+          {
+            "workId": "12d5933804bfcc85",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21249"
+          },
+          {
+            "workId": "162cd73fcf9589e9",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18702"
+          },
+          {
+            "workId": "1a8d2994649915d3",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28990"
+          },
+          {
+            "workId": "2a1e0ae63f37acb9",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29084"
+          },
+          {
+            "workId": "630e761a7260f135",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24183"
+          },
+          {
+            "workId": "7a4d0ea13031e784",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23398"
+          },
+          {
+            "workId": "7d763be408edaf72",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30553"
+          },
+          {
+            "workId": "7e9e98abea31f2af",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23364"
+          },
+          {
+            "workId": "846f318fe047ed35",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28652"
+          },
+          {
+            "workId": "99796800acc7bfb7",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=18019"
+          },
+          {
+            "workId": "a66b0c7315570d9d",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30407"
+          },
+          {
+            "workId": "aabf67a77dcc027a",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20185"
+          },
+          {
+            "workId": "adba61019be0c122",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17824"
+          },
+          {
+            "workId": "d70e80502362d52d",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20110"
+          },
+          {
+            "workId": "e3e445b10adc1be7",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=13845"
+          },
+          {
+            "workId": "f7fe91c19d103aa7",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24631"
+          },
+          {
+            "workId": "fbdaf57b2dc8942f",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=14544"
+          },
+          {
+            "workId": "0fdf24524fbfbfa1",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23137"
+          },
+          {
+            "workId": "2644575ca1013084",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=12306"
+          },
+          {
+            "workId": "27be24ce16496300",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=19533"
+          },
+          {
+            "workId": "7c1f4685a6c0f8e8",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=21196"
+          },
+          {
+            "workId": "93f55a4e8e423a11",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30582"
+          },
+          {
+            "workId": "a6257dbf6f4c34d7",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=24275"
+          },
+          {
+            "workId": "af84afa5c21dcb2e",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25517"
+          },
+          {
+            "workId": "ba556120fe1fd8e0",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=23330"
+          },
+          {
+            "workId": "e4fc49f0d5293e41",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=20110"
+          },
+          {
+            "workId": "ea9e048cd6a2b853",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25575"
+          },
+          {
+            "workId": "1b08126b1c22fd47",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29422"
+          },
+          {
+            "workId": "59b49ee283ab6d17",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30914"
+          },
+          {
+            "workId": "6f268dc1ef80eeba",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25517"
+          },
+          {
+            "workId": "a994329fade274ac",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30980"
+          },
+          {
+            "workId": "ac0dbcc0511ac71e",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=17065"
+          },
+          {
+            "workId": "b45c84733fe4cd75",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29220"
+          },
+          {
+            "workId": "e436158347a5d98f",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=30553"
+          },
+          {
+            "workId": "f2a4c6b5521c9fc8",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31343"
+          },
+          {
+            "workId": "76662ed8eab9f3cc",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29860"
+          },
+          {
+            "workId": "dcbabb6e10824fdf",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=29074"
+          },
+          {
+            "workId": "df57ec18d85847c3",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32772"
+          },
+          {
+            "workId": "3d80b2d6cdd3cac1",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=25119"
+          },
+          {
+            "workId": "5936231a29304a15",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=22643"
+          },
+          {
+            "workId": "5a07a1405059692b",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=19321"
+          },
+          {
+            "workId": "7834444774f4c689",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=31481"
+          },
+          {
+            "workId": "b986ba6ec6bd4b57",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=11078"
+          },
+          {
+            "workId": "5ab3716ae33cd036",
+            "reason": "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=32772"
+          }
+        ],
         "status": "rejected"
       },
       {
@@ -11548,8 +11933,20 @@
         "replayWorkCount": 15,
         "failures": [
           {
+            "workId": "1758f2dc479d1eaf",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1fc3x"
+          },
+          {
+            "workId": "4b5c82290e3d1dd4",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zb2g"
+          },
+          {
+            "workId": "b6aa05fac0a818a9",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1embt"
+          },
+          {
             "workId": "da5a6a8e09f1c8a5",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zxfa"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zxim"
           },
           {
             "workId": "b8692668c39007e2",
@@ -11557,23 +11954,19 @@
           },
           {
             "workId": "3211af59c13509a5",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-v4ud"
-          },
-          {
-            "workId": "326d20bf2df36824",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-zb2g"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-v3dn"
           },
           {
             "workId": "8941fc658535dbe4",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1b6ob"
-          },
-          {
-            "workId": "b45c84733fe4cd75",
             "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1b6l4"
           },
           {
+            "workId": "b45c84733fe4cd75",
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-1b6ob"
+          },
+          {
             "workId": "43643d9cebc02830",
-            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-vmqr"
+            "reason": "HTTPError: 429 Client Error: Too Many Requests for url: https://hlgmh.com/chapter/hlg-vf4b"
           }
         ],
         "status": "rejected"
@@ -11985,8 +12378,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.v-btn",
-          "*.detail-chapter-grid a[href]",
-          "*.read-action-content a[href]"
+          "*.read-action-content a[href]",
+          "*.detail-chapter-grid a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [],
@@ -12105,7 +12498,7 @@
           },
           {
             "workId": "fbc3875436a26356",
-            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/17034/"
           },
           {
             "workId": "934ad50894897f5d",
@@ -12133,7 +12526,7 @@
           },
           {
             "workId": "9a6ef0ce439fcfbc",
-            "reason": "ReadTimeout: HTTPSConnectionPool(host='www.pipimanhua.com', port=443): Read timed out. (read timeout=15)"
+            "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.pipimanhua.com/manhua/6690/"
           },
           {
             "workId": "6d62962a7466c854",
@@ -12168,111 +12561,6 @@
           "c77bab75a75417d9"
         ],
         "replayWorkCount": 1,
-        "failures": [],
-        "status": "rejected"
-      },
-      {
-        "schema": "comic_domain_rule_v1",
-        "id": "stcwz_com",
-        "domain": "stcwz.com",
-        "languages": [
-          "zh-Hans"
-        ],
-        "policyVersion": "readability-v5",
-        "detailChapterSelectors": [
-          "a.chapter-name",
-          "*.chapter-item a[href]"
-        ],
-        "detailUrlAttribute": "href",
-        "readerImageSelectors": [],
-        "readerImageAttributes": [
-          "data-original",
-          "data-src",
-          "data-lazy-src",
-          "data-url",
-          "src",
-          "srcset"
-        ],
-        "verifiedWorkIds": [
-          "076050ee259d00c2",
-          "2c32dd424f472564",
-          "417e175bc4771de8",
-          "44715ef8f6a8bb09",
-          "4681888973364100",
-          "675af96e23ee8b55",
-          "6ad1b075b2a4e436",
-          "7f979ebe2f2817d7",
-          "8241747153ed5eef",
-          "866338a4afd265f7",
-          "9995de85f7ca4221",
-          "b67e813fbc861f07",
-          "ba256ac401877941",
-          "ba98e9e7db24640b",
-          "bbcd0bb10ea9d13c",
-          "c868cfa8e545a19c",
-          "de5abb0e08ea605d",
-          "0b3d76c8ac025ca2",
-          "2916d5ba71fdcb6e",
-          "72df5f7c4343938f",
-          "8980885da96b99b7",
-          "8c86909a330301f2",
-          "1425217ec0ed5061",
-          "7e4460f5d35c82e6",
-          "af2701cee8382b77",
-          "d35a02ab2443be33",
-          "115efac67f8cc2bf",
-          "1287eeafb24731b3",
-          "15998e00216147c5",
-          "16d603a2887df214",
-          "1919e7d5b1ae2cde",
-          "1c3d23fe214a2f1c",
-          "1dcb3ef74aebf20d",
-          "33abe3caafc79d66",
-          "344869380cfd1eaf",
-          "355c6d265e6db70f",
-          "3b4e7e421f7bc225",
-          "3f8fdd3a072c0036",
-          "498bf8ad9bfdf6b9",
-          "52c0b8cb112fc28d",
-          "58be219576d9d027",
-          "5d4d2d9a35f116f6",
-          "5f2e655c50be17e5",
-          "727fc1f6c05d597d",
-          "78b14bb1feaa8056",
-          "835d393564c3b5ab",
-          "84b9d93bfa96ad22",
-          "852add78fec94900",
-          "85dbba670d1febff",
-          "8897c9dd0a0c24eb",
-          "89158edb8dbb41bc",
-          "9d71f0de783466c2",
-          "a5cada0661c35b12",
-          "c40d40dddb12a9b2",
-          "cb21ccf2c53222c1",
-          "d35bc4438bbd88c3",
-          "e8196501e4c51792",
-          "e9ea680c52d80f14",
-          "f00d987d0ad2fbf6",
-          "f4033cb1d4523248",
-          "fb311ab14b296c98",
-          "27cad24a1a402ab4",
-          "4eae8149d8d6e1e2",
-          "81add392410d23e3",
-          "dadd74f89558c188",
-          "a0d4d22c7d927a10",
-          "1944ebfabb5a41d5",
-          "37ae1dc5c732c295",
-          "55f8800c9ecfdbe6",
-          "676fcdf7c75c8282",
-          "925241712635e8c7",
-          "acf0d08079efc41d",
-          "ce06c5fcb83906f8",
-          "d73700d5a33308f8",
-          "e1d583413c71114c",
-          "f62fd428e93e8886",
-          "e32ddc75ac76364e"
-        ],
-        "replayWorkCount": 77,
         "failures": [],
         "status": "rejected"
       },
