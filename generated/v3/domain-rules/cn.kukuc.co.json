@@ -1,0 +1,32 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "cn_kukuc_co",
+  "domain": "cn.kukuc.co",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "*.pure-u-1-1 a[href]",
+    "a.comics-chapters__item"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img",
+    "* img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "e3496679158de1a4"
+  ],
+  "replayWorkCount": 1,
+  "failures": [],
+  "status": "verified"
+}
