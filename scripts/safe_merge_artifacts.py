@@ -76,27 +76,34 @@ def merge_state(merged_dir, repo_dir):
         print(f"  state/{f.name}: replaced with artifact ({total} total, {searched} searched, {stale} stale entries dropped)")
 
 def merge_audits(merged_dir, repo_dir):
-    """Merge audit files safely - only overwrite if new file has more lines."""
-    merged_audits = Path(merged_dir) / "generated" / "v3" / "audits"
-    repo_audits = Path(repo_dir) / "generated" / "v3" / "audits"
-    if not merged_audits.exists():
+    """Merge by work and detail URL; keep stronger historical evidence."""
+    incoming = Path(merged_dir) / "generated" / "v3" / "audits"
+    current = Path(repo_dir) / "generated" / "v3" / "audits"
+    if not incoming.exists():
         return
-    repo_audits.mkdir(parents=True, exist_ok=True)
-    for f in merged_audits.glob("*.jsonl"):
-        dst = repo_audits / f.name
-        if not dst.exists():
-            import shutil
-            shutil.copy2(f, dst)
-            print(f"  audits/{f.name}: new ({f.stat().st_size} bytes)")
-        else:
-            src_lines = sum(1 for _ in open(f, encoding="utf-8-sig"))
-            dst_lines = sum(1 for _ in open(dst, encoding="utf-8-sig"))
-            if src_lines > dst_lines:
-                import shutil
-                shutil.copy2(f, dst)
-                print(f"  audits/{f.name}: updated ({src_lines} > {dst_lines} lines)")
-            else:
-                print(f"  audits/{f.name}: kept local ({dst_lines} lines)")
+    current.mkdir(parents=True, exist_ok=True)
+
+    def read_rows(path):
+        if not path.exists():
+            return []
+        return [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+
+    def key(item):
+        return item.get("workId"), item.get("detailUrl")
+
+    for source in incoming.glob("*.jsonl"):
+        destination = current / source.name
+        existing = read_rows(destination)
+        rows = {key(item): item for item in existing}
+        for item in read_rows(source):
+            previous = rows.get(key(item), {})
+            if previous.get("status") != "verified" or item.get("status") == "verified":
+                rows[key(item)] = item
+        merged = list(rows.values())
+        if merged != existing:
+            destination.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in merged), encoding="utf-8")
+        print(f"  audits/{source.name}: {len(existing)} existing, {len(merged)} after merge")
+
 
 def main():
     merged_dir = sys.argv[1] if len(sys.argv) > 1 else "merged"
