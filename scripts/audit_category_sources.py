@@ -51,10 +51,10 @@ BRAVE_API_KEY=os.getenv('BRAVE_SEARCH_API_KEY','')
 
 def provider_search(session, query, limit):
     providers = []
-    if SERPER_API_KEY:
-        providers.append('Serper')
     if BRAVE_API_KEY:
         providers.append('Brave')
+    if SERPER_API_KEY:
+        providers.append('Serper')
     if GOOGLE_API_KEY and GOOGLE_CX:
         providers.append('Google')
     for provider in providers:
