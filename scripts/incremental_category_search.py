@@ -106,17 +106,34 @@ def main() -> int:
             if saved.get("workFingerprint") == entries[wid]["workFingerprint"] and saved.get("audits"):
                 audits = saved.get("audits", [])
         if audits is None:
-            urls = engine.search(session, work["canonicalTitle"], candidate_limit, policy.get("searchTerms"))
+            title = work["canonicalTitle"]
+            unavailable = None
+            try:
+                urls = engine.search(session, title, candidate_limit, policy.get("searchTerms"))
+            except engine.SearchUnavailable as error:
+                unavailable = error
+                urls = []
             audits = []
-            if urls:
-                with ThreadPoolExecutor(max_workers=min(len(urls), 6)) as audit_pool:
-                    audit_futures = {audit_pool.submit(engine.audit, session, work, url): url for url in urls}
+            tried = set()
+
+            def audit_candidates(candidates):
+                fresh = [url for url in candidates if url not in tried]
+                if not fresh:
+                    return
+                tried.update(fresh)
+                with ThreadPoolExecutor(max_workers=min(len(fresh), 6)) as audit_pool:
+                    audit_futures = {audit_pool.submit(engine.audit, session, work, url): url for url in fresh}
                     for future in as_completed(audit_futures):
                         url = audit_futures[future]
                         try:
                             audits.append(future.result())
                         except Exception as exc:
                             print(f"  AUDIT ERROR [{work['canonicalTitle'][:30]}] {url}: {exc}", flush=True)
+            audit_candidates(urls)
+            if not any(item.get("status") == "verified" for item in audits):
+                audit_candidates(engine.search_diy(session, title, work["language"], limit=3))
+            if unavailable is not None and not any(item.get("status") == "verified" for item in audits):
+                raise unavailable
             ckpt.write_text(json.dumps({"workFingerprint": entries[wid]["workFingerprint"], "workId": wid, "audits": audits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return wid, audits
 

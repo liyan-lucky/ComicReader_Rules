@@ -17,6 +17,21 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
+      - run: bash scripts/start_diy_search.sh
+      - name: 验证生产流程使用的站内搜索
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import requests
+          from audit_category_sources import search_diy
+          expected = {
+              "再婚皇后": "https://www.dongmanmanhua.cn/episodeList?titleNo=1464",
+              "一人之下": "https://ac.qq.com/Comic/comicInfo/id/531490",
+          }
+          with requests.Session() as session:
+              for title, url in expected.items():
+                  matches = search_diy(session, title, 'zh-Hans', limit=3)
+                  assert url in matches, (title, matches)
+          PY
       - name: 检查公开搜索并统计候选
         run: |
           PYTHONPATH=scripts python - <<'PY'

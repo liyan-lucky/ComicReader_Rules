@@ -202,6 +202,32 @@ def search(s,title,limit,search_terms=None):
               for urls in grouped.values() if rank < len(urls)]
     return ranked[:limit]
 
+def search_diy(session, title, language, limit):
+    endpoint = os.getenv('DIY_SEARCH_URL', '')
+    if not endpoint:
+        return []
+    try:
+        response = session.get(endpoint, params={'q': title, 'format': 'json',
+                                'engines': 'dongman comics,tencent comics',
+                                'language': language}, timeout=8)
+        response.raise_for_status()
+        rows = response.json().get('results', [])
+    except (requests.RequestException, ValueError):
+        return []
+    results = []
+    for row in rows:
+        url = str(row.get('url') or '')
+        if not url.startswith('https://') or host(url) not in {'dongmanmanhua.cn', 'ac.qq.com'}:
+            continue
+        if host(url) in BLOCKED_DOMAINS or search_blocked(url) or url in results:
+            continue
+        if same_title(title, str(row.get('title') or ''), language):
+            results.append(url)
+    if results:
+        print(f'[diy-search] {title}: {len(results)} matched publisher URLs', flush=True)
+    return results[:limit]
+
+
 def audit(s,work,url):
     base={'workId':work['id'],'language':work['language'],'category':work.get('category',''),
           'queryTitle':work['canonicalTitle'],'detailUrl':url,'domain':host(url),'policyVersion':POLICY_VERSION}
