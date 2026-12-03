@@ -168,28 +168,39 @@ def images(body,base):
             if url not in seen and not IMAGE_BAD.search(url): seen.add(url); values.append(url)
     return values
 def search(s,title,limit,search_terms=None):
-    query = f'{title} 漫画'
     anchor = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', clean_title(title).lower())[:8]
     results = []
     answered = False
-    for rows in provider_search(s, query, max(10, limit)):
-        answered = True
-        for row in rows:
-            url = str(row.get('url') or row.get('link') or '')
-            evidence = html.unescape(' '.join(str(row.get(key) or '') for key in ('title','description','snippet'))).lower()
-            evidence = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', evidence)
-            if not url.startswith(('http://','https://')) or url in results or (anchor and anchor not in evidence):
-                continue
-            if host(url) in BLOCKED_DOMAINS or search_blocked(url) or NON_COMIC_PATH.search(url) or BAD_PATH.search(url):
-                continue
-            results.append(url)
-            if len(results) >= limit:
-                return results
-        if results:
+    title_phrase = title.replace('"', ' ').strip()
+    for query in (f'{title} 漫画', f'"{title_phrase}" 漫画 章节'):
+        start_count = len(results)
+        for rows in provider_search(s, query, max(10, limit)):
+            answered = True
+            for row in rows:
+                url = str(row.get('url') or row.get('link') or '').split('#', 1)[0]
+                evidence = html.unescape(' '.join(str(row.get(key) or '') for key in ('title','description','snippet'))).lower()
+                evidence = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', evidence)
+                if not url.startswith(('http://','https://')) or url in results or (anchor and anchor not in evidence):
+                    continue
+                if host(url) in BLOCKED_DOMAINS or search_blocked(url) or NON_COMIC_PATH.search(url) or BAD_PATH.search(url):
+                    continue
+                results.append(url)
+            if len(results) > start_count:
+                break
+        if len({host(url) for url in results}) >= min(2, limit):
+            break
+        if not answered:
             break
     if not answered:
         raise SearchUnavailable('No search provider answered. Check GitHub repository search secrets and quotas.')
-    return results
+    # Validate a different domain before trying a second URL on the same host.
+    # A host-wide 403 should not consume the entire per-title validation budget.
+    grouped = {}
+    for url in results:
+        grouped.setdefault(host(url), []).append(url)
+    ranked = [urls[rank] for rank in range(max(map(len, grouped.values()), default=0))
+              for urls in grouped.values() if rank < len(urls)]
+    return ranked[:limit]
 
 def audit(s,work,url):
     base={'workId':work['id'],'language':work['language'],'category':work.get('category',''),
