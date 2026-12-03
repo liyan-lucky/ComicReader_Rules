@@ -1,0 +1,48 @@
+name: 12 验证书名搜索与阅读链
+on:
+  workflow_dispatch:
+    inputs:
+      compare_diy:
+        description: 对照测试 SearXNG DIY 镜像
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GOOGLE_CX: ${{ secrets.GOOGLE_CX }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: 启动本次运行专用的 DIY 搜索实例
+        if: inputs.compare_diy
+        run: |
+          image=ghcr.io/liyan-lucky/searxng_diy:latest
+          if ! timeout 100s docker pull "$image"; then
+            echo 'DIY image unavailable' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          docker image inspect --format '{{index .RepoDigests 0}}' "$image"
+          docker run -d --name search-diy -p 127.0.0.1:8080:8080 "$image"
+          for attempt in {1..15}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8080/ -o /dev/null; then
+              echo "DIY_SEARCH_URL=http://127.0.0.1:8080/search" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'DIY image started but did not become ready' >> "$GITHUB_STEP_SUMMARY"
+      - run: python scripts/verify_search_coverage.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-coverage
+          path: search-coverage.json
