@@ -25,7 +25,7 @@ jobs:
           from audit_category_sources import search_diy
           expected = {
               "再婚皇后": "https://www.dongmanmanhua.cn/episodeList?titleNo=1464",
-              "一人之下": "https://ac.qq.com/Comic/comicInfo/id/531490",
+              "非人哉": "https://www.dongmanmanhua.cn/episodeList?titleNo=1804",
           }
           with requests.Session() as session:
               for title, url in expected.items():
