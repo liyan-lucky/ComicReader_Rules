@@ -18,8 +18,6 @@ NON_COMIC_PATH=re.compile(r'/(?:novel|xiaoshuo|txt|article)(?:/|\d|$)',re.I)
 POLICY_VERSION='readability-v5'
 CHECKPOINT_SCHEMA='chapter-manifest-v12-serper-brave-fallback'
 PIPELINE=json.loads((Path(__file__).resolve().parents[1]/'config/pipeline.json').read_text(encoding='utf-8-sig'))
-FETCH_PROXY_URL=os.getenv('FETCH_PROXY_URL','')
-FETCH_PROXY_TOKEN=os.getenv('SEARXNG_API_TOKEN','')
 MIN_IMAGES=int(PIPELINE['minimumReadableImagesPerSample'])
 BLOCKED_DOMAINS={str(x).lower().removeprefix('www.') for x in PIPELINE.get('blockedSourceDomains',[])}
 # 搜索结果黑名单：知乎、百科、新闻等通用内容站永远不会是可读漫画站，
@@ -45,66 +43,46 @@ def _google_can_use():
         _google_daily_count=0
     return bool(GOOGLE_API_KEY and GOOGLE_CX) and _google_daily_count<GOOGLE_DAILY_LIMIT
 
-def search_google(query, count=10):
-    global _google_daily_count
-    if not _google_can_use():
-        return []
-    try:
-        r=requests.get('https://www.googleapis.com/customsearch/v1',
-            params={'key':GOOGLE_API_KEY,'cx':GOOGLE_CX,'q':query,'num':count},timeout=10)
-        _google_daily_count+=1
-        return [{'url':item.get('link',''),'title':item.get('title',''),'content':item.get('snippet','')}
-                for item in r.json().get('items',[])]
-    except Exception:
-        return []
+class SearchUnavailable(RuntimeError):
+    """No configured search provider successfully answered this work."""
 
-# Serper.dev returns Google search results; key-only auth (no cx needed).
 SERPER_API_KEY=os.getenv('SERPER_API_KEY','')
-SERPER_DAILY_LIMIT=2000
-_serper_daily_count=0
-# Brave Search API as an independent extra source.
 BRAVE_API_KEY=os.getenv('BRAVE_SEARCH_API_KEY','')
-BRAVE_DAILY_LIMIT=2000
-_brave_daily_count=0
-_api_count_date=''
 
-def _reset_daily_counts():
-    global _serper_daily_count, _brave_daily_count, _api_count_date
-    today=time.strftime('%Y-%m-%d')
-    if today!=_api_count_date:
-        _api_count_date=today
-        _serper_daily_count=0
-        _brave_daily_count=0
-
-def search_serper(query, count=10):
-    global _serper_daily_count
-    _reset_daily_counts()
-    if not SERPER_API_KEY or _serper_daily_count>=SERPER_DAILY_LIMIT: return []
-    try:
-        r=requests.post('https://google.serper.dev/search',
-            headers={'X-API-KEY':SERPER_API_KEY,'Content-Type':'application/json'},
-            json={'q':query,'num':count},timeout=10)
-        r.raise_for_status()
-        _serper_daily_count+=1
-        return [{'url':item.get('link',''),'title':item.get('title',''),'content':item.get('snippet','')}
-                for item in r.json().get('organic',[])]
-    except Exception:
-        return []
-
-def search_brave(query, count=10):
-    global _brave_daily_count
-    _reset_daily_counts()
-    if not BRAVE_API_KEY or _brave_daily_count>=BRAVE_DAILY_LIMIT: return []
-    try:
-        r=requests.get('https://api.search.brave.com/res/v1/web/search',
-            headers={'X-Subscription-Token':BRAVE_API_KEY,'Accept':'application/json'},
-            params={'q':query,'count':count},timeout=10)
-        r.raise_for_status()
-        _brave_daily_count+=1
-        return [{'url':item.get('url',''),'title':item.get('title',''),'content':item.get('description','')}
-                for item in (r.json().get('web') or {}).get('results',[])]
-    except Exception:
-        return []
+def provider_search(session, query, limit):
+    providers = []
+    if SERPER_API_KEY:
+        providers.append('Serper')
+    if BRAVE_API_KEY:
+        providers.append('Brave')
+    if GOOGLE_API_KEY and GOOGLE_CX:
+        providers.append('Google')
+    for provider in providers:
+        try:
+            if provider == 'Serper':
+                response = session.post('https://google.serper.dev/search',
+                    headers={'X-API-KEY': SERPER_API_KEY}, json={'q': query, 'num': min(20, limit)}, timeout=12)
+            elif provider == 'Brave':
+                response = session.get('https://api.search.brave.com/res/v1/web/search',
+                    headers={'X-Subscription-Token': BRAVE_API_KEY, 'Accept': 'application/json'},
+                    params={'q': query, 'count': min(20, limit)}, timeout=12)
+            else:
+                response = session.get('https://www.googleapis.com/customsearch/v1',
+                    params={'key': GOOGLE_API_KEY, 'cx': GOOGLE_CX, 'q': query, 'num': min(10, limit)}, timeout=12)
+            response.raise_for_status()
+            body = response.json()
+            if provider == 'Serper':
+                rows = body.get('organic', [])
+            elif provider == 'Brave':
+                rows = (body.get('web') or {}).get('results', [])
+            else:
+                rows = body.get('items', [])
+            if not isinstance(rows, list) or 'error' in body:
+                raise ValueError('invalid search response')
+            yield rows
+        except (requests.RequestException, ValueError) as error:
+            status = getattr(getattr(error, 'response', None), 'status_code', None)
+            print(f'[search-provider] {provider} unavailable ({status or type(error).__name__})', flush=True)
 
 def host(url): return (urlparse(url).hostname or '').lower().removeprefix('www.')
 def same_title(query,matched,lang):
@@ -116,21 +94,6 @@ def same_title(query,matched,lang):
     # but never accept a shorter/unrelated title merely returned by search.
     return len(query_text)>=4 and query_text in matched_text and len(matched_text)-len(query_text)<=18
 def fetch(s,url,referer='',retries=3):
-    if FETCH_PROXY_URL:
-        params={'url':url}
-        if referer: params['referer']=referer
-        proxy_headers={'X-Search-Token':FETCH_PROXY_TOKEN}
-        for attempt in range(retries):
-            try:
-                r=requests.get(FETCH_PROXY_URL,params=params,headers=proxy_headers,timeout=25)
-                r.raise_for_status(); r.encoding=r.apparent_encoding or 'utf-8'; return r.text
-            except requests.exceptions.HTTPError as e:
-                if e.response is not None and e.response.status_code==403: raise
-                if attempt<retries-1: time.sleep((attempt+1)*0.5)
-                else: raise
-            except Exception:
-                if attempt<retries-1: time.sleep((attempt+1)*0.5)
-                else: raise
     h={'Referer':referer} if referer else {}
     for attempt in range(retries):
         try:
@@ -205,94 +168,29 @@ def images(body,base):
             if url not in seen and not IMAGE_BAD.search(url): seen.add(url); values.append(url)
     return values
 def search(s,title,limit,search_terms=None):
-    endpoint=os.getenv('SEARXNG_URL','http://localhost:8080').rstrip('/')+'/search'
-    headers={'X-Search-Token':os.getenv('SEARXNG_API_TOKEN','')}
-    terms=' '.join(search_terms or ['漫画'])
-    # Retrieve ALL matching results for the title via general web queries.
-    # The previous per-domain site: loop (230+ queries per work) starved the
-    # engines and produced zero results for ~95% of titles.
-    # Use short queries: long searchTerms like "动作漫画 在线阅读 章节" cause
-    # search engines to split the title into single chars and return irrelevant
-    # results (baike/zhihu/etc). Just "title 漫画" works much better.
-    normalized_title=re.sub(r'[^0-9a-z\u3400-\u9fff]+','',clean_title(title).lower())
-    anchor=normalized_title[:8] if len(normalized_title)>=8 else normalized_title
-    def accept(u,evidence_raw):
-        result_host=host(u)
-        evidence=re.sub(r'[^0-9a-z\u3400-\u9fff]+','',html.unescape(str(evidence_raw)).lower())
-        if anchor and anchor not in evidence: return False
-        if result_host in BLOCKED_DOMAINS or search_blocked(u) or NON_COMIC_PATH.search(u): return False
-        return u.startswith(('http://','https://')) and not BAD_PATH.search(u)
-    def run_query(query, engines=None, pageno=1):
-        params={'q':query,'format':'json','language':'zh-CN','pageno':pageno}
-        if engines: params['engines']=engines
-        try:
-            r=s.get(endpoint,params=params,headers=headers,timeout=15)
-            r.raise_for_status()
-        except Exception as exc:
-            print(f"[search-debug] SearXNG error for '{query[:50]}': {type(exc).__name__}: {exc}", flush=True)
-            return []
-        raw=r.json().get('results',[])
-        bucket=[]
-        filtered_anchor=0; filtered_blocked=0
-        for x in raw:
-            u=str(x.get('url',''))
-            if u in bucket: continue
-            evidence=' '.join([str(x.get('title','')),str(x.get('content','')),u])
-            result_host=host(u)
-            evidence_norm=re.sub(r'[^0-9a-z\u3400-\u9fff]+','',html.unescape(str(evidence)).lower())
-            if anchor and anchor not in evidence_norm: filtered_anchor+=1; continue
-            if result_host in BLOCKED_DOMAINS or search_blocked(u) or NON_COMIC_PATH.search(u): filtered_blocked+=1; continue
-            if u.startswith(('http://','https://')) and not BAD_PATH.search(u): bucket.append(u)
-        if not bucket:
-            sample_urls=[str(x.get('url',''))[:80] for x in raw[:3]]
-            print(f"[search-debug] '{query[:50]}' raw={len(raw)} passed=0 anchor_f={filtered_anchor} blocked_f={filtered_blocked} sample={sample_urls}", flush=True)
-        return bucket
-    def add_candidates(items,result):
-        for x in items:
-            u=str(x.get('url',''))
-            if not u or u in result: continue
-            evidence=' '.join([str(x.get('title','')),str(x.get('content','')),u])
-            if accept(u,evidence): result.append(u)
-            if len(result)>=limit: break
-    result=run_query(f'{title} 漫画')
-    if len(result)<limit:
-        for u in run_query(title):
-            if u not in result: result.append(u)
-            if len(result)>=limit: break
-    if len(result)<limit:
-        for u in run_query(f'{title} manga'):
-            if u not in result: result.append(u)
-            if len(result)>=limit: break
-    if len(result)<limit:
-        for u in run_query(f'{title} 漫画 在线阅读'):
-            if u not in result: result.append(u)
-            if len(result)>=limit: break
-    if len(result)<limit:
-        for u in run_query(f'{title} 漫画 全集'):
-            if u not in result: result.append(u)
-            if len(result)>=limit: break
-    if len(result)<limit:
-        for u in run_query(f'{title} 漫画 免费'):
-            if u not in result: result.append(u)
-            if len(result)>=limit: break
-    # baidu supports paging (pn param); fetch up to 5 pages for the primary query
-    if len(result)<limit:
-        for pg in range(2,6):
-            for u in run_query(f'{title} 漫画', engines='baidu', pageno=pg):
-                if u not in result: result.append(u)
-                if len(result)>=limit: break
-            if len(result)>=limit: break
-    # Serper (Google results) fills the gap when bing/baidu via SearXNG fall
-    # short on long-tail titles; key-only auth, no cx needed.
-    if len(result)<limit and SERPER_API_KEY:
-        add_candidates(search_serper(f'{title} 漫画',count=100),result)
-    if len(result)<limit and BRAVE_API_KEY:
-        add_candidates(search_brave(f'{title} 漫画',count=50),result)
-    if not result and _google_can_use():
-        add_candidates(search_google(f'{title} 漫画'),result)
-    if not result:
-        print(f"[search] 0 results for: {title[:40]}", flush=True)
-    return result
+    query = f'{title} 漫画'
+    anchor = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', clean_title(title).lower())[:8]
+    results = []
+    answered = False
+    for rows in provider_search(s, query, max(10, limit)):
+        answered = True
+        for row in rows:
+            url = str(row.get('url') or row.get('link') or '')
+            evidence = html.unescape(' '.join(str(row.get(key) or '') for key in ('title','description','snippet'))).lower()
+            evidence = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', evidence)
+            if not url.startswith(('http://','https://')) or url in results or (anchor and anchor not in evidence):
+                continue
+            if host(url) in BLOCKED_DOMAINS or search_blocked(url) or NON_COMIC_PATH.search(url) or BAD_PATH.search(url):
+                continue
+            results.append(url)
+            if len(results) >= limit:
+                return results
+        if results:
+            break
+    if not answered:
+        raise SearchUnavailable('No search provider answered. Check GitHub repository search secrets and quotas.')
+    return results
+
 def audit(s,work,url):
     base={'workId':work['id'],'language':work['language'],'category':work.get('category',''),
           'queryTitle':work['canonicalTitle'],'detailUrl':url,'domain':host(url),'policyVersion':POLICY_VERSION}

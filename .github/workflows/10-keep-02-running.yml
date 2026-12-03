@@ -1,10 +1,7 @@
 name: 10 保持 02 运行
 on:
   schedule:
-    - cron: '3,11,17,23,29,35,41,47,53,59 * * * *'
-  workflow_run:
-    workflows: ['02 分类增量搜索处理']
-    types: [completed]
+    - cron: '13 * * * *'
   workflow_dispatch:
 permissions: {contents: read, actions: write}
 jobs:
@@ -20,18 +17,13 @@ jobs:
           set -euo pipefail
           echo "检查 02-refine-categories.yml 运行状态..."
           NOW=$(date -u +%s)
-          for row in $(gh run list --workflow=02-refine-categories.yml --limit=10 --json databaseId,status,startedAt 2>/dev/null | jq -c '.[]'); do
+          runs=$(gh run list --workflow=02-refine-categories.yml --branch main --limit=20 --json databaseId,status,startedAt)
+          for row in $(jq -c '.[]' <<< "$runs"); do
             STATUS=$(echo "$row" | jq -r .status)
-            if [ "$STATUS" = "in_progress" ] || [ "$STATUS" = "queued" ]; then
+            if [ "$STATUS" = "in_progress" ] || [ "$STATUS" = "queued" ] || [ "$STATUS" = "pending" ]; then
               STARTED=$(echo "$row" | jq -r .startedAt)
               START_TS=$(date -u -d "$STARTED" +%s 2>/dev/null || echo 0)
               AGE=$((NOW - START_TS))
-              if [ "$AGE" -gt 18000 ]; then
-                echo "02 run $(echo "$row" | jq -r .databaseId) in_progress ${AGE}s (>5h)，僵死，取消并重新触发"
-                gh run cancel $(echo "$row" | jq -r .databaseId) 2>/dev/null || true
-                gh workflow run 02-refine-categories.yml --ref main
-                exit 0
-              fi
               echo "02 正在运行 (status=$STATUS, age=${AGE}s)，无需触发"
               exit 0
             fi

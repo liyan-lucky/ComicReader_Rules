@@ -95,6 +95,7 @@ def main() -> int:
     session.headers.update({"User-Agent": engine.UA, "Accept-Language": "zh-CN,zh;q=0.9"})
     started = time.monotonic()
     processed = 0
+    provider_failures = 0
 
     def search_one_work(work):
         wid = str(work["id"])
@@ -147,6 +148,9 @@ def main() -> int:
             if processed > 0 and time.monotonic() - started >= args.job_time_budget:
                 print(f"time budget reached after {processed} works; not starting new searches", flush=True)
                 break
+            if provider_failures >= search_workers:
+                print("[search-provider] stopping after a batch without a working provider", flush=True)
+                break
             if consecutive_empty >= 500:
                 print(f"[search-engine-failure] 连续 {consecutive_empty} 个作品搜索结果为空，判定搜索引擎故障，提前结束本轮", flush=True)
                 break
@@ -156,14 +160,19 @@ def main() -> int:
                 work = futures[future]
                 try:
                     work_id, work_audits = future.result()
+                except engine.SearchUnavailable:
+                    provider_failures += 1
+                    continue
                 except Exception as exc:
                     print(f"  ERROR [{work['canonicalTitle'][:30]}]: {exc}", flush=True)
                     continue
-                prior_good = [item for item in existing.get(work_id, []) if item.get("status") == "verified"
-                              and item.get("policyVersion") == engine.POLICY_VERSION]
-                replayed_urls = {str(item.get("detailUrl", "")) for item in work_audits}
-                existing[work_id] = work_audits + [item for item in prior_good
-                                                   if str(item.get("detailUrl", "")) not in replayed_urls]
+                provider_failures = 0
+                prior = {str(item.get("detailUrl", "")): item for item in existing.get(work_id, [])}
+                for item in work_audits:
+                    url = str(item.get("detailUrl", ""))
+                    if prior.get(url, {}).get("status") != "verified" or item.get("status") == "verified":
+                        prior[url] = item
+                existing[work_id] = list(prior.values())
                 entries[work_id]["status"] = "searched"
                 entries[work_id]["searchedAt"] = now()
                 processed += 1
@@ -178,8 +187,8 @@ def main() -> int:
 
     save_progress()
     searched_count = sum(item["status"] == "searched" for item in entries.values())
-    print(f"progress: {searched_count}/{len(entries)} ({searched_count * 100 // len(entries)}%), pending={len(entries)-searched_count}")
-    return 0
+    print(f"progress: {searched_count}/{len(entries)} ({searched_count * 100 // max(1, len(entries))}%), pending={len(entries)-searched_count}")
+    return 1 if provider_failures >= search_workers else 0
 
 
 if __name__ == "__main__":

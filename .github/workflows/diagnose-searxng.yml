@@ -1,45 +1,32 @@
-name: 诊断 searxng 搜索
+name: GitHub 搜索连通性验证
 on:
   workflow_dispatch:
-permissions: {contents: read}
+permissions:
+  contents: read
 jobs:
-  diagnose:
+  search:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    services:
-      searxng:
-        image: ghcr.io/liyan-lucky/searxng_diy:latest
-        ports: ['8080:8080']
+    timeout-minutes: 5
     env:
-      SEARXNG_URL: http://localhost:8080
-      SEARXNG_API_TOKEN: ${{ secrets.SEARXNG_API_TOKEN || '' }}
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GOOGLE_CX: ${{ secrets.GOOGLE_CX }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install requests beautifulsoup4 lxml
-      - name: 诊断 searxng 搜索请求
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: 检查公开搜索并统计候选
         run: |
-          python - <<'PY'
-          import os, requests, json, time
-          endpoint = os.getenv('SEARXNG_URL','http://localhost:8080').rstrip('/') + '/search'
-          token = os.getenv('SEARXNG_API_TOKEN','')
-          print(f"endpoint={endpoint} token_len={len(token)}")
-          s = requests.Session()
-          q = '"斗破苍穹" 漫画 在线阅读 章节'
-          for attempt in range(3):
-              r = s.get(endpoint, params={'q': q, 'format': 'json', 'language': 'zh-CN'},
-                        headers={'X-Search-Token': token}, timeout=20)
-              print(f"attempt {attempt}: HTTP {r.status_code}, body[:200]={r.text[:200]!r}")
-              if r.status_code == 200:
-                  results = r.json().get('results', [])
-                  print(f"results={len(results)}")
-                  for x in results[:5]:
-                      print("  -", str(x.get('url',''))[:90])
-                  break
-              time.sleep(3)
-          # 再测不带 token 的对照
-          r2 = s.get(endpoint, params={'q': q, 'format': 'json'}, headers={}, timeout=20)
-          print(f"no-token: HTTP {r2.status_code}, body[:120]={r2.text[:120]!r}")
+          PYTHONPATH=scripts python - <<'PY'
+          import requests
+          import audit_category_sources as search
+          titles = ["斗破苍穹", "再婚皇后", "一人之下", "镖人", "万相之王"]
+          with requests.Session() as session:
+              counts = [len(search.search(session, title, 8)) for title in titles]
+          for title, count in zip(titles, counts):
+              print(f"{title}: {count} candidates")
+          if sum(count > 0 for count in counts) < 3:
+              raise SystemExit("Search returned candidates for fewer than 3 of 5 known titles.")
           PY

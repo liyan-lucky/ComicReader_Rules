@@ -33,24 +33,24 @@ jobs:
         with: {name: 'domain-${{ strategy.job-index }}', path: out/}
   merge:
     needs: analyze
-    if: always()
+    if: needs.analyze.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
-      - run: rm -f generated/v3/domain-rules/*.json
       - uses: actions/download-artifact@v4
-        with: {pattern: domain-*, path: generated/v3/domain-rules, merge-multiple: true}
-        continue-on-error: true
+        with: {pattern: domain-*, path: incoming-domain-rules, merge-multiple: true}
+      - name: 合并本轮回放通过的规则，保留其余记录
+        run: |
+          python scripts/merge_verified_domains.py incoming-domain-rules generated/v3/domain-rules
       - run: python scripts/merge_domain_rules.py --input-dir generated/v3/domain-rules --ledger generated/v3/domain_ledger.zh-Hans.json --output rules/index.zh-Hans.json
       - run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A
+          git add generated/v3/domain-rules rules/index.zh-Hans.json
           git diff --cached --quiet || git commit -m 'rules: rebuild verified domain rules'
           bash scripts/ci_push_with_retry.sh
       - name: 触发 06 发布规则
-        if: always()
         env: {GH_TOKEN: '${{ github.token }}'}
         run: gh workflow run 06-publish-rules.yml --ref main

@@ -18,15 +18,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install -r requirements.txt
-      - name: 备份当前 catalog（防止发布覆盖丢失历史数据）
-        run: |
-          if [ -f catalog/catalog.zh-Hans.json ]; then
-            mkdir -p catalog/backups
-            BACKUP="catalog/backups/catalog.zh-Hans.$(date -u +%Y%m%d%H%M%S).json"
-            cp catalog/catalog.zh-Hans.json "$BACKUP"
-            ls -t catalog/backups/catalog.zh-Hans.*.json | tail -n +11 | xargs rm -f 2>/dev/null || true
-            echo "Backed up to $BACKUP, keeping latest 10"
-          fi
       # Publishing the visible App index must not wait for the much slower
       # per-domain readability replay.  Every title has a local all-web-search
       # fallback; verified sources are attached as they become available.

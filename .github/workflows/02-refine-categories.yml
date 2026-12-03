@@ -6,17 +6,14 @@ permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-category-pipelines, cancel-in-progress: false}
 jobs:
   category_pipeline:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     strategy:
       fail-fast: false
       max-parallel: 16
       matrix:
         category: [lianai, xuanhuan, yineng, kongbu, juqing, kehuan, xuanyi, qihuan, maoxian, fanzui, dongzuo, richang, jingji, wuxia, lishi, zhanzheng]
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 50
     env:
-      SEARXNG_URL: ${{ secrets.NAS_SEARCH_URL }}
-      SEARXNG_API_TOKEN: ${{ secrets.NAS_SEARCH_TOKEN }}
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       GOOGLE_CX: ${{ secrets.GOOGLE_CX }}
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
@@ -27,15 +24,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
-      - name: 诊断 NAS 代理连通性
-        run: |
-          echo "SEARXNG_URL=$SEARXNG_URL"
-          curl -sv --connect-timeout 10 "$SEARXNG_URL/health" -H "X-Search-Token: $SEARXNG_API_TOKEN" 2>&1 || echo "CONNECT FAILED"
-        env:
-          SEARXNG_URL: ${{ env.SEARXNG_URL }}
-          SEARXNG_API_TOKEN: ${{ env.SEARXNG_API_TOKEN }}
-      - name: 设置审计抓取代理 URL
-        run: echo "FETCH_PROXY_URL=${SEARXNG_URL}/fetch" >> $GITHUB_ENV
       - name: 恢复本类逐书检查点
         uses: actions/cache@v4
         with:
@@ -48,10 +36,12 @@ jobs:
           test ! -f 'state/search/zh-Hans/${{ matrix.category }}.json' || cp 'state/search/zh-Hans/${{ matrix.category }}.json' 'out/state/search/zh-Hans/${{ matrix.category }}.json'
           test ! -f 'generated/v3/audits/${{ matrix.category }}.jsonl' || cp 'generated/v3/audits/${{ matrix.category }}.jsonl' 'out/generated/v3/audits/${{ matrix.category }}.jsonl'
       - name: 搜索本类未标记作品并回写进度
-        run: python scripts/incremental_category_search.py --parameters 'parameters/catalog/zh-Hans/${{ matrix.category }}.json' --category-config 'config/categories/${{ matrix.category }}.json' --state 'out/state/search/zh-Hans/${{ matrix.category }}.json' --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --checkpoint-dir 'checkpoints/${{ matrix.category }}' --max-works 2000 --search-workers 3 --job-time-budget 13800
+        run: python scripts/incremental_category_search.py --parameters 'parameters/catalog/zh-Hans/${{ matrix.category }}.json' --category-config 'config/categories/${{ matrix.category }}.json' --state 'out/state/search/zh-Hans/${{ matrix.category }}.json' --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --checkpoint-dir 'checkpoints/${{ matrix.category }}' --max-works 30 --search-workers 3 --job-time-budget 2400
       - name: 汇总本类唯一最佳源文件
+        if: '!cancelled()'
         run: python scripts/select_sources.py --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --output 'out/generated/v3/best/${{ matrix.category }}.json'
       - uses: actions/upload-artifact@v4
+        if: '!cancelled()'
         with: {name: 'category-progress-${{ matrix.category }}', path: out/}
   merge:
     needs: category_pipeline
@@ -72,7 +62,6 @@ jobs:
         run: |
           mkdir -p state generated/v3/audits generated/v3/best
           python scripts/safe_merge_artifacts.py merged .
-          find generated/v3/audits generated/v3/best -mindepth 1 -type d -exec rm -rf {} + 2>/dev/null || true
       - name: 重新生成各分类最佳源文件（确保rejected含domain字段）
         run: |
           for f in generated/v3/audits/*.jsonl; do
@@ -88,31 +77,13 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A
+          git add state/search/zh-Hans generated/v3/audits generated/v3/best generated/v3/best_sources.zh-Hans.json generated/v3/domain_ledger.zh-Hans.json generated/v3/search_cycle.zh-Hans.json
           git diff --cached --quiet || git commit -m 'search: advance category progress'
           bash scripts/ci_push_with_retry.sh
-      - name: 每批完成后显式传递到 03
-        if: always()
+      - name: 发布目录并启动兼容性回放
+        if: steps.cycle.outcome == 'success' && needs.category_pipeline.result == 'success'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          for i in 1 2 3; do
-            gh workflow run 03-batch-replay.yml --ref main && break
-            echo "触发 03 失败 (尝试 $i/3)，等待 10s 重试..."
-            sleep 10
-          done
-      - name: 自触发下一轮搜索（与下游链并行，不等待 03→08）
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PENDING: ${{ steps.cycle.outputs.pending }}
-        run: |
-          if [ "${PENDING}" = "true" ]; then
-            echo "pending=${PENDING}，触发下一轮 02（与 03→08 下游链并行）..."
-            for i in 1 2 3; do
-              gh workflow run 02-refine-categories.yml --ref main && break
-              echo "自触发 02 失败 (尝试 $i/3)，等待 10s 重试..."
-              sleep 10
-            done
-          else
-            echo "pending=${PENDING}，全目录搜索完成，不再自触发"
-          fi
+          set -euo pipefail
+          gh workflow run 11-publish-online-title-index.yml --ref main
+          gh workflow run 03-batch-replay.yml --ref main

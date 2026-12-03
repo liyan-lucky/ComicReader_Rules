@@ -40,20 +40,38 @@ def verify_image(url: str, timeout: int = 15) -> dict:
         return {"reachable": False, "validImage": False, "error": type(exc).__name__}
 
 
-def build(catalog: dict, online: bool = True) -> dict:
+def build(catalog: dict, online: bool = True, previous: tuple = ()) -> dict:
     entries = []
+    seen_work_ids = set()
+    proofs = {}
+    previous_by_binding = {
+        (item.get("workId"), item.get("detailUrl"), item.get("coverUrl")): item
+        for item in previous
+        if item.get("confidence") == "verified-title-bound-cover"
+        and item.get("imageProof", {}).get("validImage")
+    }
     for category in catalog.get("categories", {}).values():
         for item in category.get("items", []):
             if item.get("validationPolicy") != "readability-v5":
                 continue
             title = str(item.get("title", "")).strip()
+            work_id = str(item.get("id", ""))
+            if not work_id or work_id in seen_work_ids:
+                continue
+            fallback = None
             for rank, source in enumerate(item.get("sources", []), 1):
                 cover = str(source.get("coverUrl", ""))
-                if not title or not cover.startswith("https://"):
+                detail = str(source.get("detailUrl", ""))
+                if not title or not cover.startswith("https://") or not detail.startswith("https://"):
                     continue
-                proof = verify_image(cover) if online else {"reachable": True, "validImage": True,
+                if online and cover not in proofs:
+                    proofs[cover] = verify_image(cover)
+                proof = proofs[cover] if online else {"reachable": True, "validImage": True,
                     "contentType": "image/test", "byteSize": 10000, "sha256": "offline"}
                 if not proof.get("validImage"):
+                    prior = previous_by_binding.get((work_id, detail, cover))
+                    if not proof.get("reachable") and prior and prior.get("titleKey") == title_key(title):
+                        fallback = fallback or prior
                     continue
                 entries.append({"workId": str(item.get("id", "")), "title": title,
                     "titleKey": title_key(title), "language": str(item.get("language", "zh-Hans")),
@@ -61,7 +79,11 @@ def build(catalog: dict, online: bool = True) -> dict:
                     "domain": str(source.get("domain", "")), "sourceRank": rank,
                     "verifiedChapterCount": len(source.get("chapters", [])),
                     "confidence": "verified-title-bound-cover", "imageProof": proof})
+                seen_work_ids.add(work_id)
                 break
+            if fallback is not None and work_id not in seen_work_ids:
+                entries.append(fallback)
+                seen_work_ids.add(work_id)
     now = datetime.now(timezone.utc)
     return {"schema": "comic_cover_accuracy_index_v1", "version": now.strftime("%Y%m%d%H%M%S"),
         "updatedAt": now.isoformat(), "language": {"code": "zh-Hans", "name": "简体中文"},
@@ -74,7 +96,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    result = build(json.loads(args.catalog.read_text(encoding="utf-8-sig")), not args.offline)
+    previous = {}
+    if args.output.exists() and not args.offline:
+        previous = json.loads(args.output.read_text(encoding="utf-8-sig"))
+    result = build(json.loads(args.catalog.read_text(encoding="utf-8-sig")), not args.offline,
+                   tuple(previous.get("entries", ())))
+    if result["entries"] == previous.get("entries"):
+        print(f"kept {result['count']} existing covers; no changes")
+        return 0
+    if not result["entries"] and previous.get("entries"):
+        raise SystemExit("Refusing to overwrite the published cover index with an empty result.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"published {result['count']} verified title-bound covers")
