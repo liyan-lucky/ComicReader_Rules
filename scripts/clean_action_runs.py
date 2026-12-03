@@ -1,8 +1,10 @@
 """Preview all records or drain a fixed set of completed runs in safe batches."""
+import gzip
 import json
 import os
 import time
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -19,11 +21,14 @@ def api(path, method="GET", **params):
     request = Request(url, method=method, headers={
         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
         "Accept": "application/vnd.github+json",
+        "Accept-Encoding": "gzip",
     })
     for attempt in range(4):
         try:
             with urlopen(request, timeout=20) as response:
                 body = response.read()
+                if response.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
                 return json.loads(body) if body else {}
         except HTTPError as error:
             body = error.read().decode("utf-8", errors="replace")
@@ -57,12 +62,28 @@ def list_runs(endpoint, filters):
         page += 1
 
 
+def preview_runs(endpoint):
+    def page(number):
+        return api(endpoint, per_page=100, page=number)["workflow_runs"]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        start = 1
+        while True:
+            for batch in pool.map(page, range(start, start + 4)):
+                yield from batch
+                if len(batch) < 100:
+                    return
+            start += 4
+            if (start - 1) % 20 == 0:
+                print(f"Scanned {start - 1} pages", flush=True)
+
+
 def process(endpoint, protected, dry_run, cutoff):
     stats = {"eligible": 0, "protected": 0, "deleted": 0, "changed": 0}
     seen = set()
     targets = []
-    filters = {} if dry_run else {"status": "completed", "created": "<=" + cutoff}
-    for run in list_runs(endpoint, filters):
+    runs = preview_runs(endpoint) if dry_run else list_runs(endpoint, {"status": "completed", "created": "<=" + cutoff})
+    for run in runs:
         run_id = run.get("id")
         if not isinstance(run_id, int) or run_id in seen:
             continue

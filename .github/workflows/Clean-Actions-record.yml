@@ -45,7 +45,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: 清理-actions-运行记录
+  group: ${{ inputs.dry_run && 'actions-cleanup-preview' || 'actions-cleanup-execute' }}
   cancel-in-progress: false
 
 jobs:
