@@ -206,10 +206,11 @@ def search_diy(session, title, language, limit):
     endpoint = os.getenv('DIY_SEARCH_URL', '')
     if not endpoint:
         return []
+    locale = {'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW'}.get(language, language)
     try:
         response = session.get(endpoint, params={'q': title, 'format': 'json',
                                 'engines': 'dongman comics,tencent comics',
-                                'language': language}, timeout=8)
+                                'language': locale}, timeout=8)
         response.raise_for_status()
         rows = response.json().get('results', [])
     except (requests.RequestException, ValueError):
