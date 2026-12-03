@@ -60,7 +60,9 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: scripts/clean_action_runs.py
+          sparse-checkout-cone-mode: false
 
       - name: 清理所有已结束的运行记录
         run: python scripts/clean_action_runs.py

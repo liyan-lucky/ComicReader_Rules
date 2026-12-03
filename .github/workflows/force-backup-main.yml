@@ -23,9 +23,9 @@ jobs:
       - name: 校验确认参数
         id: confirm
         shell: bash
+        env: {INPUT_CONFIRM: '${{ inputs.confirm }}'}
         run: |
           set -euo pipefail
-          INPUT_CONFIRM="${{ github.event.inputs.confirm }}"
           if [ "$INPUT_CONFIRM" != "YES" ]; then
             echo "should_run=false" >> "$GITHUB_OUTPUT"
             echo "skip_reason=确认参数不是 YES，本次不执行 backup 覆盖。" >> "$GITHUB_OUTPUT"

@@ -76,6 +76,11 @@ def main() -> int:
         "rules": rules,
     }
     output = Path("generated/v3/cover_rules.zh-Hans.json")
+    if output.exists():
+        existing = json.loads(output.read_text(encoding="utf-8-sig"))
+        if existing.get("schema") == out["schema"] and existing.get("rules") == rules:
+            print(f"{len(rules)} cover rules unchanged; keeping the published version")
+            return 0
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {output} with {len(rules)} cover discovery rules")

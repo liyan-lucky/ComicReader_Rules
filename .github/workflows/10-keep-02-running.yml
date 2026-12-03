@@ -9,24 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with: {ref: main}
-      - name: 检查 02 是否在运行，未运行或僵死则触发
+      - name: 02 没有未结束任务时触发
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set -euo pipefail
           echo "检查 02-refine-categories.yml 运行状态..."
-          NOW=$(date -u +%s)
-          runs=$(gh run list --workflow=02-refine-categories.yml --branch main --limit=20 --json databaseId,status,startedAt)
-          for row in $(jq -c '.[]' <<< "$runs"); do
-            STATUS=$(echo "$row" | jq -r .status)
-            if [ "$STATUS" = "in_progress" ] || [ "$STATUS" = "queued" ] || [ "$STATUS" = "pending" ]; then
-              STARTED=$(echo "$row" | jq -r .startedAt)
-              START_TS=$(date -u -d "$STARTED" +%s 2>/dev/null || echo 0)
-              AGE=$((NOW - START_TS))
-              echo "02 正在运行 (status=$STATUS, age=${AGE}s)，无需触发"
-              exit 0
-            fi
-          done
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow=02-refine-categories.yml --branch main --limit=30 --json databaseId,status)
+          if jq -e 'any(.[]; .status != "completed")' <<< "$runs" >/dev/null; then
+            echo "02 已有未结束的任务，无需再次触发"
+            exit 0
+          fi
           echo "02 未运行，触发新一轮搜索..."
-          gh workflow run 02-refine-categories.yml --ref main
+          gh workflow run 02-refine-categories.yml --repo "$GITHUB_REPOSITORY" --ref main

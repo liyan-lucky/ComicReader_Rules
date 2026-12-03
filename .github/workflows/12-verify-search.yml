@@ -24,22 +24,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 启动本次运行专用的 DIY 搜索实例
         if: inputs.compare_diy
-        run: |
-          image=ghcr.io/liyan-lucky/searxng_diy:latest
-          if ! timeout 100s docker pull "$image"; then
-            echo 'DIY image unavailable' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          docker image inspect --format '{{index .RepoDigests 0}}' "$image"
-          docker run -d --name search-diy -p 127.0.0.1:8080:8080 "$image"
-          for attempt in {1..15}; do
-            if curl -fsS --max-time 2 http://127.0.0.1:8080/ -o /dev/null; then
-              echo "DIY_SEARCH_URL=http://127.0.0.1:8080/search" >> "$GITHUB_ENV"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo 'DIY image started but did not become ready' >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/start_diy_search.sh
       - run: python scripts/verify_search_coverage.py
       - uses: actions/upload-artifact@v4
         if: always()
