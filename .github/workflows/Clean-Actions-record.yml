@@ -9,18 +9,6 @@ on:
         default: true
         type: boolean
 
-      keep_latest_runs:
-        description: '【运行记录】每个 workflow 保留最近 N 条；0=不保留旧记录'
-        required: true
-        default: '0'
-        type: string
-
-      workflow_name_filter:
-        description: '【运行记录】只清理名称包含此文本的 workflow；all=全部 workflow'
-        required: true
-        default: 'all'
-        type: string
-
       clean_tags:
         description: '【标签】是否清理 Git tag；默认 false=不清理标签'
         required: true
@@ -62,9 +50,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       CURRENT_RUN_ID: ${{ github.run_id }}
-      DRY_RUN: ${{ github.event_name == 'schedule' && false || inputs.dry_run }}
-      KEEP_LATEST_RUNS: ${{ github.event_name == 'schedule' && '0' || inputs.keep_latest_runs }}
-      WORKFLOW_NAME_FILTER: ${{ github.event_name == 'schedule' && 'all' || inputs.workflow_name_filter }}
+      DRY_RUN: ${{ inputs.dry_run }}
       CLEAN_TAGS: ${{ github.event_name == 'schedule' && false || inputs.clean_tags }}
       TAG_PREFIX: ${{ github.event_name == 'schedule' && 'search-rules-' || inputs.tag_prefix }}
       CLEAN_RELEASES: ${{ github.event_name == 'schedule' && false || inputs.clean_releases }}
@@ -76,149 +62,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 清理所有脚本运行记录
-        run: |
-          set -euo pipefail
-
-          python - <<'PY'
-          import json
-          import os
-          import subprocess
-
-          repo = os.environ["REPO"]
-          current_run_id = str(os.environ.get("CURRENT_RUN_ID", ""))
-          dry_run = os.environ.get("DRY_RUN", "true") == "true"
-          keep_latest = int(os.environ.get("KEEP_LATEST_RUNS") or "0")
-          name_filter = (os.environ.get("WORKFLOW_NAME_FILTER") or "all").strip().lower()
-
-          summary_lines = [
-              "## Actions 运行记录清理汇总",
-              "",
-              "- 默认行为：安全预览，不会真的删除；只有 dry_run=false 才会执行删除",
-              f"- dry_run：{dry_run}",
-              f"- keep_latest_runs：{keep_latest}",
-              f"- workflow_name_filter：{name_filter}",
-              "- 清理范围：GitHub Actions workflow runs",
-              "- 不清理：Release / Tag / 仓库文件，除非单独开启对应选项",
-              "- 当前这一次清理任务本身不会删除",
-              "",
-          ]
-
-          def gh_json(args):
-              raw = subprocess.check_output(["gh", "api", *args], text=True)
-              return json.loads(raw) if raw.strip() else {}
-
-          def gh_delete(path):
-              if dry_run:
-                  print(f"[dry-run] DELETE {path}")
-                  return True
-
-              completed = subprocess.run(
-                  ["gh", "api", "-X", "DELETE", path],
-                  text=True,
-                  capture_output=True,
-              )
-
-              if completed.returncode != 0:
-                  print(f"[skip] {path}: {completed.stderr.strip()}")
-                  return False
-
-              return True
-
-          workflows = gh_json([f"/repos/{repo}/actions/workflows?per_page=100"]).get("workflows", [])
-
-          total_deleted = 0
-          total_skipped = 0
-          total_seen = 0
-
-          for workflow in workflows:
-              workflow_id = workflow.get("id")
-              workflow_name = workflow.get("name") or workflow.get("path") or str(workflow_id)
-
-              if name_filter != "all" and name_filter not in str(workflow_name).lower():
-                  continue
-
-              runs = []
-              page = 1
-
-              while True:
-                  payload = gh_json([
-                      f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=100&page={page}"
-                  ])
-                  batch = payload.get("workflow_runs", [])
-
-                  if not batch:
-                      break
-
-                  runs.extend(batch)
-                  page += 1
-
-                  if page > 100:
-                      break
-
-              runs.sort(key=lambda item: item.get("created_at") or "", reverse=True)
-
-              protected = set(str(item.get("id")) for item in runs[:keep_latest]) if keep_latest > 0 else set()
-
-              deleted_for_workflow = 0
-              skipped_for_workflow = 0
-
-              for run in runs:
-                  run_id = str(run.get("id"))
-                  run_status = str(run.get("status", ""))
-
-                  if not run_id:
-                      continue
-
-                  # 不删除当前正在执行的清理流程
-                  if run_id == current_run_id:
-                      skipped_for_workflow += 1
-                      total_skipped += 1
-                      continue
-
-                  # 不删除正在运行或排队的 run
-                  if run_status in ("in_progress", "queued", "waiting"):
-                      skipped_for_workflow += 1
-                      total_skipped += 1
-                      continue
-
-                  # 保留最近 N 条
-                  if run_id in protected:
-                      skipped_for_workflow += 1
-                      total_skipped += 1
-                      continue
-
-                  total_seen += 1
-
-                  if gh_delete(f"/repos/{repo}/actions/runs/{run_id}"):
-                      deleted_for_workflow += 1
-                      total_deleted += 1
-                  else:
-                      skipped_for_workflow += 1
-                      total_skipped += 1
-
-              summary_lines.append(
-                  f"- {workflow_name}: 清理 {deleted_for_workflow} 条，跳过 {skipped_for_workflow} 条"
-              )
-
-          summary_lines.extend([
-              "",
-              f"总计可清理运行记录：{total_seen}",
-              f"总计已清理运行记录：{total_deleted}",
-              f"总计跳过运行记录：{total_skipped}",
-          ])
-
-          output = "\n".join(summary_lines) + "\n"
-          print(output)
-
-          with open("cleanup-summary.md", "w", encoding="utf-8") as f:
-              f.write(output)
-
-          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary_path:
-              with open(summary_path, "a", encoding="utf-8") as f:
-                  f.write(output)
-          PY
+      - name: 清理所有已结束的运行记录
+        run: python scripts/clean_action_runs.py
 
       - name: 清理 Release
         if: inputs.clean_releases == true
