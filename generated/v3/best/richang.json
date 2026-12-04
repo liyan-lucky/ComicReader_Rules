@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-04T09:20:17.166098+00:00",
+  "generatedAt": "2026-12-04T09:32:07.596294+00:00",
   "selected": [
     {
       "workId": "0026f8830ba7370f",
@@ -163153,6 +163153,52 @@
       "status": "unreachable",
       "rejectionReasons": [
         "ConnectTimeout: HTTPSConnectionPool(host='www.aiguoman.com', port=443): Max retries exceeded with url: /chapter/158054-35911.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.aiguoman.com', port=443) at 0x7eb26872a600>, 'Connection to www.aiguoman.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c462755fde83d223",
+      "language": "zh-Hans",
+      "title": "想要300万元！",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/446018",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/446018 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c462755fde83d223",
+      "language": "zh-Hans",
+      "title": "想要300万元！",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/26182/337387.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c462755fde83d223",
+      "language": "zh-Hans",
+      "title": "想要300万元！",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-xiangyao-300-wanyuan/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",

@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-04T09:20:11.398393+00:00",
+  "generatedAt": "2026-12-04T09:32:03.858994+00:00",
   "selected": [
     {
       "workId": "003800cff7469bfa",
@@ -431729,6 +431729,51 @@
       "status": "unreachable",
       "rejectionReasons": [
         "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/37318/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x74157ca1f710>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "715cb4227a155b00",
+      "language": "zh-Hans",
+      "title": "东京都立咒术高等专门学校",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/cn/comics/28122",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "715cb4227a155b00",
+      "language": "zh-Hans",
+      "title": "东京都立咒术高等专门学校",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/cn/chapters/409816",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "715cb4227a155b00",
+      "language": "zh-Hans",
+      "title": "东京都立咒术高等专门学校",
+      "domain": "guazimanhua.com",
+      "detailUrl": "https://www.guazimanhua.com/chapter.php?id=1670969",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
