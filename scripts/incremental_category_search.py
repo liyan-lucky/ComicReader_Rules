@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -105,6 +104,7 @@ def main() -> int:
     started = time.monotonic()
     processed = 0
     errors = 0
+    deferred = 0
     stop_reason = "no_pending" if not selected else "batch_complete"
 
     def search_one_work(work):
@@ -141,11 +141,24 @@ def main() -> int:
                             print(f"  AUDIT ERROR [{work['canonicalTitle'][:30]}] {url}: {exc}", flush=True)
             audit_candidates(urls)
             if not any(item.get("status") == "verified" for item in audits):
-                audit_candidates(engine.search_diy(session, title, work["language"], limit=3))
+                try:
+                    audit_candidates(engine.search_diy(
+                        session, title, work["language"], limit=3, strict=unavailable is not None))
+                    diy_answered = True
+                except engine.SearchUnavailable:
+                    diy_answered = False
+                if unavailable is not None and not any(item.get("status") == "verified" for item in audits):
+                    try:
+                        audit_candidates(engine.search_diy(
+                            session, title, work["language"], limit=3, web=True, strict=True))
+                        diy_answered = True
+                    except engine.SearchUnavailable:
+                        if not diy_answered:
+                            raise engine.SearchUnavailable("Web APIs and SearXNG are unavailable.") from None
             if unavailable is not None and not any(item.get("status") == "verified" for item in audits):
-                raise unavailable
+                return wid, audits, False
             ckpt.write_text(json.dumps({"workFingerprint": entries[wid]["workFingerprint"], "workId": wid, "audits": audits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        return wid, audits
+        return wid, audits, True
 
     search_workers = max(1, args.search_workers)
 
@@ -181,7 +194,7 @@ def main() -> int:
             for future in as_completed(futures):
                 work = futures[future]
                 try:
-                    work_id, work_audits = future.result()
+                    work_id, work_audits, completed = future.result()
                 except Exception as exc:
                     print(f"  ERROR [{work['canonicalTitle'][:30]}]: {exc}", flush=True)
                     entries[str(work["id"])]["lastAttemptAt"] = now()
@@ -194,6 +207,10 @@ def main() -> int:
                     if prior.get(url, {}).get("status") != "verified" or item.get("status") == "verified":
                         prior[url] = item
                 existing[work_id] = list(prior.values())
+                if not completed:
+                    entries[work_id]["lastAttemptAt"] = now()
+                    deferred += 1
+                    continue
                 entries[work_id]["status"] = "searched"
                 entries[work_id]["searchedAt"] = now()
                 processed += 1
@@ -202,7 +219,7 @@ def main() -> int:
                     save_progress()
                     print(f"  [checkpoint] saved {processed} works", flush=True)
 
-            if chunk_errors == len(chunk) and not os.getenv("DIY_SEARCH_URL"):
+            if chunk_errors == len(chunk):
                 stop_reason = "batch_errors"
                 print("All searches in this batch failed; retaining unprocessed works for retry.", flush=True)
                 break
@@ -210,7 +227,9 @@ def main() -> int:
     save_progress()
     searched_count = sum(item["status"] == "searched" for item in entries.values())
     print(f"progress: {searched_count}/{len(entries)} ({searched_count * 100 // max(1, len(entries))}%), pending={len(entries)-searched_count}")
-    print(f"batch: completed={processed}/{len(selected)}, errors={errors}, stop={stop_reason}", flush=True)
+    if deferred:
+        print(f"::warning::{deferred} works remain pending: web APIs unavailable and fallback found no verified source.", flush=True)
+    print(f"batch: completed={processed}/{len(selected)}, deferred={deferred}, errors={errors}, stop={stop_reason}", flush=True)
     return 1 if errors else 0
 
 

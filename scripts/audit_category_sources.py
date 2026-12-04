@@ -272,30 +272,43 @@ def search(s,title,limit,search_terms=None):
               for urls in grouped.values() if rank < len(urls)]
     return ranked[:limit]
 
-def search_diy(session, title, language, limit):
+def search_diy(session, title, language, limit, *, web=False, strict=False):
     endpoint = os.getenv('DIY_SEARCH_URL', '')
     if not endpoint:
+        if strict:
+            raise SearchUnavailable('SearXNG fallback is not running.')
         return []
     locale = {'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW'}.get(language, language)
     try:
-        response = session.get(endpoint, params={'q': title, 'format': 'json',
-                                'engines': 'dongman comics,tencent comics',
-                                'language': locale}, timeout=8)
+        params = {'q': f'{title} 漫画' if web else title, 'format': 'json', 'language': locale}
+        if not web:
+            params['engines'] = 'dongman comics,tencent comics'
+        response = session.get(endpoint, params=params, timeout=12)
         response.raise_for_status()
-        rows = response.json().get('results', [])
+        payload = response.json()
+        rows = payload.get('results') if isinstance(payload, dict) else None
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise ValueError('invalid SearXNG result list')
+        failed = {item[0] for item in payload.get('unresponsive_engines', [])
+                  if isinstance(item, list) and item}
+        if strict and not web and not rows and {'dongman comics', 'tencent comics'} <= failed:
+            raise SearchUnavailable('Both SearXNG publisher searches are unavailable.')
     except (requests.RequestException, ValueError):
+        if strict:
+            raise SearchUnavailable('SearXNG fallback did not return valid search results.') from None
         return []
     results = []
     for row in rows:
         url = str(row.get('url') or '')
-        if not url.startswith('https://') or host(url) not in {'dongmanmanhua.cn', 'ac.qq.com'}:
+        if not url.startswith('https://') or (not web and host(url) not in {'dongmanmanhua.cn', 'ac.qq.com'}):
             continue
-        if host(url) in BLOCKED_DOMAINS or search_blocked(url) or url in results:
+        if host(url) in BLOCKED_DOMAINS or search_blocked(url) or url in results or (web and (
+                BAD_PATH.search(url) or NON_COMIC_PATH.search(url))):
             continue
         if same_title(title, str(row.get('title') or ''), language):
             results.append(url)
     if results:
-        print(f'[diy-search] {title}: {len(results)} matched publisher URLs', flush=True)
+        print(f'[diy-search] {title}: {len(results)} matched {"web" if web else "publisher"} URLs', flush=True)
     return results[:limit]
 
 
