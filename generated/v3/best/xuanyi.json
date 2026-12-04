@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-04T20:08:10.015938+00:00",
+  "generatedAt": "2026-12-04T21:08:50.471170+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -62121,6 +62121,36 @@
       "status": "rejected",
       "rejectionReasons": [
         "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7d36811f2c48ebe1",
+      "language": "zh-Hans",
+      "title": "LADY COOL 酷女郎",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/chapters/127640",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/252898",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/252898 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
