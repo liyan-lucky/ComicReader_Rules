@@ -5,12 +5,31 @@ on:
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-category-pipelines, cancel-in-progress: false}
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      categories: ${{ steps.plan.outputs.categories }}
+      batch_size: ${{ steps.plan.outputs.batch_size }}
+      revision: ${{ steps.plan.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - id: plan
+        run: |
+          python scripts/plan_category_search.py
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   category_pipeline:
+    needs: plan
+    if: needs.plan.outputs.categories != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 4
       matrix:
-        category: [lianai, xuanhuan, yineng, kongbu, juqing, kehuan, xuanyi, qihuan, maoxian, fanzui, dongzuo, richang, jingji, wuxia, lishi, zhanzheng]
+        category: ${{ fromJSON(needs.plan.outputs.categories) }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
@@ -20,7 +39,7 @@ jobs:
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: '${{ github.sha }}'}
+        with: {ref: '${{ needs.plan.outputs.revision }}'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
@@ -40,7 +59,8 @@ jobs:
           test ! -f 'state/search/zh-Hans/${{ matrix.category }}.json' || cp 'state/search/zh-Hans/${{ matrix.category }}.json' 'out/state/search/zh-Hans/${{ matrix.category }}.json'
           test ! -f 'generated/v3/audits/${{ matrix.category }}.jsonl' || cp 'generated/v3/audits/${{ matrix.category }}.jsonl' 'out/generated/v3/audits/${{ matrix.category }}.jsonl'
       - name: 搜索本类未标记作品并回写进度
-        run: python scripts/incremental_category_search.py --parameters 'parameters/catalog/zh-Hans/${{ matrix.category }}.json' --category-config 'config/categories/${{ matrix.category }}.json' --state 'out/state/search/zh-Hans/${{ matrix.category }}.json' --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --checkpoint-dir 'checkpoints/${{ matrix.category }}' --max-works 30 --search-workers 3 --job-time-budget 2400
+        env: {BATCH_SIZE: '${{ needs.plan.outputs.batch_size }}'}
+        run: python scripts/incremental_category_search.py --parameters 'parameters/catalog/zh-Hans/${{ matrix.category }}.json' --category-config 'config/categories/${{ matrix.category }}.json' --state 'out/state/search/zh-Hans/${{ matrix.category }}.json' --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --checkpoint-dir 'checkpoints/${{ matrix.category }}' --max-works "$BATCH_SIZE" --search-workers 3 --job-time-budget 2400
       - name: 汇总本类唯一最佳源文件
         if: '!cancelled()'
         run: python scripts/select_sources.py --audits 'out/generated/v3/audits/${{ matrix.category }}.jsonl' --output 'out/generated/v3/best/${{ matrix.category }}.json'
@@ -48,8 +68,8 @@ jobs:
         if: '!cancelled()'
         with: {name: 'category-progress-${{ matrix.category }}', path: out/}
   merge:
-    needs: category_pipeline
-    if: '!cancelled()'
+    needs: [plan, category_pipeline]
+    if: '!cancelled() && needs.plan.result == ''success'''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -61,6 +81,7 @@ jobs:
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
+        if: needs.category_pipeline.result != 'skipped'
         with: {pattern: category-progress-*, path: merged, merge-multiple: true}
       - name: 安全合并各分类状态和审计结果（不覆盖更好的本地数据）
         run: |
@@ -77,15 +98,21 @@ jobs:
       - id: cycle
         name: 检查全目录并在整轮完成后重置标记
         run: python scripts/finalize_search_cycle.py --state-dir state/search/zh-Hans --cycle-file generated/v3/search_cycle.zh-Hans.json
-      - name: 提交本轮统一进度
+      - name: 提交本批统一进度
+        id: persist
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add state/search/zh-Hans generated/v3/audits generated/v3/best generated/v3/best_sources.zh-Hans.json generated/v3/domain_ledger.zh-Hans.json generated/v3/search_cycle.zh-Hans.json
+          if git diff --cached --quiet -- generated/v3/best_sources.zh-Hans.json generated/v3/domain_ledger.zh-Hans.json; then
+            echo 'sources_changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'sources_changed=true' >> "$GITHUB_OUTPUT"
+          fi
           git diff --cached --quiet || git commit -m 'search: advance category progress'
           bash scripts/ci_push_with_retry.sh
       - name: 发布目录并启动兼容性回放
-        if: steps.cycle.outcome == 'success' && needs.category_pipeline.result == 'success'
+        if: steps.persist.outcome == 'success' && steps.persist.outputs.sources_changed == 'true'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set -euo pipefail

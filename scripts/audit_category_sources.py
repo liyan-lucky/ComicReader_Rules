@@ -263,12 +263,18 @@ def audit(s,work,url):
             return probe_index,{'position':'latest','chapterTitle':chapter_title,'chapterUrl':chapter_url,
                    'imageCount':len(found),'readable':len(found)>=MIN_IMAGES,
                    'firstImageUrl':found[0] if found else ''},set(found)
-        with ThreadPoolExecutor(max_workers=min(len(probe_range),6)) as pool:
-            for probe_index,probe,found_set in [pool.submit(probe_chapter,pi).result() for pi in probe_range]:
-                if probe['readable'] and latest_probe is None:
-                    latest_probe=(probe,found_set);latest_index=probe_index
-                elif latest_probe is None:
-                    latest_probe=(probe,found_set)
+        with ThreadPoolExecutor(max_workers=min(len(probe_range), 4)) as pool:
+            for start in range(0, len(probe_range), 4):
+                # Keep results in newest-first order regardless of request completion order.
+                for probe_index, probe, found_set in pool.map(probe_chapter, probe_range[start:start + 4]):
+                    if probe['readable']:
+                        latest_probe = (probe, found_set)
+                        latest_index = probe_index
+                        break
+                    if latest_probe is None:
+                        latest_probe = (probe, found_set)
+                if latest_probe is not None and latest_probe[0]['readable']:
+                    break
         inaccessible_tail=max(0,original_chapter_count-latest_index-1) if latest_probe and latest_probe[0]['readable'] else 0
         if inaccessible_tail: ch=ch[:latest_index+1]
         indexes=[0,len(ch)//2,len(ch)-1]; positions=['first','middle','latest']; samples=[]; image_sets=[]

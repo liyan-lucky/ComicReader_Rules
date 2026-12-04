@@ -28,6 +28,24 @@ def fingerprint(work: dict, policy: dict, cycle_count: int = 0) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+def search_entries(works, policy, previous):
+    previous_entries = previous.get("entries", {})
+    cycle_count = int(previous.get("cycleCount", 0))
+    entries = {}
+    for work in works:
+        work_id = str(work["id"])
+        work_fp = fingerprint(work, policy, cycle_count)
+        saved = previous_entries.get(work_id, {})
+        searched = saved.get("status") == "searched" and saved.get("workFingerprint") == work_fp
+        entries[work_id] = {
+            "title": work["canonicalTitle"],
+            "workFingerprint": work_fp,
+            "status": "searched" if searched else "pending",
+            "searchedAt": saved.get("searchedAt", "") if searched else "",
+        }
+    return entries
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--parameters", type=Path, required=True)
@@ -45,7 +63,7 @@ def main() -> int:
     if not works:
         raise SystemExit(f"empty category parameter file: {args.parameters}")
     policy = load_json(args.category_config, {})
-    batch_size = int(policy.get("incrementalBatchSize", args.max_works))
+    batch_size = min(args.max_works, int(policy.get("incrementalBatchSize", args.max_works)))
     candidate_limit = int(policy.get("candidateLimit", 12))
     engine.MIN_IMAGES = int(policy.get("minimumReadableImagesPerSample", engine.MIN_IMAGES))
     engine.BLOCKED_DOMAINS |= {str(x).lower().removeprefix("www.") for x in policy.get("extraBlockedDomains", [])}
@@ -56,20 +74,8 @@ def main() -> int:
     engine.PREFERRED_READABLE_DOMAINS = list(dict.fromkeys(engine.PREFERRED_READABLE_DOMAINS + discovered_domains))
 
     previous = load_json(args.state, {})
-    previous_entries = previous.get("entries", {})
     cycle_count = int(previous.get("cycleCount", 0))
-    entries = {}
-    for work in works:
-        work_id = str(work["id"])
-        work_fp = fingerprint(work, policy, cycle_count)
-        saved = previous_entries.get(work_id, {})
-        searched = saved.get("status") == "searched" and saved.get("workFingerprint") == work_fp
-        entries[work_id] = {
-            "title": work["canonicalTitle"],
-            "workFingerprint": work_fp,
-            "status": "searched" if searched else "pending",
-            "searchedAt": saved.get("searchedAt", "") if searched else "",
-        }
+    entries = search_entries(works, policy, previous)
 
     pending = [work for work in works if entries[str(work["id"])]["status"] == "pending"]
 
@@ -95,7 +101,8 @@ def main() -> int:
     session.headers.update({"User-Agent": engine.UA, "Accept-Language": "zh-CN,zh;q=0.9"})
     started = time.monotonic()
     processed = 0
-    provider_failures = 0
+    errors = 0
+    stop_reason = "no_pending" if not selected else "batch_complete"
 
     def search_one_work(work):
         wid = str(work["id"])
@@ -160,30 +167,23 @@ def main() -> int:
         args.state.write_text(json.dumps(st, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     with ThreadPoolExecutor(max_workers=search_workers) as pool:
-        consecutive_empty = 0
         for chunk_start in range(0, len(selected), search_workers):
-            if processed > 0 and time.monotonic() - started >= args.job_time_budget:
+            if chunk_start > 0 and time.monotonic() - started >= args.job_time_budget:
                 print(f"time budget reached after {processed} works; not starting new searches", flush=True)
-                break
-            if provider_failures >= search_workers:
-                print("[search-provider] stopping after a batch without a working provider", flush=True)
-                break
-            if consecutive_empty >= 500:
-                print(f"[search-engine-failure] 连续 {consecutive_empty} 个作品搜索结果为空，判定搜索引擎故障，提前结束本轮", flush=True)
+                stop_reason = "time_budget"
                 break
             chunk = selected[chunk_start:chunk_start + search_workers]
             futures = {pool.submit(search_one_work, work): work for work in chunk}
+            chunk_errors = 0
             for future in as_completed(futures):
                 work = futures[future]
                 try:
                     work_id, work_audits = future.result()
-                except engine.SearchUnavailable:
-                    provider_failures += 1
-                    continue
                 except Exception as exc:
                     print(f"  ERROR [{work['canonicalTitle'][:30]}]: {exc}", flush=True)
+                    chunk_errors += 1
+                    errors += 1
                     continue
-                provider_failures = 0
                 prior = {str(item.get("detailUrl", "")): item for item in existing.get(work_id, [])}
                 for item in work_audits:
                     url = str(item.get("detailUrl", ""))
@@ -193,19 +193,21 @@ def main() -> int:
                 entries[work_id]["status"] = "searched"
                 entries[work_id]["searchedAt"] = now()
                 processed += 1
-                if not work_audits:
-                    consecutive_empty += 1
-                else:
-                    consecutive_empty = 0
                 print(f"[{processed}/{len(selected)}] {work['canonicalTitle']}: {sum(x.get('status') == 'verified' for x in work_audits)}/{len(work_audits)}", flush=True)
-                if processed % 50 == 0:
+                if processed % 10 == 0:
                     save_progress()
                     print(f"  [checkpoint] saved {processed} works", flush=True)
+
+            if chunk_errors == len(chunk):
+                stop_reason = "batch_errors"
+                print("All searches in this batch failed; retaining unprocessed works for retry.", flush=True)
+                break
 
     save_progress()
     searched_count = sum(item["status"] == "searched" for item in entries.values())
     print(f"progress: {searched_count}/{len(entries)} ({searched_count * 100 // max(1, len(entries))}%), pending={len(entries)-searched_count}")
-    return 1 if provider_failures >= search_workers else 0
+    print(f"batch: completed={processed}/{len(selected)}, errors={errors}, stop={stop_reason}", flush=True)
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

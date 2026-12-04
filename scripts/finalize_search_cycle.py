@@ -7,24 +7,31 @@ import json
 import os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from plan_category_search import catalog_progress
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--cycle-file", type=Path, required=True)
+    parser.add_argument("--parameters-dir", type=Path, default=Path("parameters/catalog/zh-Hans"))
+    parser.add_argument("--category-configs", type=Path, default=Path("config/categories"))
     args = parser.parse_args()
-    paths = sorted(args.state_dir.glob("*.json"))
+    progress = catalog_progress(args.parameters_dir, args.category_configs, args.state_dir)
+    paths = [args.state_dir / f"{category}.json" for category in progress
+             if (args.state_dir / f"{category}.json").exists()]
     if not paths:
         raise SystemExit("no category search states found")
     states = [(path, json.loads(path.read_text(encoding="utf-8-sig"))) for path in paths]
-    complete = all(state.get("complete") for _, state in states)
-    total = sum(int(state.get("total", 0)) for _, state in states)
-    searched = sum(int(state.get("searched", 0)) for _, state in states)
+    total = sum(total for total, _ in progress.values())
+    pending = sum(pending for _, pending in progress.values())
+    searched = total - pending
+    complete = pending == 0
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     lines = ["## 第二步逐类搜索进度", "", f"- 总进度：**{searched}/{total}（{searched * 100 // total if total else 0}%）**", ""]
-    for _, state in states:
-        lines.append(f"- {state.get('category')}: {state.get('searched', 0)}/{state.get('total', 0)}, 待搜索 {state.get('pending', 0)}")
+    lines.append(f"- 本批结束后仍待搜索：**{pending} 本**")
+    for category, (count, remaining) in progress.items():
+        lines.append(f"- {category}: {count - remaining}/{count}, 待搜索 {remaining}")
     if complete:
         stamp = datetime.now(timezone.utc).isoformat()
         cycle_count = max(int(s.get("cycleCount", 0)) for _, s in states) + 1
@@ -47,6 +54,7 @@ def main() -> int:
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "readyForDomainAnalysis": complete,
         "searched": searched,
+        "pending": pending,
         "total": total,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if summary:
