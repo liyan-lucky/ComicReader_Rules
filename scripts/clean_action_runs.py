@@ -1,7 +1,9 @@
-"""Preview all records or drain a fixed set of completed runs in safe batches."""
+"""Preview or delete completed Actions history in one invocation."""
+import argparse
 import gzip
 import json
 import os
+import subprocess
 import time
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -146,33 +148,46 @@ def process(endpoint, protected, dry_run, cutoff):
     return stats, remaining
 
 
+def drain(endpoint, protected, dry_run, cutoff):
+    total_deleted = total_changed = 0
+    while True:
+        stats, more = process(endpoint, protected, dry_run, cutoff)
+        total_deleted += stats["deleted"]
+        total_changed += stats["changed"]
+        print(f"Cleanup progress: deleted={total_deleted}; remaining batch={more}", flush=True)
+        if not more:
+            return {**stats, "deleted": total_deleted, "changed": total_changed}
+
+
 def main():
-    current = int(os.environ["CURRENT_RUN_ID"])
-    prior_origin = os.environ.get("CLEANUP_ORIGIN", "")
-    prior_cutoff = os.environ.get("CLEANUP_CUTOFF", "")
-    if bool(prior_origin) != bool(prior_cutoff):
-        raise SystemExit("Continuation requires both original run ID and cutoff")
-    origin = int(prior_origin) if prior_origin else current
-    cutoff = prior_cutoff or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    moment = datetime.strptime(cutoff, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    if moment > datetime.now(timezone.utc):
-        raise SystemExit("Cleanup cutoff cannot be in the future")
-    dry_run = os.environ.get("DRY_RUN", "true").lower() != "false"
-    stats, more = process(f"repos/{os.environ['REPO']}/actions/runs", {current, origin}, dry_run, cutoff)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local-repo", help="use the locally authenticated gh CLI; no Actions run is created")
+    parser.add_argument("--execute", action="store_true", help="delete history in local mode")
+    args = parser.parse_args()
+    if args.local_repo:
+        os.environ["GH_TOKEN"] = subprocess.check_output(
+            ["gh", "auth", "token", "--hostname", "github.com"], text=True).strip()
+        repo = args.local_repo
+        protected = set()
+        dry_run = not args.execute
+    else:
+        repo = os.environ["REPO"]
+        protected = {int(os.environ["CURRENT_RUN_ID"])}
+        dry_run = os.environ.get("DRY_RUN", "true").lower() != "false"
+    cutoff = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"Cleanup cutoff: {cutoff}", flush=True)
+    stats = drain(f"repos/{repo}/actions/runs", protected, dry_run, cutoff)
     summary = (
         "## Actions 运行记录清理\n\n"
         f"- 预览模式：{dry_run}\n"
-        f"- 本次扫描候选：{stats['eligible']} 条\n"
-        f"- 跳过受保护、未结束或超出本轮范围的任务：{stats['protected']} 条\n"
+        f"- 最后一次扫描的候选：{stats['eligible']} 条\n"
+        f"- 最后一次扫描跳过的任务：{stats['protected']} 条\n"
         f"- 跳过状态变化或已不存在：{stats['changed']} 条\n"
         f"- 本次实际删除：{stats['deleted']} 条\n"
-        f"- 本轮状态：{'仅预览' if dry_run else '本批完成，将续跑' if more else '已确认本轮范围内无剩余记录'}\n"
+        f"- 本轮状态：{'仅预览' if dry_run else '已确认本轮范围内无剩余记录'}\n"
     )
     Path("cleanup-summary.md").write_text(summary, encoding="utf-8")
     print(summary)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-            output.write(f"more={str(more).lower()}\ncutoff={cutoff}\norigin={origin}\n")
 
 
 if __name__ == "__main__":

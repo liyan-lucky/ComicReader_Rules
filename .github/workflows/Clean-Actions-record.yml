@@ -1,7 +1,9 @@
 name: 清理 Actions 运行记录
-run-name: 清理 Actions 运行记录（${{ inputs.dry_run && '预览' || inputs.resume_before != '' && '续跑' || '正式清理' }}）
+run-name: 清理 Actions 运行记录（${{ inputs.dry_run && '预览' || '正式清理' }}）
 
 on:
+  schedule:
+    - cron: '0 3 * * 1'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -9,17 +11,6 @@ on:
         required: true
         default: false
         type: boolean
-
-      resume_before:
-        description: '续跑专用，继承首批清理时间边界，首次运行留空'
-        type: string
-      resume_origin:
-        description: '续跑专用，保护首批任务记录，首次运行留空'
-        type: string
-      rerun_search:
-        description: '正式清理确认无剩余记录后触发 02'
-        type: boolean
-        default: false
 
       clean_tags:
         description: '【标签】是否清理 Git tag；默认 false=不清理标签'
@@ -57,15 +48,13 @@ jobs:
   cleanup-actions-runs:
     name: 清理脚本运行记录
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
 
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       CURRENT_RUN_ID: ${{ github.run_id }}
-      DRY_RUN: ${{ inputs.dry_run }}
-      CLEANUP_CUTOFF: ${{ inputs.resume_before }}
-      CLEANUP_ORIGIN: ${{ inputs.resume_origin }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       CLEAN_TAGS: ${{ github.event_name == 'schedule' && false || inputs.clean_tags }}
       TAG_PREFIX: ${{ github.event_name == 'schedule' && 'search-rules-' || inputs.tag_prefix }}
       CLEAN_RELEASES: ${{ github.event_name == 'schedule' && false || inputs.clean_releases }}
@@ -79,34 +68,10 @@ jobs:
           script="$RUNNER_TEMP/clean_action_runs.py"
           gh api "repos/$REPO/contents/scripts/clean_action_runs.py?ref=$GITHUB_SHA" \
             -H 'Accept: application/vnd.github.raw+json' > "$script"
-          python "$script"
-
-      - name: 自动续跑下一批
-        if: inputs.dry_run == false && steps.runs.outputs.more == 'true'
-        env:
-          NEXT_CUTOFF: ${{ steps.runs.outputs.cutoff }}
-          NEXT_ORIGIN: ${{ steps.runs.outputs.origin }}
-          RERUN_SEARCH: ${{ inputs.rerun_search }}
-        run: |
-          gh workflow run Clean-Actions-record.yml --repo "$REPO" --ref main \
-            -f dry_run=false -f resume_before="$NEXT_CUTOFF" -f resume_origin="$NEXT_ORIGIN" \
-            -f rerun_search="$RERUN_SEARCH"
-
-      - name: 清完旧批次后补扫新结束记录
-        if: inputs.dry_run == false && inputs.rerun_search == false && steps.runs.outputs.more == 'false' && steps.runs.outputs.origin == vars.CLEANUP_RERUN_02_ORIGIN
-        run: |
-          gh workflow run Clean-Actions-record.yml --repo "$REPO" --ref main \
-            -f dry_run=false -f rerun_search=true
-
-      - name: 清理完成后重新触发 02
-        if: inputs.dry_run == false && inputs.rerun_search == true && steps.runs.outputs.more == 'false'
-        run: |
-          set -o pipefail
-          gh workflow run 02-refine-categories.yml --repo "$REPO" --ref main |
-            tee -a "$GITHUB_STEP_SUMMARY"
+          python -u "$script"
 
       - name: 清理 Release
-        if: inputs.clean_releases == true && inputs.resume_before == ''
+        if: inputs.clean_releases == true
         run: |
           set -euo pipefail
 
@@ -186,7 +151,7 @@ jobs:
           fi
 
       - name: 仅在需要清理标签时检出仓库
-        if: inputs.clean_tags == true && inputs.resume_before == ''
+        if: inputs.clean_tags == true
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           path: cleanup-tag-checkout
@@ -195,7 +160,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: 清理标签
-        if: inputs.clean_tags == true && inputs.resume_before == ''
+        if: inputs.clean_tags == true
         run: |
           set -euo pipefail
 
