@@ -50,10 +50,10 @@ def api(path, method="GET", **params):
             time.sleep(2 ** (attempt + 1))
 
 
-def list_runs(endpoint, filters):
+def list_runs(endpoint):
     page = 1
     while True:
-        batch = api(endpoint, per_page=100, page=page, **filters)["workflow_runs"]
+        batch = api(endpoint, per_page=100, page=page)["workflow_runs"]
         yield from batch
         if len(batch) < 100:
             return
@@ -78,17 +78,31 @@ def preview_runs(endpoint):
                 print(f"Scanned {start - 1} pages", flush=True)
 
 
+def eligible_run(run, protected, cutoff):
+    run_id = run.get("id")
+    if not isinstance(run_id, int) or run_id in protected or run.get("status") != "completed":
+        return False
+    if cutoff is None:
+        return True
+    created = run.get("created_at")
+    if not isinstance(created, str) or not created:
+        raise ValueError(f"GitHub returned no creation time for run {run_id}")
+    return created <= cutoff
+
+
 def process(endpoint, protected, dry_run, cutoff):
     stats = {"eligible": 0, "protected": 0, "deleted": 0, "changed": 0}
     seen = set()
     targets = []
-    runs = preview_runs(endpoint) if dry_run else list_runs(endpoint, {"status": "completed", "created": "<=" + cutoff})
+    # GitHub caps filtered Actions results. Apply status and cutoff locally
+    # against the complete listing, and collect a batch before deleting it.
+    runs = preview_runs(endpoint) if dry_run else list_runs(endpoint)
     for run in runs:
         run_id = run.get("id")
         if not isinstance(run_id, int) or run_id in seen:
             continue
         seen.add(run_id)
-        if run_id in protected or run.get("status") != "completed":
+        if not eligible_run(run, protected, None if dry_run else cutoff):
             stats["protected"] += 1
             continue
         stats["eligible"] += 1
@@ -123,7 +137,13 @@ def process(endpoint, protected, dry_run, cutoff):
             print(f"Deleted {stats['deleted']} records in this batch", flush=True)
         time.sleep(1)
 
-    return stats, len(targets) > BATCH_SIZE
+    if dry_run or not targets:
+        return stats, False
+    if len(targets) > BATCH_SIZE:
+        return stats, True
+    print("Rechecking for remaining completed records before finishing", flush=True)
+    remaining = any(eligible_run(run, protected, cutoff) for run in list_runs(endpoint))
+    return stats, remaining
 
 
 def main():
@@ -143,10 +163,10 @@ def main():
         "## Actions 运行记录清理\n\n"
         f"- 预览模式：{dry_run}\n"
         f"- 本次扫描候选：{stats['eligible']} 条\n"
-        f"- 跳过当前任务及未结束任务：{stats['protected']} 条\n"
+        f"- 跳过受保护、未结束或超出本轮范围的任务：{stats['protected']} 条\n"
         f"- 跳过状态变化或已不存在：{stats['changed']} 条\n"
         f"- 本次实际删除：{stats['deleted']} 条\n"
-        f"- 尚有后续批次：{more}\n"
+        f"- 本轮状态：{'仅预览' if dry_run else '本批完成，将续跑' if more else '已确认本轮范围内无剩余记录'}\n"
     )
     Path("cleanup-summary.md").write_text(summary, encoding="utf-8")
     print(summary)

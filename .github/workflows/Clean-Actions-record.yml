@@ -1,4 +1,5 @@
 name: 清理 Actions 运行记录
+run-name: 清理 Actions 运行记录（${{ inputs.dry_run && '预览' || inputs.resume_before != '' && '续跑' || '正式清理' }}）
 
 on:
   workflow_dispatch:
