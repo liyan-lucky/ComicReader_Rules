@@ -2,6 +2,8 @@ name: 02 分类增量搜索处理
 run-name: "02 分类增量搜索处理（续跑）"
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '13 * * * *'
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-category-pipelines, cancel-in-progress: false}
 jobs:

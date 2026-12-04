@@ -1,7 +1,5 @@
 name: 10 保持 02 运行
 on:
-  schedule:
-    - cron: '13 * * * *'
   workflow_dispatch:
 permissions: {contents: read, actions: write}
 jobs:
