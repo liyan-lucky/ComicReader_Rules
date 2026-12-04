@@ -14,6 +14,12 @@ jobs:
       categories: ${{ steps.plan.outputs.categories }}
       batch_size: ${{ steps.plan.outputs.batch_size }}
       revision: ${{ steps.plan.outputs.revision }}
+      disabled_providers: ${{ steps.providers.outputs.disabled }}
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GOOGLE_CX: ${{ secrets.GOOGLE_CX || vars.GOOGLE_CX }}
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
@@ -24,6 +30,19 @@ jobs:
         run: |
           python scripts/plan_category_search.py
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 预检搜索提供方
+        id: providers
+        if: steps.plan.outputs.categories != '[]'
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import os
+          import requests
+          from audit_category_sources import preflight_providers
+          with requests.Session() as session:
+              disabled = preflight_providers(session)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("disabled=" + ",".join(disabled) + "\n")
+          PY
   category_pipeline:
     needs: plan
     if: needs.plan.outputs.categories != '[]'
@@ -36,7 +55,8 @@ jobs:
     timeout-minutes: 50
     env:
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      GOOGLE_CX: ${{ secrets.GOOGLE_CX }}
+      GOOGLE_CX: ${{ secrets.GOOGLE_CX || vars.GOOGLE_CX }}
+      DISABLED_SEARCH_PROVIDERS: ${{ needs.plan.outputs.disabled_providers }}
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
     steps:

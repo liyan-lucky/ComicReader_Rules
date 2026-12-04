@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -43,6 +44,8 @@ def search_entries(works, policy, previous):
             "status": "searched" if searched else "pending",
             "searchedAt": saved.get("searchedAt", "") if searched else "",
         }
+        if not searched and saved.get("workFingerprint") == work_fp and saved.get("lastAttemptAt"):
+            entries[work_id]["lastAttemptAt"] = saved["lastAttemptAt"]
     return entries
 
 
@@ -86,7 +89,7 @@ def main() -> int:
         if c0.isalpha(): return (1, t)
         if c0.isdigit(): return (2, t)
         return (3, t)
-    pending.sort(key=sort_key)
+    pending.sort(key=lambda work: (entries[str(work["id"])].get("lastAttemptAt", ""), sort_key(work)))
 
     selected = pending[:batch_size]
     existing = {}
@@ -181,6 +184,7 @@ def main() -> int:
                     work_id, work_audits = future.result()
                 except Exception as exc:
                     print(f"  ERROR [{work['canonicalTitle'][:30]}]: {exc}", flush=True)
+                    entries[str(work["id"])]["lastAttemptAt"] = now()
                     chunk_errors += 1
                     errors += 1
                     continue
@@ -198,7 +202,7 @@ def main() -> int:
                     save_progress()
                     print(f"  [checkpoint] saved {processed} works", flush=True)
 
-            if chunk_errors == len(chunk):
+            if chunk_errors == len(chunk) and not os.getenv("DIY_SEARCH_URL"):
                 stop_reason = "batch_errors"
                 print("All searches in this batch failed; retaining unprocessed works for retry.", flush=True)
                 break

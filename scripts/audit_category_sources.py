@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, html, json, os, re, time
 from pathlib import Path
+from threading import Lock
 from urllib.parse import urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
@@ -28,28 +29,19 @@ def search_blocked(url):
     return any(result_host==b or result_host.endswith('.'+b) for b in SEARCH_BLOCKED_HOSTS)
 PREFERRED_READABLE_DOMAINS=[str(x).lower().removeprefix('www.') for x in PIPELINE.get('preferredReadableDomains',[])]
 
-# Google Custom Search API 兜底（从 GitHub secrets 注入，非 NAS 环境变量）
-GOOGLE_API_KEY=os.getenv('GOOGLE_API_KEY','')
-GOOGLE_CX=os.getenv('GOOGLE_CX','')
-GOOGLE_DAILY_LIMIT=100
-_google_daily_count=0
-_google_count_date=''
-
-def _google_can_use():
-    global _google_daily_count, _google_count_date
-    today=time.strftime('%Y-%m-%d')
-    if today!=_google_count_date:
-        _google_count_date=today
-        _google_daily_count=0
-    return bool(GOOGLE_API_KEY and GOOGLE_CX) and _google_daily_count<GOOGLE_DAILY_LIMIT
-
 class SearchUnavailable(RuntimeError):
     """No configured search provider successfully answered this work."""
 
-SERPER_API_KEY=os.getenv('SERPER_API_KEY','')
-BRAVE_API_KEY=os.getenv('BRAVE_SEARCH_API_KEY','')
 
-def provider_search(session, query, limit):
+GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY', '')
+GOOGLE_CX = os.getenv('GOOGLE_CX', '')
+SERPER_API_KEY = os.getenv('SERPER_API_KEY', '')
+BRAVE_API_KEY = os.getenv('BRAVE_SEARCH_API_KEY', '')
+_provider_lock = Lock()
+_provider_resume = {}
+
+
+def configured_providers():
     providers = []
     if BRAVE_API_KEY:
         providers.append('Brave')
@@ -57,32 +49,110 @@ def provider_search(session, query, limit):
         providers.append('Serper')
     if GOOGLE_API_KEY and GOOGLE_CX:
         providers.append('Google')
-    for provider in providers:
+    return providers
+
+
+def quota_delay(provider, response):
+    if provider != 'Brave':
+        return 0
+    try:
+        limits, remaining, resets = (
+            [int(part.strip()) for part in response.headers.get(name, '').split(',')]
+            for name in ('X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset')
+        )
+    except ValueError:
+        return 0
+    return max((max(1, reset) for limit, left, reset in zip(limits, remaining, resets)
+                if limit > 0 and left <= 0), default=0)
+
+
+def provider_request(session, provider, query, limit):
+    if provider == 'Serper':
+        return session.post('https://google.serper.dev/search', headers={'X-API-KEY': SERPER_API_KEY},
+                            json={'q': query, 'num': min(10, limit)}, timeout=12)
+    if provider == 'Brave':
+        return session.get('https://api.search.brave.com/res/v1/web/search',
+                           headers={'X-Subscription-Token': BRAVE_API_KEY, 'Accept': 'application/json'},
+                           params={'q': query, 'count': min(20, limit)}, timeout=12)
+    return session.get('https://www.googleapis.com/customsearch/v1',
+                       params={'key': GOOGLE_API_KEY, 'cx': GOOGLE_CX, 'q': query, 'num': min(10, limit)},
+                       timeout=12)
+
+
+def call_provider(session, provider, query, limit):
+    # The search threads share credentials and cooldowns. Only one request at
+    # a time may check and update the quota state in this process.
+    with _provider_lock:
+        if _provider_resume.get(provider, 0) > time.monotonic():
+            return None, 'cooldown'
         try:
-            if provider == 'Serper':
-                response = session.post('https://google.serper.dev/search',
-                    headers={'X-API-KEY': SERPER_API_KEY}, json={'q': query, 'num': min(20, limit)}, timeout=12)
-            elif provider == 'Brave':
-                response = session.get('https://api.search.brave.com/res/v1/web/search',
-                    headers={'X-Subscription-Token': BRAVE_API_KEY, 'Accept': 'application/json'},
-                    params={'q': query, 'count': min(20, limit)}, timeout=12)
-            else:
-                response = session.get('https://www.googleapis.com/customsearch/v1',
-                    params={'key': GOOGLE_API_KEY, 'cx': GOOGLE_CX, 'q': query, 'num': min(10, limit)}, timeout=12)
-            response.raise_for_status()
+            response = provider_request(session, provider, query, limit)
+        except requests.RequestException as error:
+            _provider_resume[provider] = time.monotonic() + 30
+            return None, type(error).__name__
+        try:
             body = response.json()
-            if provider == 'Serper':
-                rows = body.get('organic', [])
-            elif provider == 'Brave':
-                rows = (body.get('web') or {}).get('results', [])
+        except ValueError:
+            body = None
+        status = response.status_code
+        delay = quota_delay(provider, response)
+        if not response.ok:
+            reason = f'HTTP {status}'
+            if status in {400, 401, 402, 403}:
+                delay = max(delay, 900)
+            elif status == 429:
+                retry = response.headers.get('Retry-After', '')
+                error = body.get('error', {}) if isinstance(body, dict) else {}
+                code = error.get('code') if isinstance(error, dict) else None
+                floor = 900 if code == 'QUOTA_LIMITED' else 60 if provider != 'Brave' else 2
+                delay = max(delay, int(retry) if retry.isdecimal() else 0, floor)
             else:
-                rows = body.get('items', [])
-            if not isinstance(rows, list) or 'error' in body:
-                raise ValueError('invalid search response')
+                delay = max(delay, 30)
+            _provider_resume[provider] = time.monotonic() + delay
+            return None, reason
+        if delay:
+            _provider_resume[provider] = time.monotonic() + delay
+            print(f'[search-provider] {provider} quota window exhausted; paused {delay}s', flush=True)
+        if not isinstance(body, dict) or 'error' in body:
+            _provider_resume[provider] = max(_provider_resume.get(provider, 0), time.monotonic() + 60)
+            return None, 'invalid response'
+        if provider == 'Serper':
+            rows = body.get('organic', [])
+        elif provider == 'Brave':
+            web = body.get('web')
+            rows = web.get('results', []) if isinstance(web, dict) else []
+        else:
+            rows = body.get('items', [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            _provider_resume[provider] = max(_provider_resume.get(provider, 0), time.monotonic() + 60)
+            return None, 'invalid result list'
+        return rows, 'ok'
+
+
+def provider_search(session, query, limit):
+    skip = set(os.getenv('DISABLED_SEARCH_PROVIDERS', '').split(','))
+    for provider in configured_providers():
+        if provider in skip:
+            continue
+        rows, status = call_provider(session, provider, query, limit)
+        if rows is not None:
             yield rows
-        except (requests.RequestException, ValueError) as error:
-            status = getattr(getattr(error, 'response', None), 'status_code', None)
-            print(f'[search-provider] {provider} unavailable ({status or type(error).__name__})', flush=True)
+        elif status != 'cooldown':
+            print(f'[search-provider] {provider} unavailable ({status}); trying next provider', flush=True)
+
+
+def preflight_providers(session):
+    disabled = []
+    for provider in configured_providers():
+        _, status = call_provider(session, provider, '漫画', 1)
+        if status == 'ok' and _provider_resume.get(provider, 0) - time.monotonic() > 60:
+            status = 'quota exhausted'
+        if status != 'ok':
+            disabled.append(provider)
+        print(f'[search-preflight] {provider}: {status}', flush=True)
+    if not (GOOGLE_API_KEY and GOOGLE_CX):
+        print('[search-preflight] Google: missing API key or search engine ID', flush=True)
+    return disabled
 
 def host(url): return (urlparse(url).hostname or '').lower().removeprefix('www.')
 def same_title(query,matched,lang):
