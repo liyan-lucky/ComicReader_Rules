@@ -16,6 +16,10 @@ on:
       resume_origin:
         description: '续跑专用，保护首批任务记录，首次运行留空'
         type: string
+      rerun_search:
+        description: '正式清理确认无剩余记录后触发 02'
+        type: boolean
+        default: false
 
       clean_tags:
         description: '【标签】是否清理 Git tag；默认 false=不清理标签'
@@ -82,9 +86,24 @@ jobs:
         env:
           NEXT_CUTOFF: ${{ steps.runs.outputs.cutoff }}
           NEXT_ORIGIN: ${{ steps.runs.outputs.origin }}
+          RERUN_SEARCH: ${{ inputs.rerun_search }}
         run: |
           gh workflow run Clean-Actions-record.yml --repo "$REPO" --ref main \
-            -f dry_run=false -f resume_before="$NEXT_CUTOFF" -f resume_origin="$NEXT_ORIGIN"
+            -f dry_run=false -f resume_before="$NEXT_CUTOFF" -f resume_origin="$NEXT_ORIGIN" \
+            -f rerun_search="$RERUN_SEARCH"
+
+      - name: 清完旧批次后补扫新结束记录
+        if: inputs.dry_run == false && inputs.rerun_search == false && steps.runs.outputs.more == 'false' && steps.runs.outputs.origin == vars.CLEANUP_RERUN_02_ORIGIN
+        run: |
+          gh workflow run Clean-Actions-record.yml --repo "$REPO" --ref main \
+            -f dry_run=false -f rerun_search=true
+
+      - name: 清理完成后重新触发 02
+        if: inputs.dry_run == false && inputs.rerun_search == true && steps.runs.outputs.more == 'false'
+        run: |
+          set -o pipefail
+          gh workflow run 02-refine-categories.yml --repo "$REPO" --ref main |
+            tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: 清理 Release
         if: inputs.clean_releases == true && inputs.resume_before == ''
