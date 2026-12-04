@@ -1,0 +1,34 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "tw_dzmanga_com",
+  "domain": "tw.dzmanga.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "* a[href]",
+    "*.pure-u-1-1 a[href]",
+    "a.comics-chapters__item"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img",
+    "* img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "e53d70962f7f20f4"
+  ],
+  "replayWorkCount": 1,
+  "failures": [],
+  "status": "verified"
+}

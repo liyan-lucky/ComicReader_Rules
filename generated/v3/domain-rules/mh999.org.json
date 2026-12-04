@@ -12,7 +12,10 @@
     "*.baidu a[href]"
   ],
   "detailUrlAttribute": "href",
-  "readerImageSelectors": [],
+  "readerImageSelectors": [
+    "* img",
+    "img.lazyload"
+  ],
   "readerImageAttributes": [
     "data-original",
     "data-src",
@@ -26,5 +29,5 @@
   ],
   "replayWorkCount": 1,
   "failures": [],
-  "status": "rejected"
+  "status": "verified"
 }

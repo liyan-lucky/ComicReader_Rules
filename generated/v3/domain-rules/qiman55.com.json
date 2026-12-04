@@ -1,0 +1,32 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "qiman55_com",
+  "domain": "qiman55.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "* a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img.lazy-img",
+    "*.hide-scrollbars img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "c9cdc32c7ccb837c"
+  ],
+  "replayWorkCount": 1,
+  "failures": [],
+  "status": "verified"
+}
