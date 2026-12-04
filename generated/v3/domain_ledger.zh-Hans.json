@@ -1,6 +1,6 @@
 {
   "schema": "comic_domain_ledger_v3",
-  "generatedAt": "2026-12-04T21:08:53.631219+00:00",
+  "generatedAt": "2026-12-04T22:07:38.178439+00:00",
   "domains": [
     {
       "domain": "001yun.net",
@@ -143144,6 +143144,31 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "dingmanhua.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "ddd0666dc0bad5db",
+          "title": "Ruby On The Cake ~食人魔女的晚宴~",
+          "detailUrl": "https://www.dingmanhua.com/comic/9602.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "dingtaigold.com",
       "languages": [
         "zh-Hans"
@@ -143915,7 +143940,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 955,
+      "candidateWorkCount": 956,
       "works": [],
       "rejectedWorks": [
         {
@@ -149697,6 +149722,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b1321e46aafd1ad0",
+          "title": "恋慕花花",
+          "detailUrl": "https://www.dm5.cn/manhua-lianmuhuahua/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 404 Client Error: Not Found for url: https://www.dm5.cn/manhua-lianmuhuahua/"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -156343,7 +156381,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3526,
+      "candidateWorkCount": 3536,
       "works": [],
       "rejectedWorks": [
         {
@@ -174359,6 +174397,19 @@
           ]
         },
         {
+          "workId": "94dc4a2452f3233b",
+          "title": "便利商店百货男孩",
+          "detailUrl": "https://www.dm5.com/m1047763/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "510312b896ab23ff",
           "title": "全职高手",
           "detailUrl": "https://www.dm5.com/manhua-quanzhigaoshou/",
@@ -177134,6 +177185,33 @@
           ]
         },
         {
+          "workId": "10ed58a37c2091a8",
+          "title": "恋芙Revolution",
+          "detailUrl": "https://www.dm5.com/manhua-lianfu-revolution/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b1321e46aafd1ad0",
+          "title": "恋慕花花",
+          "detailUrl": "https://www.dm5.com/manhua-lianmuhuahua/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/manhua-lianmuhuahua/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1d8d11db3758e4c8",
           "title": "贫穷父女",
           "detailUrl": "https://www.dm5.com/manhua-pinqiongfunv/",
@@ -179388,6 +179466,45 @@
           "workId": "af040c92afc7147c",
           "title": "机动战士高达-宇宙死亡女神",
           "detailUrl": "https://www.dm5.com/manhua-jidongzhanshigaoda-yuzhousiwangnvshen/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "07c4bd0c45a6b095",
+          "title": "毒液之网(2026)",
+          "detailUrl": "https://www.dm5.com/m1772805/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "24c15c34348c45c9",
+          "title": "毒液宇宙：战争传说",
+          "detailUrl": "https://www.dm5.com/manhua-duyeyuzhou-zhanzhengchuanshuo1/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "559c9d36af24f61e",
+          "title": "洛基的“前任们集结在命运之网”",
+          "detailUrl": "https://www.dm5.com/m1598468/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -191285,6 +191402,19 @@
           ]
         },
         {
+          "workId": "ba77986ae6aa07ca",
+          "title": "死神他无法拯救",
+          "detailUrl": "https://www.dm5.com/manhua-sishentawufazhengjiu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "7dc38737cf780f37",
           "title": "哪吒传",
           "detailUrl": "https://www.dm5.com/manhua-nazhazhuan/",
@@ -196384,6 +196514,32 @@
           ]
         },
         {
+          "workId": "d235f8251c8a7927",
+          "title": "真·女神转生 东京默示录",
+          "detailUrl": "https://www.dm5.com/manhua-zhen-nvshenzhuansheng-dongjingmoshilu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "533a4ef644a569d3",
+          "title": "看店的萨卡班",
+          "detailUrl": "https://www.dm5.com/m1570677/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "a23983c57602e585",
           "title": "富江",
           "detailUrl": "https://www.dm5.com/search?title=%E5%AF%8C%E6%B1%9F",
@@ -199583,6 +199739,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aaa2c7d81173c5cc",
+          "title": "如果我是OOO的话",
+          "detailUrl": "https://www.dm5.com/manhua-ruguowoshi-ooo-dehua/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -571038,7 +571207,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 972,
+      "candidateWorkCount": 975,
       "works": [],
       "rejectedWorks": [
         {
@@ -572866,6 +573035,19 @@
           ]
         },
         {
+          "workId": "7f77bf547df9955c",
+          "title": "俘获芳心的香霖堂",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/65280_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "810b16fa0010a030",
           "title": "攀岩的小寺同学",
           "detailUrl": "https://m.kuaikanmanhua.com/query/1389428",
@@ -574246,6 +574428,19 @@
             "no_chapters"
           ],
           "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "10ed58a37c2091a8",
+          "title": "恋芙Revolution",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/178483_371_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -580223,6 +580418,19 @@
           "workId": "630af4ec7b820e4c",
           "title": "AZUCAT (轻音少女!)",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/160935_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aaa2c7d81173c5cc",
+          "title": "如果我是OOO的话",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/97289_20_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -609363,7 +609571,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 162,
+      "candidateWorkCount": 163,
       "works": [],
       "rejectedWorks": [
         {
@@ -610006,6 +610214,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 404 Client Error: Not Found for url: https://m.manhuagui.com/list/r/view_p15.html"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b1321e46aafd1ad0",
+          "title": "恋慕花花",
+          "detailUrl": "https://www.manhuagui.com/comic/62625/928053.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -626711,7 +626932,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2571,
+      "candidateWorkCount": 2574,
       "works": [],
       "rejectedWorks": [
         {
@@ -643299,6 +643520,19 @@
           ]
         },
         {
+          "workId": "559c9d36af24f61e",
+          "title": "洛基的“前任们集结在命运之网”",
+          "detailUrl": "https://www.manhuaren.com/m1598468/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "8a37715cf633c9f3",
           "title": "亡灵",
           "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E4%BA%A1%E7%81%B5",
@@ -655937,6 +656171,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "d235f8251c8a7927",
+          "title": "真·女神转生 东京默示录",
+          "detailUrl": "https://www.manhuaren.com/m1816207/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "533a4ef644a569d3",
+          "title": "看店的萨卡班",
+          "detailUrl": "https://www.manhuaren.com/manhua-kandiandesakaban/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -694593,7 +694853,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3140,
+      "candidateWorkCount": 3142,
       "works": [],
       "rejectedWorks": [
         {
@@ -710285,6 +710545,19 @@
           ]
         },
         {
+          "workId": "07c4bd0c45a6b095",
+          "title": "毒液之网(2026)",
+          "detailUrl": "https://www.manhuazhan.com/comic/615808",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/615808 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "285acc1ff83f989c",
           "title": "剖析",
           "detailUrl": "https://www.manhuazhan.com/comic/447330",
@@ -718543,6 +718816,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/257636 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "ba77986ae6aa07ca",
+          "title": "死神他无法拯救",
+          "detailUrl": "https://www.manhuazhan.com/comic/238016",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/238016 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -743306,7 +743592,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 14,
+      "candidateWorkCount": 15,
       "works": [],
       "rejectedWorks": [
         {
@@ -743388,6 +743674,18 @@
           "workId": "e59b1b18c6b0882c",
           "title": "无性婚姻",
           "detailUrl": "https://manwame.com/book/wuxinghunyin-Ydd78",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "d235f8251c8a7927",
+          "title": "真·女神转生 东京默示录",
+          "detailUrl": "https://manwame.com/book/zhennvshenzhuanshengdongjingmoshilu-7xxQP",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -821376,7 +821674,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 68,
+      "candidateWorkCount": 72,
       "works": [],
       "rejectedWorks": [
         {
@@ -821461,6 +821759,19 @@
           "workId": "c69c5f7da33b0c4e",
           "title": "亡国必有妖孽",
           "detailUrl": "https://mycomic.com/cn/chapters/750708",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7f77bf547df9955c",
+          "title": "俘获芳心的香霖堂",
+          "detailUrl": "https://mycomic.com/cn/comics/27296",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -821692,6 +822003,19 @@
           ]
         },
         {
+          "workId": "24c15c34348c45c9",
+          "title": "毒液宇宙：战争传说",
+          "detailUrl": "https://mycomic.com/cn/comics/25896",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "e4433c60bf053246",
           "title": "全知读者视角",
           "detailUrl": "https://mycomic.com/cn/comics/37226",
@@ -821913,6 +822237,19 @@
           ]
         },
         {
+          "workId": "533a4ef644a569d3",
+          "title": "看店的萨卡班",
+          "detailUrl": "https://mycomic.com/cn/chapters/768596",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "fad588f52beeb28a",
           "title": "神明大人把我变成妹了",
           "detailUrl": "https://mycomic.com/cn/chapters/25510",
@@ -821968,6 +822305,19 @@
           "workId": "4a96df4f50e31641",
           "title": "14岁与插画家",
           "detailUrl": "https://mycomic.com/cn/comics/27203",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aaa2c7d81173c5cc",
+          "title": "如果我是OOO的话",
+          "detailUrl": "https://mycomic.com/cn/comics/29233",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -999391,7 +999741,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 758,
+      "candidateWorkCount": 759,
       "works": [],
       "rejectedWorks": [
         {
@@ -1007243,6 +1007593,19 @@
           "workId": "89e021b66fa7f2ea",
           "title": "无尽之夏",
           "detailUrl": "https://www.tuku.cc/manga-72711/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "adbeb1bcf87f26a5",
+          "title": "樱～春·相会～",
+          "detailUrl": "https://tuku.cc/manga-12543/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1090405,7 +1090768,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1139,
+      "candidateWorkCount": 1141,
       "works": [],
       "rejectedWorks": [
         {
@@ -1097169,6 +1097532,19 @@
           ]
         },
         {
+          "workId": "94dc4a2452f3233b",
+          "title": "便利商店百货男孩",
+          "detailUrl": "https://www.xmanhua.net/12807xm/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "eff32cc4ff2cd42d",
           "title": "狂赌之渊",
           "detailUrl": "https://www.xmanhua.net/840xm/",
@@ -1097822,6 +1098198,19 @@
           "workId": "599367eff6a0e23e",
           "title": "异形：外来者",
           "detailUrl": "https://xmanhua.net/42028xm/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "07c4bd0c45a6b095",
+          "title": "毒液之网(2026)",
+          "detailUrl": "https://xmanhua.net/46810xm/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
