@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: '【安全预览】true=只预览不删除；false=真的执行删除。默认 true'
+        description: '【预览】勾选只统计；默认不勾选，清理全部已结束的 Actions 运行记录'
         required: true
-        default: true
+        default: false
         type: boolean
 
       resume_before:
@@ -94,14 +94,14 @@ jobs:
           echo "## Release 清理汇总" | tee -a cleanup-summary.md
           echo "" | tee -a cleanup-summary.md
           echo "- clean_releases: ${{ inputs.clean_releases }}" | tee -a cleanup-summary.md
-          echo "- release_tag_prefix: ${{ inputs.release_tag_prefix }}" | tee -a cleanup-summary.md
+          echo "- release_tag_prefix: $RELEASE_TAG_PREFIX" | tee -a cleanup-summary.md
           echo "- dry_run: ${{ inputs.dry_run }}" | tee -a cleanup-summary.md
           echo "" | tee -a cleanup-summary.md
 
           deleted=0
           skipped=0
 
-          gh release list --limit 1000 --json tagName,name,isDraft,isPrerelease > /tmp/releases.json
+          gh api --paginate --slurp "repos/$REPO/releases?per_page=100" > "$RUNNER_TEMP/cleanup-releases.json"
 
           python - <<'PY' > /tmp/releases-to-delete.txt
           import json
@@ -109,11 +109,11 @@ jobs:
 
           prefix = os.environ.get("RELEASE_TAG_PREFIX", "comic-reader-rules-")
 
-          with open("/tmp/releases.json", "r", encoding="utf-8") as f:
-              releases = json.load(f)
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "cleanup-releases.json"), encoding="utf-8") as f:
+              releases = [release for page in json.load(f) for release in page]
 
           for release in releases:
-              tag = release.get("tagName") or ""
+              tag = release.get("tag_name") or ""
               if not tag:
                   continue
 
@@ -135,12 +135,16 @@ jobs:
             fi
 
             echo "删除 Release: $tag" | tee -a cleanup-summary.md
-            gh release delete "$tag" --yes || true
+            gh release delete --repo "$REPO" --yes -- "$tag"
             deleted=$((deleted + 1))
           done < /tmp/releases-to-delete.txt
 
           echo "" | tee -a cleanup-summary.md
-          echo "已清理 Release 数量：$deleted" | tee -a cleanup-summary.md
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "预览匹配 Release 数量：$deleted，实际删除：0" | tee -a cleanup-summary.md
+          else
+            echo "已清理 Release 数量：$deleted" | tee -a cleanup-summary.md
+          fi
           echo "已跳过 Release 数量：$skipped" | tee -a cleanup-summary.md
 
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
@@ -179,7 +183,7 @@ jobs:
           echo "## 标签清理汇总" | tee -a cleanup-summary.md
           echo "" | tee -a cleanup-summary.md
           echo "- clean_tags: ${{ inputs.clean_tags }}" | tee -a cleanup-summary.md
-          echo "- tag_prefix: ${{ inputs.tag_prefix }}" | tee -a cleanup-summary.md
+          echo "- tag_prefix: $TAG_PREFIX" | tee -a cleanup-summary.md
           echo "- dry_run: ${{ inputs.dry_run }}" | tee -a cleanup-summary.md
           echo "" | tee -a cleanup-summary.md
 
@@ -189,9 +193,9 @@ jobs:
           skipped=0
 
           for tag in $(git -C cleanup-tag-checkout tag); do
-            if [ "${{ inputs.tag_prefix }}" != "all" ]; then
+            if [ "$TAG_PREFIX" != "all" ]; then
               case "$tag" in
-                ${{ inputs.tag_prefix }}*) ;;
+                "$TAG_PREFIX"*) ;;
                 *)
                   skipped=$((skipped + 1))
                   continue
@@ -206,12 +210,16 @@ jobs:
             fi
 
             echo "删除标签: $tag" | tee -a cleanup-summary.md
-            git -C cleanup-tag-checkout push origin ":refs/tags/$tag" || true
+            git -C cleanup-tag-checkout push origin ":refs/tags/$tag"
             deleted=$((deleted + 1))
           done
 
           echo "" | tee -a cleanup-summary.md
-          echo "已清理标签数量：$deleted" | tee -a cleanup-summary.md
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "预览匹配标签数量：$deleted，实际删除：0" | tee -a cleanup-summary.md
+          else
+            echo "已清理标签数量：$deleted" | tee -a cleanup-summary.md
+          fi
           echo "已跳过标签数量：$skipped" | tee -a cleanup-summary.md
 
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
@@ -239,11 +247,10 @@ jobs:
           echo "" | tee -a cleanup-summary.md
           echo "## 清理安全提示" | tee -a cleanup-summary.md
           echo "" | tee -a cleanup-summary.md
-          echo "默认 dry_run=true，只预览，不会真的删除。" | tee -a cleanup-summary.md
-          echo "只有 dry_run=false 时才会执行实际删除。" | tee -a cleanup-summary.md
+          echo "默认 dry_run=false，正式清理已结束的运行记录。" | tee -a cleanup-summary.md
+          echo "选择 dry_run=true 可只预览。" | tee -a cleanup-summary.md
           echo "Release：默认不清理；只有 clean_releases=true 才会清理。" | tee -a cleanup-summary.md
           echo "标签：默认不清理；只有 clean_tags=true 才会清理。" | tee -a cleanup-summary.md
-          echo "建议先预览确认，再第二次执行真实清理。" | tee -a cleanup-summary.md
 
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             cat cleanup-summary.md >> "$GITHUB_STEP_SUMMARY"
