@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-04T19:09:36.745165+00:00",
+  "generatedAt": "2026-12-04T20:08:07.792913+00:00",
   "selected": [
     {
       "workId": "013f552d9e904f56",
@@ -168814,6 +168814,50 @@
       "status": "unreachable",
       "rejectionReasons": [
         "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/534957 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x79c22f13d3a0>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74bde984b63a6761",
+      "language": "zh-Hans",
+      "title": "月与天平",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/57441/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74bde984b63a6761",
+      "language": "zh-Hans",
+      "title": "月与天平",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/57441/854447.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74bde984b63a6761",
+      "language": "zh-Hans",
+      "title": "月与天平",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-yueyutianping/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",

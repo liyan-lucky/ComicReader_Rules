@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-04T19:09:38.899351+00:00",
+  "generatedAt": "2026-12-04T20:08:10.015938+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -62046,6 +62046,81 @@
       "status": "unreachable",
       "rejectionReasons": [
         "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/250358 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "ddd0666dc0bad5db",
+      "language": "zh-Hans",
+      "title": "Ruby On The Cake ~食人魔女的晚宴~",
+      "domain": "pigmh.com",
+      "detailUrl": "https://www.pigmh.com/comic/rmo298pbLW",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "ddd0666dc0bad5db",
+      "language": "zh-Hans",
+      "title": "Ruby On The Cake ~食人魔女的晚宴~",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/462716",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/462716 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/cn/comics/28152",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/49455_20_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-yinghuoshanshuozhishi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
