@@ -18,6 +18,38 @@ from publish_catalog import rule_supports_source
 from build_cover_index import build as build_cover_index
 from incremental_category_search import try_diy_fallbacks
 import github_search_fallback as github_search
+from analyze_domain_rule import bounded_works
+from verify_search_coverage import quality_gate
+
+
+def test_rule_replay_bounds_large_domains_but_keeps_both_ends():
+    works = [{"workId": str(n), "verifiedChapterCount": n} for n in range(630)]
+    sample = bounded_works(list(reversed(works)), 12)
+    assert len(sample) == 12 and sample[0] == works[0] and sample[-1] == works[-1]
+    assert len({row["workId"] for row in sample}) == 12
+
+
+def test_monitor_requires_readable_unique_works_and_successful_upstream():
+    rows = [{"diy_web": {"titleMatched": True, "sampleReadable": n < 16},
+             "github_fallback": {"sampleReadable": n < 16}} for n in range(64)]
+    assert quality_gate(rows, {"03": "success"})["passed"]
+    assert not quality_gate(rows, {"03": "failure", "11": "skipped"})["passed"]
+    rows[15]["diy_web"]["sampleReadable"] = rows[15]["github_fallback"]["sampleReadable"] = False
+    gate = quality_gate(rows, {})
+    assert gate["liveReadable"] == 15 and not gate["passed"]
+
+
+def test_identical_source_merge_keeps_existing_ledger_version(tmp_path):
+    source_dir = tmp_path / "best"
+    source_dir.mkdir()
+    (source_dir / "a.json").write_text('{"selected": [], "rejected": []}', encoding="utf-8")
+    ledger = tmp_path / "ledger.json"
+    expected = '{"schema":"comic_domain_ledger_v3","generatedAt":"original","domains":[]}'
+    ledger.write_text(expected, encoding="utf-8")
+    command = [sys.executable, str(ROOT / "scripts/merge_best_sources.py"), "--input-dir", str(source_dir),
+               "--output", str(tmp_path / "sources.json"), "--domain-output", str(ledger)]
+    subprocess.run(command, check=True, timeout=15)
+    assert ledger.read_text(encoding="utf-8") == expected
 
 
 def test_diy_web_uses_snippet_and_diversifies_candidates(monkeypatch):

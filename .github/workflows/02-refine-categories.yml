@@ -133,7 +133,8 @@ jobs:
           fi
           git diff --cached --quiet || git commit -m 'search: advance category progress'
           bash scripts/ci_push_with_retry.sh
-      - name: 发布目录并启动兼容性回放
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 触发同批质量门禁、发布与监控
         if: steps.persist.outcome == 'success' && steps.persist.outputs.sources_changed == 'true'
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash scripts/dispatch_active_workflows.sh 11-publish-online-title-index.yml 03-batch-replay.yml
+        env: {GH_TOKEN: '${{ github.token }}', SOURCE_REVISION: '${{ steps.persist.outputs.revision }}'}
+        run: gh workflow run catalog-release-pipeline.yml --repo "$GITHUB_REPOSITORY" --ref main -f "source_revision=$SOURCE_REVISION"

@@ -22,7 +22,3 @@ jobs:
           git add generated/update_manifest.json generated/v3/cover_index.zh-Hans.json
           git diff --cached --quiet || git commit -m 'cover: refresh accuracy index'
           bash scripts/ci_push_with_retry.sh
-      - name: Trigger cover rules generation
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/dispatch_active_workflows.sh 08-cover-rules.yml

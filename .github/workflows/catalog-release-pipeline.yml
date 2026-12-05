@@ -1,0 +1,60 @@
+name: 目录发布管道与批次监控
+run-name: "目录发布与监控 · ${{ inputs.source_revision }}"
+on:
+  workflow_dispatch:
+    inputs:
+      source_revision:
+        description: 02 已提交的搜索数据版本（40 位 Git SHA）
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: catalog-release-pipeline
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SOURCE_REVISION: ${{ inputs.source_revision }}
+    steps:
+      - run: |
+          [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Expected a 40-character Git SHA.'; exit 1; }
+  replay:
+    needs: validate
+    uses: ./.github/workflows/03-batch-replay.yml
+    with:
+      source_revision: ${{ inputs.source_revision }}
+  domain_rules:
+    needs: replay
+    uses: ./.github/workflows/04-build-domain-rules.yml
+    with:
+      source_revision: ${{ inputs.source_revision }}
+  publish_rules:
+    needs: domain_rules
+    uses: ./.github/workflows/06-publish-rules.yml
+  publish_catalog:
+    needs: publish_rules
+    uses: ./.github/workflows/11-publish-online-title-index.yml
+    with:
+      source_revision: ${{ inputs.source_revision }}
+  filters:
+    needs: publish_catalog
+    uses: ./.github/workflows/05-publish.yml
+  cover_audit:
+    needs: filters
+    uses: ./.github/workflows/07-cover-audit.yml
+  cover_rules:
+    needs: cover_audit
+    uses: ./.github/workflows/08-cover-rules.yml
+  monitor:
+    needs: [validate, replay, domain_rules, publish_rules, publish_catalog, filters, cover_audit, cover_rules]
+    if: '!cancelled()'
+    uses: ./.github/workflows/12-verify-search.yml
+    with:
+      compare_diy: true
+      upstream_results: >-
+        {"validate":"${{ needs.validate.result }}","03":"${{ needs.replay.result }}","04":"${{ needs.domain_rules.result }}","06":"${{ needs.publish_rules.result }}","11":"${{ needs.publish_catalog.result }}","05":"${{ needs.filters.result }}","07":"${{ needs.cover_audit.result }}","08":"${{ needs.cover_rules.result }}"}
+    secrets: inherit

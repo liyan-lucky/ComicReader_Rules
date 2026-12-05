@@ -1,6 +1,7 @@
 name: 05 发布可读目录
 on:
   workflow_dispatch:
+  workflow_call:
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-publish-catalog, cancel-in-progress: false}
 jobs:
@@ -22,7 +23,3 @@ jobs:
           git add generated/app_blacklist.zh-Hans.json generated/blacklist_safety_report.json generated/filter_words.txt generated/update_manifest.json
           git diff --cached --quiet || git commit -m 'publish: validated search filters'
           bash scripts/ci_push_with_retry.sh
-      - name: Trigger cover audit refresh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/dispatch_active_workflows.sh 07-cover-audit.yml

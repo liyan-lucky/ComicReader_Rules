@@ -1,6 +1,7 @@
 name: 06 发布规则索引
 on:
   workflow_dispatch:
+  workflow_call:
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-publish-rules, cancel-in-progress: false}
 jobs:
@@ -20,6 +21,3 @@ jobs:
           git add generated/update_manifest.json
           git diff --cached --quiet || git commit -m 'rules: publish rule manifest'
           bash scripts/ci_push_with_retry.sh
-      - name: 触发 05 发布数据与封面检查
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash scripts/dispatch_active_workflows.sh 05-publish.yml

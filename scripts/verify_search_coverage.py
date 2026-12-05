@@ -11,6 +11,22 @@ from bs4 import BeautifulSoup
 import audit_category_sources as engine
 import github_search_fallback
 
+LIVE_PATHS = ('public_api', 'github_fallback', 'diy_publisher', 'diy_web')
+
+
+def quality_gate(results, upstream):
+    readable = sum(any(row.get(name, {}).get('sampleReadable') for name in LIVE_PATHS) for row in results)
+    minimum = max(1, (len(results) + 3) // 4)
+    errors = []
+    if len(results) < 50:
+        errors.append(f'Sample too small: {len(results)}/50 titles.')
+    if readable < minimum:
+        errors.append(f'Readable live-search coverage too low: {readable}/{len(results)} (minimum {minimum}).')
+    for name, result in upstream.items():
+        if result != 'success':
+            errors.append(f'Upstream {name}: {result}.')
+    return {'passed': not errors, 'liveReadable': readable, 'minimumReadable': minimum, 'errors': errors}
+
 
 def samples(catalog):
     seen = set()
@@ -87,16 +103,23 @@ def main():
         if values:
             summary[name] = {key: sum(bool(item.get(key)) for item in values)
                              for key in ('candidates', 'titleMatched', 'hasChapters', 'sampleReadable', 'unavailable')}
-    report = {'catalogVersion': catalog['version'], 'sampleCount': len(results), 'summary': summary, 'results': results}
+    upstream = json.loads(os.getenv('UPSTREAM_RESULTS') or '{}')
+    gate = quality_gate(results, upstream)
+    report = {'catalogVersion': catalog['version'], 'sampleCount': len(results), 'summary': summary,
+              'upstream': upstream, 'gate': gate, 'results': results}
     Path('search-coverage.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as stream:
             stream.write(f"Sample: {len(results)} distinct titles\n\n")
             for name, counts in summary.items():
                 stream.write(f"- {name}: {counts}\n")
-    if not any(summary.get(name, {}).get('titleMatched')
-               for name in ('public_api', 'github_fallback', 'diy_publisher', 'diy_web')):
-        raise SystemExit('No live search path found a matching work page in the sample.')
+            stream.write(f"\nReadable from live search: {gate['liveReadable']}/{len(results)}.\n")
+            for name, result in upstream.items():
+                stream.write(f'- Upstream {name}: {result}\n')
+    if not gate['passed']:
+        for error in gate['errors']:
+            print(f'::error::{error}', flush=True)
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

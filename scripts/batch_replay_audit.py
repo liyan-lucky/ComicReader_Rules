@@ -38,6 +38,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--minimum-verified-and-ordered", type=int, default=0)
     args = parser.parse_args()
     raw_candidates = []
     for path in sorted(args.audits_dir.glob("*.jsonl")):
@@ -72,6 +73,9 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"batch replay: {len(results)} tested, {len(verified)} readable, {len(ordered)} ordered")
+    if len(ordered) < args.minimum_verified_and_ordered:
+        print(f"::error::Readable and ordered works: {len(ordered)}/{args.minimum_verified_and_ordered} required.")
+        return 1
     return 0
 
 if __name__ == "__main__": raise SystemExit(main())

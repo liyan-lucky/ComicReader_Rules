@@ -2,6 +2,9 @@ name: 04 域名规则分析回放
 run-name: "04 域名规则分析回放（03 每批显式传递）"
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      source_revision: {type: string, required: true}
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-domain-rules, cancel-in-progress: false}
 jobs:
@@ -13,10 +16,18 @@ jobs:
       revision: ${{ steps.domains.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
+        with: {ref: "${{ inputs.source_revision || 'main' }}"}
       - id: domains
         run: |
           domains=$(python scripts/list_domains.py --ledger generated/v3/domain_ledger.zh-Hans.json)
+          if [[ "$domains" == '[]' ]]; then
+            echo '::error::No verified domains to replay; publication is gated.'
+            exit 1
+          fi
+          if (( $(jq 'length' <<< "$domains") > 256 )); then
+            echo '::error::More than 256 verified domains; shard the matrix before publishing.'
+            exit 1
+          fi
           echo "value=$domains" >> "$GITHUB_OUTPUT"
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   analyze:
@@ -27,19 +38,21 @@ jobs:
       max-parallel: 12
       matrix: {domain: '${{ fromJSON(needs.matrix.outputs.domains) }}'}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 35
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with: {ref: '${{ needs.matrix.outputs.revision }}'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
-      - run: python scripts/analyze_domain_rule.py --ledger generated/v3/domain_ledger.zh-Hans.json --domain '${{ matrix.domain }}' --output 'out/${{ matrix.domain }}.json'
+      - env: {DOMAIN: '${{ matrix.domain }}'}
+        run: python scripts/analyze_domain_rule.py --ledger generated/v3/domain_ledger.zh-Hans.json --domain "$DOMAIN" --max-works 12 --output "out/$DOMAIN.json"
       - uses: actions/upload-artifact@v4
         with: {name: 'domain-${{ strategy.job-index }}', path: out/}
   merge:
-    needs: analyze
-    if: needs.analyze.result == 'success'
+    needs: [matrix, analyze]
+    if: '!cancelled() && needs.matrix.result == ''success'' && needs.matrix.outputs.domains != ''[]'''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -48,7 +61,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: domain-*, path: incoming-domain-rules, merge-multiple: true}
       - name: 合并本轮回放通过的规则，保留其余记录
+        env: {EXPECTED_DOMAINS: '${{ needs.matrix.outputs.domains }}'}
         run: |
+          shopt -s nullglob
+          reports=(incoming-domain-rules/*.json)
+          if (( ${#reports[@]} == 0 )); then
+            echo '::error::No domain reports were produced; previous rules retained.'
+            exit 1
+          fi
+          expected=$(jq 'length' <<< "$EXPECTED_DOMAINS")
+          if (( ${#reports[@]} < expected )); then
+            echo "::warning::Received ${#reports[@]}/$expected domain reports; missing shards retain their prior rules."
+          fi
+          if ! jq -e -s 'any(.[]; .status == "verified")' "${reports[@]}" >/dev/null; then
+            echo '::error::No sampled domain passed rule replay; previous rules retained.'
+            exit 1
+          fi
           python scripts/merge_verified_domains.py incoming-domain-rules generated/v3/domain-rules
       - run: python scripts/merge_domain_rules.py --input-dir generated/v3/domain-rules --ledger generated/v3/domain_ledger.zh-Hans.json --output rules/index.zh-Hans.json
       - run: |
@@ -57,6 +85,3 @@ jobs:
           git add generated/v3/domain-rules rules/index.zh-Hans.json
           git diff --cached --quiet || git commit -m 'rules: rebuild verified domain rules'
           bash scripts/ci_push_with_retry.sh
-      - name: 触发 06 发布规则
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash scripts/dispatch_active_workflows.sh 06-publish-rules.yml

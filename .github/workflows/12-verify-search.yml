@@ -6,6 +6,15 @@ on:
         description: 对照测试 SearXNG DIY 镜像
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      compare_diy: {type: boolean, default: true}
+      upstream_results: {type: string, default: ''}
+    secrets:
+      SERPER_API_KEY: {required: false}
+      BRAVE_SEARCH_API_KEY: {required: false}
+      GOOGLE_API_KEY: {required: false}
+      GOOGLE_CX: {required: false}
 permissions:
   contents: read
 jobs:
@@ -17,6 +26,7 @@ jobs:
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       GOOGLE_CX: ${{ secrets.GOOGLE_CX || vars.GOOGLE_CX }}
+      UPSTREAM_RESULTS: ${{ inputs.upstream_results }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
