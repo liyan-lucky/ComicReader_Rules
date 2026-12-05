@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-05T11:15:03.300946+00:00",
+  "generatedAt": "2026-12-05T15:49:48.063453+00:00",
   "selected": [
     {
       "workId": "0026f8830ba7370f",
@@ -163555,9 +163555,9 @@
       "title": "青春草莓蛋",
       "domain": "dm5.com",
       "detailUrl": "https://www.dm5.com/manhua-qingchuncaomeidan/",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/manhua-qingchuncaomeidan/"
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -163855,7 +163855,8 @@
       "detailUrl": "https://www.dm5.com/manhua-mememe-demiemiemie/",
       "status": "rejected",
       "rejectionReasons": [
-        "no_chapters"
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -163976,7 +163977,8 @@
       "detailUrl": "https://www.dm5.com/manhua-twitter-xiaoduanpian/",
       "status": "rejected",
       "rejectionReasons": [
-        "no_chapters"
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -164095,9 +164097,9 @@
       "title": "2个月後现出原形的女装男子",
       "domain": "dm5.com",
       "detailUrl": "https://www.dm5.com/manhua-2-geyuehouxianchuyuanxingdenvzhuangnanzi/",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/manhua-2-geyuehouxianchuyuanxingdenvzhuangnanzi/"
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -164110,9 +164112,9 @@
       "title": "2个月後现出原形的女装男子",
       "domain": "dm5.com",
       "detailUrl": "https://www.dm5.com/m1598049/",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/m1598049/"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -164621,6 +164623,1339 @@
       "title": "诛灭强迫症",
       "domain": "hk.dm9.com",
       "detailUrl": "https://hk.dm9.com/chapterlist40462/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-23692/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "manhuatuan.com",
+      "detailUrl": "https://www.manhuatuan.com/comic/y8b7dgoLAv",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-minecraft-sige/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "cnc.dm5.com",
+      "detailUrl": "https://cnc.dm5.com/m1121222/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/193110_363_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "19b53caecd8f54be",
+      "language": "zh-Hans",
+      "title": "Minecraft四格",
+      "domain": "gjart.cn",
+      "detailUrl": "https://www.gjart.cn/comic/27445547.htm",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='www.gjart.cn', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "681bd278264ddeb8",
+      "language": "zh-Hans",
+      "title": "青梅竹马（老妈子）",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-66261/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "681bd278264ddeb8",
+      "language": "zh-Hans",
+      "title": "青梅竹马（老妈子）",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://www.xmanhua.net/m398090/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "681bd278264ddeb8",
+      "language": "zh-Hans",
+      "title": "青梅竹马（老妈子）",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1605776/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "681bd278264ddeb8",
+      "language": "zh-Hans",
+      "title": "青梅竹马（老妈子）",
+      "domain": "manhualu.com",
+      "detailUrl": "https://www.manhualu.com/manhua/104614/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ChunkedEncodingError: Response ended prematurely"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "856f768d1f952067",
+      "language": "zh-Hans",
+      "title": "青春草莓蛋",
+      "domain": "kalamanhua.com",
+      "detailUrl": "https://www.kalamanhua.com/comic/120842.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "856f768d1f952067",
+      "language": "zh-Hans",
+      "title": "青春草莓蛋",
+      "domain": "zh.wikipedia.org",
+      "detailUrl": "https://zh.wikipedia.org/zh-hans/%E9%9D%92%E6%98%A5%E8%8D%89%E8%8E%93%E8%9B%8B",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-hans/%E9%9D%92%E6%98%A5%E8%8D%89%E8%8E%93%E8%9B%8B"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "856f768d1f952067",
+      "language": "zh-Hans",
+      "title": "青春草莓蛋",
+      "domain": "yymanhua.com",
+      "detailUrl": "https://www.yymanhua.com/49436yy/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "856f768d1f952067",
+      "language": "zh-Hans",
+      "title": "青春草莓蛋",
+      "domain": "youtube.com",
+      "detailUrl": "https://www.youtube.com/watch?v=8x-CJ1K9jJE",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "856f768d1f952067",
+      "language": "zh-Hans",
+      "title": "青春草莓蛋",
+      "domain": "dingmanhua.com",
+      "detailUrl": "https://www.dingmanhua.com/comic/11895.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://xmanhua.net/m114271/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m994387/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "kalamanhua.com",
+      "detailUrl": "https://www.kalamanhua.com/comic/12194.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/chapter/1Oxg2Hb6md",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/BgyLZgj1xo",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "tel.dm5.com",
+      "detailUrl": "https://tel.dm5.com/manhua-azucat--qingyinshaonv/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "630af4ec7b820e4c",
+      "language": "zh-Hans",
+      "title": "AZUCAT (轻音少女!)",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m994387-p9/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da010aa0b556faed",
+      "language": "zh-Hans",
+      "title": "AI手机阿里郎",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/mobile/28553/list",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da010aa0b556faed",
+      "language": "zh-Hans",
+      "title": "AI手机阿里郎",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/query1/1462794",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "58ec628094ef6cc8",
+      "language": "zh-Hans",
+      "title": "AMOR-恋之丘比特阿莫尔",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/60166/913838.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "58ec628094ef6cc8",
+      "language": "zh-Hans",
+      "title": "AMOR-恋之丘比特阿莫尔",
+      "domain": "guazimanhua.com",
+      "detailUrl": "https://www.guazimanhua.com/comic.php?id=36431",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1229985/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1223339/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m1223339/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "cnc.dm5.com",
+      "detailUrl": "https://cnc.dm5.com/manhua-hal-younvzhanjiduanpianji/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "liumanhua.com",
+      "detailUrl": "https://www.liumanhua.com/301617",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.liumanhua.com', port=443): Max retries exceeded with url: /301617 (Caused by NameResolutionError(\"HTTPSConnection(host='www.liumanhua.com', port=443): Failed to resolve 'www.liumanhua.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "46df99209792f276",
+      "language": "zh-Hans",
+      "title": "HAL幼女战记短篇集",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/Rv1JvNX1Ar",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6b6373c197e74d36",
+      "language": "zh-Hans",
+      "title": "LV1魔王的呆呆秘书官",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1613112/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6b6373c197e74d36",
+      "language": "zh-Hans",
+      "title": "LV1魔王的呆呆秘书官",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/57274/852205.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6b6373c197e74d36",
+      "language": "zh-Hans",
+      "title": "LV1魔王的呆呆秘书官",
+      "domain": "manhua.zaimanhua.com",
+      "detailUrl": "https://manhua.zaimanhua.com/details/79644",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6b6373c197e74d36",
+      "language": "zh-Hans",
+      "title": "LV1魔王的呆呆秘书官",
+      "domain": "baomh.com",
+      "detailUrl": "https://baomh.com/chapter/557472/189164",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='baomh.com', port=443): Max retries exceeded with url: /chapter/557472/189164 (Caused by ConnectTimeoutError(<HTTPSConnection(host='baomh.com', port=443) at 0x7e59ba64d0a0>, 'Connection to baomh.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "29ebb66ac7216a08",
+      "language": "zh-Hans",
+      "title": "C85连环画",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-c-85-lianhuanhua/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "29ebb66ac7216a08",
+      "language": "zh-Hans",
+      "title": "C85连环画",
+      "domain": "benbenmh.com",
+      "detailUrl": "https://www.benbenmh.com/manhua/67165/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.benbenmh.com/manhua/67165/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "29ebb66ac7216a08",
+      "language": "zh-Hans",
+      "title": "C85连环画",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/184274_363_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "29ebb66ac7216a08",
+      "language": "zh-Hans",
+      "title": "C85连环画",
+      "domain": "cnc.dm5.com",
+      "detailUrl": "https://cnc.dm5.com/m1164497/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "29ebb66ac7216a08",
+      "language": "zh-Hans",
+      "title": "C85连环画",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/engine1/184274_363_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7eccaea2c6b9a61f",
+      "language": "zh-Hans",
+      "title": "MeMeMe的灭灭灭",
+      "domain": "xiaoaimanhua.com",
+      "detailUrl": "https://www.xiaoaimanhua.com/100739",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7eccaea2c6b9a61f",
+      "language": "zh-Hans",
+      "title": "MeMeMe的灭灭灭",
+      "domain": "manwame.com",
+      "detailUrl": "https://manwame.com/book/mememedemiemiemie-LvEln/1.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7eccaea2c6b9a61f",
+      "language": "zh-Hans",
+      "title": "MeMeMe的灭灭灭",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/2wykEgQ1M9",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7eccaea2c6b9a61f",
+      "language": "zh-Hans",
+      "title": "MeMeMe的灭灭灭",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/58519/866147.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7eccaea2c6b9a61f",
+      "language": "zh-Hans",
+      "title": "MeMeMe的灭灭灭",
+      "domain": "manhua.zaimanhua.com",
+      "detailUrl": "https://manhua.zaimanhua.com/details/84317",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74638c5048e8fe9a",
+      "language": "zh-Hans",
+      "title": "SSSS.古立特 新世纪初中生的执事咖啡馆",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1571768/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74638c5048e8fe9a",
+      "language": "zh-Hans",
+      "title": "SSSS.古立特 新世纪初中生的执事咖啡馆",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/50735/795288.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74638c5048e8fe9a",
+      "language": "zh-Hans",
+      "title": "SSSS.古立特 新世纪初中生的执事咖啡馆",
+      "domain": "cn.baozimh.com",
+      "detailUrl": "https://cn.baozimh.com/comic/ssssgulitexinshijichuzhongshengdezhishikapeiguan-pomisaki",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/ssssgulitexinshijichuzhongshengdezhishikapeiguan-pomisaki"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74638c5048e8fe9a",
+      "language": "zh-Hans",
+      "title": "SSSS.古立特 新世纪初中生的执事咖啡馆",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m1571768/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "74638c5048e8fe9a",
+      "language": "zh-Hans",
+      "title": "SSSS.古立特 新世纪初中生的执事咖啡馆",
+      "domain": "cnc.dm5.com",
+      "detailUrl": "https://cnc.dm5.com/m1665889/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da5dd8535da514f1",
+      "language": "zh-Hans",
+      "title": "ShortShort 彩虹社！",
+      "domain": "kalamanhua.com",
+      "detailUrl": "https://www.kalamanhua.com/comic/116825.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da5dd8535da514f1",
+      "language": "zh-Hans",
+      "title": "ShortShort 彩虹社！",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/ShortShortcaihongshe/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da5dd8535da514f1",
+      "language": "zh-Hans",
+      "title": "ShortShort 彩虹社！",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-20583/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da5dd8535da514f1",
+      "language": "zh-Hans",
+      "title": "ShortShort 彩虹社！",
+      "domain": "manhuatuan.com",
+      "detailUrl": "https://www.manhuatuan.com/comic/Jq1rMZpQ2B",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "da5dd8535da514f1",
+      "language": "zh-Hans",
+      "title": "ShortShort 彩虹社！",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/chapter81911/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7a7149c85369936b",
+      "language": "zh-Hans",
+      "title": "Twitter小短篇",
+      "domain": "beiwo69.com",
+      "detailUrl": "https://beiwo69.com/comic/HH/46195",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://beiwo69.com/comic/HH/46195"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7a7149c85369936b",
+      "language": "zh-Hans",
+      "title": "Twitter小短篇",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1128311/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "7a7149c85369936b",
+      "language": "zh-Hans",
+      "title": "Twitter小短篇",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-36998/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-14-suiyuchahuajia-qingxiaoshuo/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-14-suiyuchahuajia/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/14suiyuchahuajia/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/27203/355636.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/27203/360499.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-14-suiyuchahuajia/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/manhua-14-suiyuchahuajia/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4a96df4f50e31641",
+      "language": "zh-Hans",
+      "title": "14岁与插画家",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-14-suiyuchahuajia/?from=%2Fmanhua-new%2F",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/manhua-14-suiyuchahuajia/?from=%2Fmanhua-new%2F"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "dd7cd0eca402474e",
+      "language": "zh-Hans",
+      "title": "15分钟的匣庭",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/15fenzhongdexiating/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "dd7cd0eca402474e",
+      "language": "zh-Hans",
+      "title": "15分钟的匣庭",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m767653/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "dd7cd0eca402474e",
+      "language": "zh-Hans",
+      "title": "15分钟的匣庭",
+      "domain": "kalamanhua.com",
+      "detailUrl": "https://www.kalamanhua.com/comic/117419.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "dd7cd0eca402474e",
+      "language": "zh-Hans",
+      "title": "15分钟的匣庭",
+      "domain": "manhua.zaimanhua.com",
+      "detailUrl": "https://manhua.zaimanhua.com/details/47264",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "dd7cd0eca402474e",
+      "language": "zh-Hans",
+      "title": "15分钟的匣庭",
+      "domain": "vomicmh.com",
+      "detailUrl": "https://vomicmh.com/detail/66974",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f9a9c2b94450c7c7",
+      "language": "zh-Hans",
+      "title": "2个月後现出原形的女装男子",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/m1598049-end/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f9a9c2b94450c7c7",
+      "language": "zh-Hans",
+      "title": "2个月後现出原形的女装男子",
+      "domain": "m.baifenmanhua.com",
+      "detailUrl": "https://m.baifenmanhua.com/manhua/103903/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ChunkedEncodingError: Response ended prematurely"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a05d9205eabaaab9",
+      "language": "zh-Hans",
+      "title": "303号室的神大人小剧场",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/m1759873/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a05d9205eabaaab9",
+      "language": "zh-Hans",
+      "title": "303号室的神大人小剧场",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/58890/871182.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "34f8d7829ccf13ee",
+      "language": "zh-Hans",
+      "title": "(C105)猫猫和纱的保护任务就交给便利屋68吧。",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/chapter824483/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "34f8d7829ccf13ee",
+      "language": "zh-Hans",
+      "title": "(C105)猫猫和纱的保护任务就交给便利屋68吧。",
+      "domain": "manhua.zaimanhua.com",
+      "detailUrl": "https://manhua.zaimanhua.com/details/85531",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "34f8d7829ccf13ee",
+      "language": "zh-Hans",
+      "title": "(C105)猫猫和纱的保护任务就交给便利屋68吧。",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/615386",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/615386 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/cn/comics/7453",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/longdezhengluan/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "pigmh.com",
+      "detailUrl": "https://www.pigmh.com/comic/4VbgPXpoa0",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/longdezhengluan/0.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/7453/67551.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/495508",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/495508 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-longdezhengluan/t2/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3d7ab80b9083e664",
+      "language": "zh-Hans",
+      "title": "龙的争乱",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-longdezhengluan/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1e5e1ef800d86f33",
+      "language": "zh-Hans",
+      "title": "女神大人被善于照顾人的男子变成了废柴",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/engine1/190764_22_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1e5e1ef800d86f33",
+      "language": "zh-Hans",
+      "title": "女神大人被善于照顾人的男子变成了废柴",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/engine1/190764_18_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1e5e1ef800d86f33",
+      "language": "zh-Hans",
+      "title": "女神大人被善于照顾人的男子变成了废柴",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/engine1/190764_20",
       "status": "rejected",
       "rejectionReasons": [
         "no_chapters"
