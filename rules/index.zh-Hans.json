@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261205112018",
-  "updatedAt": "2026-12-05T11:20:18.475160+00:00",
+  "version": "20261205155553",
+  "updatedAt": "2026-12-05T15:55:53.798094+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -218,8 +218,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a",
-          "* a[href]",
           "a.bds_sqq",
+          "* a[href]",
           "a.bds_tsina",
           "a.bds_qzone"
         ],
@@ -2597,20 +2597,20 @@
         ],
         "verifiedWorkIds": [
           "40364af689af5f24",
-          "fb90de399f01d11c",
-          "ba936626302ade77",
-          "1a162a7765fdd5b5",
+          "f971bb8c33e77580",
+          "b78091bc0adfb96a",
+          "18c5be65424ecb89",
           "3e1289b6a78e578c",
           "59c5af8839a67305",
-          "75ab6877e1f0ffaf",
-          "8f84cb3f6773ce04",
+          "759fe18bbbcfcb5a",
+          "8f19891642404224",
           "ac5ee718c2bcf1b9",
           "c9498199c268962e",
           "e6ed4204710cf1f2",
           "ec633e6d8e701cb0"
         ],
         "replayWorkCount": 12,
-        "availableWorkCount": 630,
+        "availableWorkCount": 631,
         "failures": [],
         "status": "verified"
       }
@@ -4621,8 +4621,8 @@
         "readerImageSelectors": [
           "* img",
           "img.h-auto",
-          "*.w-full img",
-          "img.lazyload"
+          "img.lazyload",
+          "*.w-full img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -4727,7 +4727,7 @@
           "476afd10b99d28a5"
         ],
         "replayWorkCount": 12,
-        "availableWorkCount": 143,
+        "availableWorkCount": 144,
         "failures": [],
         "status": "verified"
       }
@@ -9014,8 +9014,8 @@
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
-          "*.reader-page-img img",
-          "img.reader-page-image"
+          "img.reader-page-image",
+          "*.reader-page-img img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -9263,7 +9263,7 @@
           "1919e7d5b1ae2cde",
           "676fcdf7c75c8282",
           "835d393564c3b5ab",
-          "e8196501e4c51792",
+          "d35a02ab2443be33",
           "d35bc4438bbd88c3",
           "2c32dd424f472564",
           "72df5f7c4343938f",
@@ -10567,8 +10567,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.social-links a[href]",
-          "*.chapter-item a[href]"
+          "*.chapter-item a[href]",
+          "*.social-links a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
