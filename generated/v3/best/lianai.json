@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-05T01:51:15.614340+00:00",
+  "generatedAt": "2026-12-05T07:11:55.910347+00:00",
   "selected": [
     {
       "workId": "027ab737eb71f930",
@@ -428848,6 +428848,96 @@
       "rejectionReasons": [
         "chapter_identity_or_content_variation_gate_failed",
         "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "bbc075a68a648ca7",
+      "language": "zh-Hans",
+      "title": "突发LOVE情况报告",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://xmanhua.net/m540644/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "bbc075a68a648ca7",
+      "language": "zh-Hans",
+      "title": "突发LOVE情况报告",
+      "domain": "hmgmanhua.com",
+      "detailUrl": "https://www.hmgmanhua.com/hmdl/44915/1882659.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ChunkedEncodingError: Response ended prematurely"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "bbc075a68a648ca7",
+      "language": "zh-Hans",
+      "title": "突发LOVE情况报告",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m1863965/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5531ea83933e3f97",
+      "language": "zh-Hans",
+      "title": "立刻陷入爱情",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/193641_20_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5531ea83933e3f97",
+      "language": "zh-Hans",
+      "title": "立刻陷入爱情",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/255597",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/255597 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5531ea83933e3f97",
+      "language": "zh-Hans",
+      "title": "立刻陷入爱情",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-likexianruaiqing/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
