@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       pages: {description: 每个平台每分类页数（0=自动抓到末页）, required: true, default: '0'}
+      dry_run: {description: 仅验证采集和审计，不写入线上快照, type: boolean, default: false}
   schedule:
     - cron: '20 18 * * *'
 permissions: {contents: write}
@@ -130,6 +131,7 @@ jobs:
       - name: 审计第一步文字目录
         run: python scripts/audit_text_catalog.py --parameters parameters/catalog/zh-Hans --platform-report observations/rough/zh-Hans/categories/report.json
       - name: 提交粗分类文件和平台状态
+        if: '!inputs.dry_run && (github.event_name != ''workflow_dispatch'' || inputs.pages == ''0'')'
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
