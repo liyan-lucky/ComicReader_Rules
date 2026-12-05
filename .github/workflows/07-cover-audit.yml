@@ -25,4 +25,4 @@ jobs:
       - name: Trigger cover rules generation
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run 08-cover-rules.yml --ref main
+        run: bash scripts/dispatch_active_workflows.sh 08-cover-rules.yml

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse,json,re,sys,os
+from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
@@ -38,7 +39,7 @@ def main():
     if matched_rule.get('readerImageGroups')!=[1]:errors.append(f'{item.get("id")} domain rule is not precise reader selector')
  if c.get('totalItems')!=count:errors.append('catalog count mismatch')
  category_counts={k:len(v.get('items',[])) for k,v in c.get('categories',{}).items()}; non_empty=sum(v>0 for v in category_counts.values())
- titles=[str(x.get('title','')).strip().casefold() for v in c.get('categories',{}).values() for x in v.get('items',[])];duplicates=sorted({x for x in titles if titles.count(x)>1})
+ titles=Counter(str(x.get('title','')).strip().casefold() for v in c.get('categories',{}).values() for x in v.get('items',[]));duplicates=sorted(x for x,n in titles.items() if n>1)
  gates=json.loads((ROOT/'config/pipeline.json').read_text(encoding='utf-8-sig')).get('releaseGates',{})
  if count<int(gates.get('minimumCatalogItems',0)):errors.append(f'catalog below minimum: {count}/{gates["minimumCatalogItems"]}')
  if non_empty<int(gates.get('minimumNonEmptyCategories',0)):errors.append(f'non-empty categories below minimum: {non_empty}/{gates["minimumNonEmptyCategories"]}')

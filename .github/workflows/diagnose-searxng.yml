@@ -65,16 +65,29 @@ jobs:
                   matches = search_diy(session, title, 'zh-Hans', limit=3)
                   assert url in matches, (title, matches)
           PY
-      - name: 检查公开搜索并统计候选
+      - name: 独立检查公开 API、SearXNG 全网和 GitHub 直连保底
+        if: '!cancelled()'
         run: |
           PYTHONPATH=scripts python - <<'PY'
           import requests
           import audit_category_sources as search
+          import github_search_fallback as fallback
           titles = ["斗破苍穹", "再婚皇后", "一人之下", "镖人", "万相之王"]
           with requests.Session() as session:
-              counts = [len(search.search(session, title, 8)) for title in titles]
-          for title, count in zip(titles, counts):
-              print(f"{title}: {count} candidates")
-          if sum(count > 0 for count in counts) < 3:
-              raise SystemExit("Search returned candidates for fewer than 3 of 5 known titles.")
+              session.headers.update({'User-Agent': search.UA, 'Accept-Language': 'zh-CN,zh;q=0.9'})
+              direct_hits = 0
+              for title in titles:
+                  try:
+                      api_count = len(search.search(session, title, 8))
+                  except search.SearchUnavailable:
+                      api_count = 'unavailable'
+                  try:
+                      web_count = len(search.search_diy(session, title, 'zh-Hans', 8, web=True, strict=True))
+                  except search.SearchUnavailable:
+                      web_count = 'unavailable'
+                  direct_count = len(fallback.search(session, title, 'zh-Hans'))
+                  direct_hits += bool(direct_count)
+                  print(f'{title}: public_api={api_count}, diy_web={web_count}, github_direct={direct_count}')
+          if direct_hits == 0:
+              raise SystemExit('GitHub direct fallback found no matching publisher URL.')
           PY

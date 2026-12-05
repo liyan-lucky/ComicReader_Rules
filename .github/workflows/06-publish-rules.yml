@@ -22,4 +22,4 @@ jobs:
           bash scripts/ci_push_with_retry.sh
       - name: 触发 05 发布数据与封面检查
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh workflow run 05-publish.yml --ref main
+        run: bash scripts/dispatch_active_workflows.sh 05-publish.yml

@@ -59,4 +59,4 @@ jobs:
           bash scripts/ci_push_with_retry.sh
       - name: 触发 06 发布规则
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh workflow run 06-publish-rules.yml --ref main
+        run: bash scripts/dispatch_active_workflows.sh 06-publish-rules.yml

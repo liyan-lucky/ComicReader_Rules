@@ -268,8 +268,16 @@ def search(s,title,limit,search_terms=None):
         raise SearchUnavailable('No search provider answered. Check GitHub repository search secrets and quotas.')
     # Validate a different domain before trying a second URL on the same host.
     # A host-wide 403 should not consume the entire per-title validation budget.
+    return diverse_urls(results, limit)
+
+
+def diverse_urls(results, limit):
     grouped = {}
+    seen = set()
     for url in results:
+        if url in seen:
+            continue
+        seen.add(url)
         grouped.setdefault(host(url), []).append(url)
     ranked = [urls[rank] for rank in range(max(map(len, grouped.values()), default=0))
               for urls in grouped.values() if rank < len(urls)]
@@ -307,18 +315,22 @@ def search_diy(session, title, language, limit, *, web=False, strict=False):
             raise SearchUnavailable(f'SearXNG {mode} fallback did not return valid search results.') from None
         return []
     results = []
+    title_key = identity_key(clean_title(title), language).split(':', 1)[-1]
     for row in rows:
-        url = str(row.get('url') or '')
+        url = str(row.get('url') or '').split('#', 1)[0]
         if not url.startswith('https://') or (not web and host(url) not in {'dongmanmanhua.cn', 'ac.qq.com'}):
             continue
         if host(url) in BLOCKED_DOMAINS or search_blocked(url) or url in results or (web and (
                 BAD_PATH.search(url) or NON_COMIC_PATH.search(url))):
             continue
-        if same_title(title, str(row.get('title') or ''), language):
+        evidence = str(row.get('content') or '')
+        snippet_key = re.sub(r'[^0-9a-z\u3400-\u9fff]+', '', evidence.lower())
+        if same_title(title, str(row.get('title') or ''), language) or (
+                web and len(title_key) >= 4 and title_key in snippet_key):
             results.append(url)
     if results:
         print(f'[diy-search] {title}: {len(results)} matched {mode} URLs', flush=True)
-    return results[:limit]
+    return diverse_urls(results, limit)
 
 
 def audit(s,work,url):

@@ -17,6 +17,38 @@ from domain_ledger import build as build_domain_ledger
 from publish_catalog import rule_supports_source
 from build_cover_index import build as build_cover_index
 from incremental_category_search import try_diy_fallbacks
+import github_search_fallback as github_search
+
+
+def test_diy_web_uses_snippet_and_diversifies_candidates(monkeypatch):
+    monkeypatch.setenv("DIY_SEARCH_URL", "http://127.0.0.1:8080/search")
+    session = Mock()
+    session.get.return_value.json.return_value = {"results": [
+        {"url": "https://same.example/comic/1", "title": "斗破苍穹"},
+        {"url": "https://same.example/comic/2", "title": "斗破苍穹"},
+        {"url": "https://other.example/comic/1", "title": "漫画目录", "content": "斗破苍穹章节"},
+        {"url": "https://noise.example/comic/1", "title": "漫画目录", "content": "其他作品"},
+    ]}
+    actual = source_audit.search_diy(session, "斗破苍穹", "zh-Hans", 2, web=True, strict=True)
+    assert actual == ["https://same.example/comic/1", "https://other.example/comic/1"]
+
+
+def test_github_fallback_uses_public_publisher_and_known_links_without_diy(monkeypatch):
+    monkeypatch.delenv("DIY_SEARCH_URL", raising=False)
+    monkeypatch.setattr(github_search, "_paused_until", {})
+    session = Mock()
+    dongman = Mock(status_code=200, content=(
+        '<a href="/episodeList?titleNo=1464"><p class="subj">再婚皇后</p></a>'
+        '<a href="/episodeList?titleNo=1804"><p class="subj">非人哉</p></a>'
+    ).encode("utf-8"))
+    tencent = Mock(status_code=429)
+    session.get.side_effect = [dongman, tencent]
+    known = "https://known.example/comic/1"
+    result = github_search.search(session, "再婚皇后", "zh-Hans", [known, "https://www.zhihu.com/question/1"])
+    assert result == [known, "https://www.dongmanmanhua.cn/episodeList?titleNo=1464"]
+    assert session.get.call_count == 2
+    assert github_search.publisher_rows(session, "再婚皇后", github_search.PUBLISHERS[1]) == []
+    assert session.get.call_count == 2
 
 
 def test_diy_web_search_explicitly_selects_web_engines(monkeypatch):
@@ -227,14 +259,15 @@ def test_boluobao_theme_ids_accept_list_values():
         assert all(isinstance(tid, int) for tid in tids)
 
 
-def test_validate_release_gates_are_not_bypassed():
+def test_validate_release_gates_are_not_bypassed(tmp_path):
+    catalog = tmp_path / "undersized-catalog.json"
+    catalog.write_text(json.dumps({"schema": "comic_catalog_v1", "categories": {}, "totalItems": 0}), encoding="utf-8")
     result = subprocess.run(
         [sys.executable, str(ROOT / "scripts/validate_release.py"),
-         "--catalog", str(ROOT / "catalog/catalog.zh-Hans.json"),
-         "--rules", str(ROOT / "rules/index.zh-Hans.json"),
-         "--sources", str(ROOT / "generated/v3/best_sources.zh-Hans.json")],
+         "--catalog", str(catalog), "--rules", str(ROOT / "rules/index.zh-Hans.json")],
         capture_output=True, text=True, timeout=120)
     report = json.loads(result.stdout)
+    assert result.returncode == 1
     assert report["passed"] is False
     assert any("non-empty categories below minimum" in error for error in report["errors"])
 

@@ -25,4 +25,4 @@ jobs:
       - name: Trigger cover audit refresh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run 07-cover-audit.yml --ref main
+        run: bash scripts/dispatch_active_workflows.sh 07-cover-audit.yml

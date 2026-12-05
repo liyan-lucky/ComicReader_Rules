@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import audit_category_sources as engine
+import github_search_fallback
 
 
 def samples(catalog):
@@ -23,20 +24,6 @@ def samples(catalog):
             if item['id'] not in seen:
                 seen.add(item['id'])
                 yield item
-
-
-def diy_candidates(session, title, endpoint):
-    response = session.get(endpoint, params={'q': f'{title} 漫画', 'format': 'json',
-                                            'language': 'zh-CN'}, timeout=12)
-    response.raise_for_status()
-    payload = response.json()
-    candidates = [row['url'] for row in payload.get('results', [])
-                  if row.get('url', '').startswith('https://')
-                  and not engine.search_blocked(row['url'])
-                  and not engine.BAD_PATH.search(row['url'])
-                  and engine.same_title(title, row.get('title', ''), 'zh-Hans')]
-    failed = bool(payload.get('unresponsive_engines')) and not payload.get('results')
-    return list(dict.fromkeys(candidates)), failed
 
 
 def probe(session, item, candidates):
@@ -72,18 +59,20 @@ def verify(item):
         session.headers.update({'User-Agent': engine.UA, 'Accept-Language': 'zh-CN,zh;q=0.9'})
         try:
             candidates = engine.search(session, item['title'], 8)
-            result['github'] = probe(session, item, candidates)
+            result['public_api'] = probe(session, item, candidates)
         except engine.SearchUnavailable:
-            result['github'] = {'unavailable': True}
+            result['public_api'] = {'unavailable': True}
         published = [source['detailUrl'] for source in item['sources'] if source.get('detailUrl')]
         result['published'] = probe(session, item, published)
-        endpoint = os.getenv('DIY_SEARCH_URL')
-        if endpoint:
+        direct = github_search_fallback.search(session, item['title'], item['language'])
+        result['github_fallback'] = probe(session, item, direct)
+        for web in (False, True):
+            name = 'diy_web' if web else 'diy_publisher'
             try:
-                candidates, failed = diy_candidates(session, item['title'], endpoint)
-                result['diy'] = {'unavailable': True} if failed else probe(session, item, candidates)
-            except (requests.RequestException, ValueError):
-                result['diy'] = {'unavailable': True}
+                candidates = engine.search_diy(session, item['title'], item['language'], 8, web=web, strict=True)
+                result[name] = probe(session, item, candidates)
+            except engine.SearchUnavailable:
+                result[name] = {'unavailable': True}
     print(result, flush=True)
     return result
 
@@ -93,7 +82,7 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(verify, samples(catalog)))
     summary = {}
-    for name in ('github', 'published', 'diy'):
+    for name in ('public_api', 'published', 'github_fallback', 'diy_publisher', 'diy_web'):
         values = [row[name] for row in results if name in row]
         if values:
             summary[name] = {key: sum(bool(item.get(key)) for item in values)
@@ -105,8 +94,9 @@ def main():
             stream.write(f"Sample: {len(results)} distinct titles\n\n")
             for name, counts in summary.items():
                 stream.write(f"- {name}: {counts}\n")
-    if not summary.get('github', {}).get('candidates'):
-        raise SystemExit('No sample title returned a candidate from the production search.')
+    if not any(summary.get(name, {}).get('titleMatched')
+               for name in ('public_api', 'github_fallback', 'diy_publisher', 'diy_web')):
+        raise SystemExit('No live search path found a matching work page in the sample.')
 
 
 if __name__ == '__main__':

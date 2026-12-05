@@ -136,18 +136,4 @@ jobs:
       - name: 发布目录并启动兼容性回放
         if: steps.persist.outcome == 'success' && steps.persist.outputs.sources_changed == 'true'
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: |
-          set -euo pipefail
-          for workflow in 11-publish-online-title-index.yml 03-batch-replay.yml; do
-            if ! state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow" --jq '.state'); then
-              echo "::warning::无法查询 $workflow 的状态。02 搜索进度已提交。"
-              continue
-            fi
-            if [[ "$state" != active ]]; then
-              echo "跳过 $workflow（状态：$state）。"
-              continue
-            fi
-            if ! gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref main; then
-              echo "::warning::未能触发 $workflow，可单独重跑该流程。02 搜索进度已提交。"
-            fi
-          done
+        run: bash scripts/dispatch_active_workflows.sh 11-publish-online-title-index.yml 03-batch-replay.yml

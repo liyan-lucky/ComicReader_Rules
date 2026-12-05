@@ -13,6 +13,7 @@ from pathlib import Path
 import requests
 
 import audit_category_sources as engine
+import github_search_fallback
 
 
 def now() -> str:
@@ -23,7 +24,7 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else default
 
 
-def try_diy_fallbacks(session, work, audit_candidates, has_verified):
+def try_diy_fallbacks(session, work, audit_candidates, has_verified, web_limit=8):
     """Try publisher search first, then the explicit SearXNG web engines."""
     answered = False
     for web in (False, True):
@@ -31,7 +32,7 @@ def try_diy_fallbacks(session, work, audit_candidates, has_verified):
             break
         try:
             urls = engine.search_diy(session, work["canonicalTitle"], work["language"],
-                                     limit=3, web=web, strict=True)
+                                     limit=web_limit if web else 3, web=web, strict=True)
         except engine.SearchUnavailable:
             continue
         answered = True
@@ -113,6 +114,8 @@ def main() -> int:
             if line.strip():
                 item = json.loads(line)
                 existing.setdefault(str(item.get("workId", "")), []).append(item)
+    prior_best = {str(item.get("workId", "")): item.get("detailUrl")
+                  for item in load_json(Path("generated/v3/best") / args.parameters.name, {}).get("selected", [])}
 
     args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     session = requests.Session()
@@ -133,11 +136,9 @@ def main() -> int:
                 audits = saved.get("audits", [])
         if audits is None:
             title = work["canonicalTitle"]
-            unavailable = None
             try:
                 urls = engine.search(session, title, candidate_limit, policy.get("searchTerms"))
-            except engine.SearchUnavailable as error:
-                unavailable = error
+            except engine.SearchUnavailable:
                 urls = []
             audits = []
             tried = set()
@@ -159,10 +160,16 @@ def main() -> int:
             def has_verified():
                 return any(item.get("status") == "verified" for item in audits)
 
-            diy_answered = try_diy_fallbacks(session, work, audit_candidates, has_verified)
-            if unavailable is not None and not diy_answered and not has_verified():
-                raise engine.SearchUnavailable("Web APIs and both SearXNG fallback modes are unavailable.") from None
-            if unavailable is not None and not has_verified():
+            try_diy_fallbacks(session, work, audit_candidates, has_verified, web_limit=min(8, candidate_limit))
+            if not has_verified():
+                known = [prior_best.get(wid), *(row.get("detailUrl") for row in existing.get(wid, [])
+                                                if row.get("status") == "verified")]
+                urls = github_search_fallback.search(session, title, work["language"], known,
+                                                     limit=min(8, candidate_limit))
+                if urls:
+                    print(f"[github-fallback] {title}: {len(urls)} candidates", flush=True)
+                audit_candidates(urls)
+            if not has_verified():
                 return wid, audits, False
             ckpt.write_text(json.dumps({"workFingerprint": entries[wid]["workFingerprint"], "workId": wid, "audits": audits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return wid, audits, True
@@ -235,7 +242,7 @@ def main() -> int:
     searched_count = sum(item["status"] == "searched" for item in entries.values())
     print(f"progress: {searched_count}/{len(entries)} ({searched_count * 100 // max(1, len(entries))}%), pending={len(entries)-searched_count}")
     if deferred:
-        print(f"::warning::{deferred} works remain pending: web APIs unavailable and fallback found no verified source.", flush=True)
+        print(f"::warning::{deferred} works remain pending: no verified source from any search path.", flush=True)
     print(f"batch: completed={processed}/{len(selected)}, deferred={deferred}, errors={errors}, stop={stop_reason}", flush=True)
     return 1 if errors else 0
 
