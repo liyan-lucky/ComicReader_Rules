@@ -22,8 +22,8 @@ SECTION_CONFIG = {
     },
     "catalog": {
         "name": "catalog",
-        "source_template": "catalog/catalog.{lang}.json",
-        "url_template": f"{REPO_RAW_BASE}/catalog/catalog.{{lang}}.json",
+        "source_template": "catalog/catalog.app.{lang}.json",
+        "url_template": f"{REPO_RAW_BASE}/catalog/catalog.app.{{lang}}.json",
     },
     "coverAudit": {
         "name": "cover accuracy index",
@@ -112,7 +112,8 @@ def main() -> int:
     section_key = args.section
     existing = manifest.get(section_key) if isinstance(manifest.get(section_key), dict) else {}
     existing_language = existing.get("languages", {}).get(args.language_code, {}) if isinstance(existing.get("languages"), dict) else {}
-    if args.only_if_changed and str(existing_language.get("version", "")) == section_data["version"]:
+    if (args.only_if_changed and str(existing_language.get("version", "")) == section_data["version"]
+            and existing_language.get("url") == section_data["url"]):
         print(f"Unchanged {args.section}/{args.language_code}: {section_data['version']}")
         return 0
     languages = existing.get("languages") if isinstance(existing.get("languages"), dict) else {}

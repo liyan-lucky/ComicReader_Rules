@@ -20,6 +20,21 @@ from incremental_category_search import try_diy_fallbacks
 import github_search_fallback as github_search
 from analyze_domain_rule import bounded_works
 from verify_search_coverage import quality_gate
+import build_app_catalog_transport as app_transport
+
+
+def test_app_transport_preserves_titles_and_readable_chapter_manifests(monkeypatch):
+    monkeypatch.setattr(app_transport, 'MIN_BOOKS', 2)
+    readable = {'id': 'r', 'title': '可读', 'category': 'x', 'language': 'zh-Hans', 'verifiedChapterCount': 1,
+                'sources': [{'detailUrl': 'https://example.com/book/1', 'chapters': [{'title': '第一话', 'url': 'https://example.com/c/1'}]}]}
+    search_only = {'id': 's', 'title': '可搜索', 'category': 'x', 'language': 'zh-Hans',
+                   'sources': [{'searchUrl': 'online-search://s'}]}
+    catalog = {'schema': 'comic_catalog_v1', 'version': '1', 'totalItems': 2, 'categoryCount': 1,
+               'categories': {'x': {'id': 'x', 'count': 2, 'items': [readable, search_only]}}}
+    compact, count = app_transport.build(catalog)
+    assert compact['version'] == '1' and compact['totalItems'] == 2 and count == 1
+    assert compact['categories']['x']['items'] == [readable, {'id': 's', 'title': '可搜索', 'sources': []}]
+    assert search_only['sources'] and catalog['categories']['x']['items'][1]['language'] == 'zh-Hans'
 
 
 def test_rule_replay_bounds_large_domains_but_keeps_both_ends():

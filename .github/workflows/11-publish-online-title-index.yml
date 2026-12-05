@@ -30,12 +30,14 @@ jobs:
           python scripts/publish_online_title_catalog.py --parameters "$data/parameters/catalog/zh-Hans" --sources "$data/generated/v3/best_sources.zh-Hans.json" --existing catalog/catalog.zh-Hans.json --output catalog/catalog.zh-Hans.json --max-per-category 4500 --minimum-items 30000
       - name: Validate 3w+ release gate
         run: python scripts/validate_online_title_catalog.py --catalog catalog/catalog.zh-Hans.json --minimum-items 30000 --output generated/v3/release_audit.zh-Hans.json
+      - name: Package complete catalog for existing HarmonyOS clients
+        run: python scripts/build_app_catalog_transport.py --catalog catalog/catalog.zh-Hans.json --output catalog/catalog.app.zh-Hans.json
       - name: Publish manifest only when the index changed
         run: python scripts/update_manifest.py --only-if-changed --section catalog --tag "online-v1-$(date -u +%Y%m%d%H%M%S)" --language-code zh-Hans --language-name 简体中文
       - name: Commit online catalog
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add catalog/catalog.zh-Hans.json generated/v3/release_audit.zh-Hans.json generated/update_manifest.json
+          git add catalog/catalog.zh-Hans.json catalog/catalog.app.zh-Hans.json generated/v3/release_audit.zh-Hans.json generated/update_manifest.json
           git diff --cached --quiet || git commit -m 'publish: online title catalog'
           bash scripts/ci_push_with_retry.sh
