@@ -67,6 +67,8 @@ def main() -> int:
     parser.add_argument("--max-per-category", type=int, default=4500)
     parser.add_argument("--minimum-items", type=int, default=30000,
                         help="Preserve prior non-conflicting rows until this release floor is met")
+    parser.add_argument("--no-previous-top-up", action="store_true",
+                        help="Do not use the prior catalog as a source of titles")
     args = parser.parse_args()
 
     config = json.loads((ROOT / "config" / "catalog_config.json").read_text(encoding="utf-8-sig"))
@@ -137,7 +139,7 @@ def main() -> int:
         # never turn a 30k release into a sub-30k release or block publishing.
         # Preserve only unique, structurally usable previous rows and continue
         # to prefer the freshly discovered version of every title.
-        if len(flattened) < args.minimum_items:
+        if not args.no_previous_top_up and len(flattened) < args.minimum_items:
             seen_ids = {str(item.get("id", "")) for item in flattened}
             old_categories = old.get("categories", {})
             for category in config["categories"]:

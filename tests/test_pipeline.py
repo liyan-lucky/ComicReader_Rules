@@ -21,6 +21,16 @@ import github_search_fallback as github_search
 from analyze_domain_rule import bounded_works
 from verify_search_coverage import quality_gate
 import build_app_catalog_transport as app_transport
+from verify_catalog_replay import evaluate
+
+
+def test_replay_gate_detects_replacements_even_at_the_same_total():
+    prior = {('x', str(i), f'old {i}') for i in range(100)}
+    updated = {row for row in prior if int(row[1]) >= 10} | {('x', str(i), f'new {i}') for i in range(10)}
+    result = evaluate(updated, updated, prior, minimum=100)
+    assert not result['passed'] and result['retainedTitles'] == 90
+    assert evaluate(prior, prior, prior, minimum=100)['passed']
+    assert not evaluate(prior, updated, prior, minimum=100)['passed']
 
 
 def test_app_transport_preserves_titles_and_readable_chapter_manifests(monkeypatch):
