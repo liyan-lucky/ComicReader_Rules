@@ -7,11 +7,16 @@
   ],
   "policyVersion": "readability-v5",
   "detailChapterSelectors": [
+    "a.btn",
     "a.chapter-name",
-    "*.chapter-item a[href]"
+    "*.chapter-item a[href]",
+    "*.book-detail-actions a[href]"
   ],
   "detailUrlAttribute": "href",
-  "readerImageSelectors": [],
+  "readerImageSelectors": [
+    "img.lazy",
+    "*.reader-image img"
+  ],
   "readerImageAttributes": [
     "data-original",
     "data-src",
@@ -22,153 +27,20 @@
   ],
   "verifiedWorkIds": [
     "076050ee259d00c2",
-    "2c32dd424f472564",
-    "417e175bc4771de8",
-    "44715ef8f6a8bb09",
-    "4681888973364100",
-    "675af96e23ee8b55",
-    "6ad1b075b2a4e436",
-    "7f979ebe2f2817d7",
-    "8241747153ed5eef",
-    "866338a4afd265f7",
-    "9995de85f7ca4221",
-    "b67e813fbc861f07",
-    "ba256ac401877941",
-    "ba98e9e7db24640b",
-    "bbcd0bb10ea9d13c",
-    "c868cfa8e545a19c",
-    "de5abb0e08ea605d",
-    "0b3d76c8ac025ca2",
-    "2916d5ba71fdcb6e",
-    "72df5f7c4343938f",
-    "8980885da96b99b7",
-    "8c86909a330301f2",
-    "1425217ec0ed5061",
-    "7e4460f5d35c82e6",
-    "af2701cee8382b77",
-    "d35a02ab2443be33",
-    "115efac67f8cc2bf",
-    "1287eeafb24731b3",
-    "15998e00216147c5",
-    "16d603a2887df214",
-    "1919e7d5b1ae2cde",
-    "1c3d23fe214a2f1c",
-    "1dcb3ef74aebf20d",
-    "33abe3caafc79d66",
-    "344869380cfd1eaf",
-    "355c6d265e6db70f",
-    "3b4e7e421f7bc225",
-    "3f8fdd3a072c0036",
-    "498bf8ad9bfdf6b9",
-    "52c0b8cb112fc28d",
-    "58be219576d9d027",
-    "5d4d2d9a35f116f6",
-    "5f2e655c50be17e5",
-    "727fc1f6c05d597d",
-    "78b14bb1feaa8056",
-    "835d393564c3b5ab",
-    "84b9d93bfa96ad22",
-    "852add78fec94900",
-    "85dbba670d1febff",
-    "8897c9dd0a0c24eb",
-    "89158edb8dbb41bc",
-    "9d71f0de783466c2",
-    "a5cada0661c35b12",
-    "c40d40dddb12a9b2",
-    "cb21ccf2c53222c1",
-    "d35bc4438bbd88c3",
-    "e8196501e4c51792",
-    "e9ea680c52d80f14",
-    "f00d987d0ad2fbf6",
-    "f4033cb1d4523248",
-    "fb311ab14b296c98",
-    "27cad24a1a402ab4",
-    "4eae8149d8d6e1e2",
-    "81add392410d23e3",
-    "dadd74f89558c188",
-    "a0d4d22c7d927a10",
-    "1944ebfabb5a41d5",
-    "37ae1dc5c732c295",
-    "55f8800c9ecfdbe6",
-    "676fcdf7c75c8282",
-    "925241712635e8c7",
-    "acf0d08079efc41d",
-    "ce06c5fcb83906f8",
-    "d73700d5a33308f8",
     "e1d583413c71114c",
-    "f62fd428e93e8886",
-    "e32ddc75ac76364e"
+    "52c0b8cb112fc28d",
+    "1919e7d5b1ae2cde",
+    "676fcdf7c75c8282",
+    "835d393564c3b5ab",
+    "e8196501e4c51792",
+    "d35bc4438bbd88c3",
+    "2c32dd424f472564",
+    "72df5f7c4343938f",
+    "1944ebfabb5a41d5",
+    "dadd74f89558c188"
   ],
-  "replayWorkCount": 77,
-  "failures": [
-    {
-      "workId": "076050ee259d00c2",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/523158.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760ced50>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "2c32dd424f472564",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/221128.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760cf620>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "417e175bc4771de8",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/026128.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760cf920>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "44715ef8f6a8bb09",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/458288.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760cec00>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "4681888973364100",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/161288.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e38260>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "675af96e23ee8b55",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/533228.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e38d70>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "6ad1b075b2a4e436",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/377828.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e39880>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "7f979ebe2f2817d7",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/37108.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760ceb40>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "8241747153ed5eef",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/956088.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760cf1a0>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "866338a4afd265f7",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/35566.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e39220>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "9995de85f7ca4221",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/501428.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e38350>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "b67e813fbc861f07",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/31188.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e3a210>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "ba256ac401877941",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/43636.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c5760cf350>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "ba98e9e7db24640b",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/4951.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e38230>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "bbcd0bb10ea9d13c",
-      "reason": "ConnectTimeout: HTTPSConnectionPool(host='www.stcwz.com', port=443): Max retries exceeded with url: /bookshell/635128.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.stcwz.com', port=443) at 0x72c575e386b0>, 'Connection to www.stcwz.com timed out. (connect timeout=15)'))"
-    },
-    {
-      "workId": "c868cfa8e545a19c",
-      "reason": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.stcwz.com/bookshell/350888.html"
-    },
-    {
-      "workId": "de5abb0e08ea605d",
-      "reason": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.stcwz.com/bookshell/10808.html"
-    }
-  ],
-  "status": "rejected"
+  "replayWorkCount": 12,
+  "availableWorkCount": 77,
+  "failures": [],
+  "status": "verified"
 }
