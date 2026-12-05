@@ -83,7 +83,11 @@ jobs:
             echo "::error::所有启用平台均采集失败，请检查平台可达性或回退快照"
             exit 1
           fi
-      - run: python scripts/aggregate_rough_catalog.py --input-dir daily --fallback-dir observations/rough/zh-Hans/platforms --platform-output-dir staging/platforms --output-dir staging/categories
+      - env: {PAGE_LIMIT: '${{ inputs.pages || 0 }}'}
+        run: |
+          retain=0
+          if [[ "$PAGE_LIMIT" == 0 ]]; then retain=80; fi
+          python scripts/aggregate_rough_catalog.py --input-dir daily --fallback-dir observations/rough/zh-Hans/platforms --platform-output-dir staging/platforms --output-dir staging/categories --minimum-platform-retained-percent "$retain"
       - uses: actions/upload-artifact@v4
         with: {name: rough-platform-snapshot, path: staging/}
   categorize:

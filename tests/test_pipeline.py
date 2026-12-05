@@ -24,6 +24,25 @@ import build_app_catalog_transport as app_transport
 from verify_catalog_replay import evaluate
 from publish_online_title_catalog import index_verified_titles
 from incremental_category_search import choose_pending
+from aggregate_rough_catalog import would_drop_snapshot
+from release_sources_changed import signature
+
+
+def test_full_collection_detects_incomplete_healthy_snapshot(tmp_path):
+    current, previous = (tmp_path / 'current.jsonl', tmp_path / 'previous.jsonl')
+    previous.write_text('{}\n' * 100, encoding='utf-8')
+    current.write_text('{}\n' * 79, encoding='utf-8')
+    assert would_drop_snapshot(current, previous, 80)
+    assert not would_drop_snapshot(current, previous, 0)
+    current.write_text('{}\n' * 80, encoding='utf-8')
+    assert not would_drop_snapshot(current, previous, 80)
+
+
+def test_release_signature_ignores_rejections_but_tracks_reading_changes():
+    a, b = {'workId': 'a', 'chapters': [{'url': '/1'}]}, {'workId': 'b', 'chapters': []}
+    first = {'selected': [a,b], 'rejected': ['one']}
+    assert signature(first) == signature({'selected': [b,a], 'rejected': ['two']})
+    assert signature(first) != signature({'selected': [b, {'workId': 'a', 'chapters': [{'url': '/2'}]}]})
 
 
 def test_title_links_are_ranked_across_categories_without_merging_sequels():

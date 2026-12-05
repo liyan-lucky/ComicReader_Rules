@@ -128,11 +128,9 @@ jobs:
           title_tree=$(git rev-parse HEAD:parameters/catalog/zh-Hans)
           printf '%s\n' "$title_tree" > generated/v3/catalog_release_title_input.txt
           git add state/search/zh-Hans generated/v3/audits generated/v3/best generated/v3/best_sources.zh-Hans.json generated/v3/domain_ledger.zh-Hans.json generated/v3/search_cycle.zh-Hans.json generated/v3/catalog_release_title_input.txt
-          if git diff --cached --quiet -- generated/v3/best_sources.zh-Hans.json generated/v3/domain_ledger.zh-Hans.json generated/v3/catalog_release_title_input.txt; then
-            echo 'sources_changed=false' >> "$GITHUB_OUTPUT"
-          else
-            echo 'sources_changed=true' >> "$GITHUB_OUTPUT"
-          fi
+          release_changed=$(python scripts/release_sources_changed.py generated/v3/best_sources.zh-Hans.json)
+          if ! git diff --cached --quiet -- generated/v3/catalog_release_title_input.txt; then release_changed=true; fi
+          echo "sources_changed=$release_changed" >> "$GITHUB_OUTPUT"
           git diff --cached --quiet || git commit -m 'search: advance category progress'
           bash scripts/ci_push_with_retry.sh
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
