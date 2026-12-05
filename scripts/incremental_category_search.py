@@ -23,6 +23,22 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else default
 
 
+def try_diy_fallbacks(session, work, audit_candidates, has_verified):
+    """Try publisher search first, then the explicit SearXNG web engines."""
+    answered = False
+    for web in (False, True):
+        if has_verified():
+            break
+        try:
+            urls = engine.search_diy(session, work["canonicalTitle"], work["language"],
+                                     limit=3, web=web, strict=True)
+        except engine.SearchUnavailable:
+            continue
+        answered = True
+        audit_candidates(urls)
+    return answered
+
+
 def fingerprint(work: dict, policy: dict, cycle_count: int = 0) -> str:
     value = engine.POLICY_VERSION + engine.CHECKPOINT_SCHEMA + str(cycle_count) + str(work.get("id", "")) + str(work.get("canonicalTitle", ""))
     return hashlib.sha256(value.encode()).hexdigest()
@@ -140,22 +156,13 @@ def main() -> int:
                         except Exception as exc:
                             print(f"  AUDIT ERROR [{work['canonicalTitle'][:30]}] {url}: {exc}", flush=True)
             audit_candidates(urls)
-            if not any(item.get("status") == "verified" for item in audits):
-                try:
-                    audit_candidates(engine.search_diy(
-                        session, title, work["language"], limit=3, strict=unavailable is not None))
-                    diy_answered = True
-                except engine.SearchUnavailable:
-                    diy_answered = False
-                if unavailable is not None and not any(item.get("status") == "verified" for item in audits):
-                    try:
-                        audit_candidates(engine.search_diy(
-                            session, title, work["language"], limit=3, web=True, strict=True))
-                        diy_answered = True
-                    except engine.SearchUnavailable:
-                        if not diy_answered:
-                            raise engine.SearchUnavailable("Web APIs and SearXNG are unavailable.") from None
-            if unavailable is not None and not any(item.get("status") == "verified" for item in audits):
+            def has_verified():
+                return any(item.get("status") == "verified" for item in audits)
+
+            diy_answered = try_diy_fallbacks(session, work, audit_candidates, has_verified)
+            if unavailable is not None and not diy_answered and not has_verified():
+                raise engine.SearchUnavailable("Web APIs and both SearXNG fallback modes are unavailable.") from None
+            if unavailable is not None and not has_verified():
                 return wid, audits, False
             ckpt.write_text(json.dumps({"workFingerprint": entries[wid]["workFingerprint"], "workId": wid, "audits": audits}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return wid, audits, True

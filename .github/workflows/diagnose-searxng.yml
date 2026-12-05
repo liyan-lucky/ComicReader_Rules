@@ -11,7 +11,7 @@ jobs:
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-      GOOGLE_CX: ${{ secrets.GOOGLE_CX }}
+      GOOGLE_CX: ${{ secrets.GOOGLE_CX || vars.GOOGLE_CX }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

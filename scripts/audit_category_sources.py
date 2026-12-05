@@ -150,8 +150,11 @@ def preflight_providers(session):
         if status != 'ok':
             disabled.append(provider)
         print(f'[search-preflight] {provider}: {status}', flush=True)
-    if not (GOOGLE_API_KEY and GOOGLE_CX):
-        print('[search-preflight] Google: missing API key or search engine ID', flush=True)
+    missing = [name for name, value in (('GOOGLE_API_KEY', GOOGLE_API_KEY), ('GOOGLE_CX', GOOGLE_CX)) if not value]
+    if missing:
+        print(f'[search-preflight] Google: missing {", ".join(missing)}', flush=True)
+    if not (set(configured_providers()) - set(disabled)):
+        print('::warning::No public search API passed preflight; SearXNG will be used as fallback.', flush=True)
     return disabled
 
 def host(url): return (urlparse(url).hostname or '').lower().removeprefix('www.')
@@ -278,24 +281,30 @@ def search_diy(session, title, language, limit, *, web=False, strict=False):
         if strict:
             raise SearchUnavailable('SearXNG fallback is not running.')
         return []
+    configured = os.getenv('DIY_WEB_ENGINES', 'google,bing,duckduckgo,brave,qwant,startpage,mojeek,baidu')
+    engines = [name.strip() for name in configured.split(',') if name.strip()] if web else ['dongman comics', 'tencent comics']
+    if not engines:
+        if strict:
+            raise SearchUnavailable('SearXNG fallback has no registered web engines.')
+        return []
+    mode = 'web' if web else 'publisher'
     locale = {'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW'}.get(language, language)
     try:
-        params = {'q': f'{title} 漫画' if web else title, 'format': 'json', 'language': locale}
-        if not web:
-            params['engines'] = 'dongman comics,tencent comics'
+        params = {'q': f'{title} 漫画' if web else title, 'format': 'json', 'language': locale,
+                  'engines': ','.join(engines)}
         response = session.get(endpoint, params=params, timeout=12)
         response.raise_for_status()
         payload = response.json()
         rows = payload.get('results') if isinstance(payload, dict) else None
         if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
             raise ValueError('invalid SearXNG result list')
-        failed = {item[0] for item in payload.get('unresponsive_engines', [])
+        failed = {item[0] for item in (payload.get('unresponsive_engines') or [])
                   if isinstance(item, list) and item}
-        if strict and not web and not rows and {'dongman comics', 'tencent comics'} <= failed:
-            raise SearchUnavailable('Both SearXNG publisher searches are unavailable.')
+        if strict and not rows and set(engines) <= failed:
+            raise SearchUnavailable(f'All SearXNG {mode} engines are unavailable.')
     except (requests.RequestException, ValueError):
         if strict:
-            raise SearchUnavailable('SearXNG fallback did not return valid search results.') from None
+            raise SearchUnavailable(f'SearXNG {mode} fallback did not return valid search results.') from None
         return []
     results = []
     for row in rows:
@@ -308,7 +317,7 @@ def search_diy(session, title, language, limit, *, web=False, strict=False):
         if same_title(title, str(row.get('title') or ''), language):
             results.append(url)
     if results:
-        print(f'[diy-search] {title}: {len(results)} matched {"web" if web else "publisher"} URLs', flush=True)
+        print(f'[diy-search] {title}: {len(results)} matched {mode} URLs', flush=True)
     return results[:limit]
 
 

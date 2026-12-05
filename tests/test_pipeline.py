@@ -2,6 +2,9 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -13,6 +16,54 @@ from audit_category_sources import BLOCKED_DOMAINS, MIN_IMAGES, NON_COMIC_PATH, 
 from domain_ledger import build as build_domain_ledger
 from publish_catalog import rule_supports_source
 from build_cover_index import build as build_cover_index
+from incremental_category_search import try_diy_fallbacks
+
+
+def test_diy_web_search_explicitly_selects_web_engines(monkeypatch):
+    monkeypatch.setenv("DIY_SEARCH_URL", "http://127.0.0.1:8080/search")
+    monkeypatch.setenv("DIY_WEB_ENGINES", "baidu,bing")
+    url = "https://comics.example/comic/123"
+    session = Mock()
+    session.get.return_value.json.return_value = {
+        "results": [{"url": url, "title": "斗破苍穹"}],
+        "unresponsive_engines": [["bing", "timeout"]],
+    }
+    assert source_audit.search_diy(session, "斗破苍穹", "zh-Hans", 3, web=True, strict=True) == [url]
+    params = session.get.call_args.kwargs["params"]
+    assert params == {"q": "斗破苍穹 漫画", "format": "json", "language": "zh-CN", "engines": "baidu,bing"}
+
+
+def test_diy_web_distinguishes_empty_results_from_total_outage(monkeypatch):
+    monkeypatch.setenv("DIY_SEARCH_URL", "http://127.0.0.1:8080/search")
+    monkeypatch.setenv("DIY_WEB_ENGINES", "baidu,bing")
+    session = Mock()
+    response = session.get.return_value.json
+    response.return_value = {"results": [], "unresponsive_engines": [["bing", "timeout"]]}
+    assert source_audit.search_diy(session, "斗破苍穹", "zh-Hans", 3, web=True, strict=True) == []
+    response.return_value["unresponsive_engines"].append(["baidu", "timeout"])
+    with pytest.raises(source_audit.SearchUnavailable, match="web engines"):
+        source_audit.search_diy(session, "斗破苍穹", "zh-Hans", 3, web=True, strict=True)
+
+
+def test_diy_fallback_tries_web_after_publisher_failure(monkeypatch):
+    source = "https://comics.example/comic/123"
+    search = Mock(side_effect=[source_audit.SearchUnavailable(), [source]])
+    monkeypatch.setattr(source_audit, "search_diy", search)
+    candidates = []
+    work = {"canonicalTitle": "斗破苍穹", "language": "zh-Hans"}
+    assert try_diy_fallbacks(Mock(), work, candidates.extend, lambda: bool(candidates))
+    assert candidates == [source]
+    assert [call.kwargs["web"] for call in search.call_args_list] == [False, True]
+
+
+def test_diy_fallback_stops_as_soon_as_a_source_is_verified(monkeypatch):
+    candidates = []
+    search = Mock(return_value=["https://ac.qq.com/Comic/comicInfo/id/123"])
+    monkeypatch.setattr(source_audit, "search_diy", search)
+    work = {"canonicalTitle": "斗破苍穹", "language": "zh-Hans"}
+    assert try_diy_fallbacks(Mock(), work, candidates.extend, lambda: bool(candidates))
+    assert search.call_count == 1
+    assert not search.call_args.kwargs["web"]
 
 
 def test_chapter_suffix_is_not_a_separate_work():
@@ -122,36 +173,19 @@ def test_catalog_requires_same_work_precise_v5_domain_rule():
     assert not rule_supports_source({**precise, 'audit': {**precise['audit'], 'verifiedWorkIds': ['other']}}, source)
 
 
-class _SearchResponse:
-    def __init__(self, rows):
-        self.rows = rows
-
-    def raise_for_status(self):
-        return None
-
-    def json(self):
-        return {"results": self.rows}
-
-
-class _SearchSession:
-    def get(self, url, params=None, headers=None, timeout=None):
-        query = (params or {}).get("q", "")
-        if query.startswith("site:good.example"):
-            return _SearchResponse([
-                {"url": "https://noise.example/shop", "title": "目标漫画"},
+def test_search_enforces_title_evidence_across_queries(monkeypatch):
+    def provider_rows(session, query, limit):
+        if not query.startswith('"'):
+            yield [
+                {"url": "https://noise.example/category", "title": "目标漫画"},
                 {"url": "https://good.example/comic/unrelated", "title": "完全无关作品"},
                 {"url": "https://good.example/comic/1", "title": "目标漫画"},
-            ])
-        return _SearchResponse([
-            {"url": "https://noise.example/unrelated", "title": "无关页面"},
-            {"url": "https://new.example/comic/target", "title": "目标漫画在线阅读"},
-        ])
+            ]
+        else:
+            yield [{"url": "https://new.example/comic/target", "title": "目标漫画在线阅读"}]
 
-
-def test_search_enforces_site_bucket_and_title_evidence(monkeypatch):
-    monkeypatch.setattr(source_audit, "PREFERRED_READABLE_DOMAINS", ["good.example"])
-    monkeypatch.setenv("SEARXNG_URL", "http://search.test")
-    urls = source_audit.search(_SearchSession(), "目标漫画", 8)
+    monkeypatch.setattr(source_audit, "provider_search", provider_rows)
+    urls = source_audit.search(Mock(), "目标漫画", 8)
     assert urls == ["https://good.example/comic/1", "https://new.example/comic/target"]
 
 
@@ -164,17 +198,13 @@ def test_search_blocked_hosts_filter():
 
 
 def test_search_excludes_blocked_hosts_from_results(monkeypatch):
-    class _BlockedSearchResponse:
-        def raise_for_status(self): pass
-        def json(self): return {"results": [
+    def provider_rows(session, query, limit):
+        yield [
             {"url": "https://www.zhihu.com/question/target", "title": "目标漫画", "content": ""},
             {"url": "https://ok.example/comic/target", "title": "目标漫画在线阅读", "content": ""},
-        ]}
-    class _BlockedSearchSession:
-        def get(self, url, **kwargs): return _BlockedSearchResponse()
-    monkeypatch.setattr(source_audit, "PREFERRED_READABLE_DOMAINS", [])
-    monkeypatch.setenv("SEARXNG_URL", "http://search.test")
-    urls = source_audit.search(_BlockedSearchSession(), "目标漫画", 8)
+        ]
+    monkeypatch.setattr(source_audit, "provider_search", provider_rows)
+    urls = source_audit.search(Mock(), "目标漫画", 8)
     assert urls == ["https://ok.example/comic/target"]
 
 
