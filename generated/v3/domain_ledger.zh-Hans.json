@@ -1,6 +1,6 @@
 {
   "schema": "comic_domain_ledger_v3",
-  "generatedAt": "2026-12-05T15:49:52.269865+00:00",
+  "generatedAt": "2026-12-05T16:10:34.043844+00:00",
   "domains": [
     {
       "domain": "001yun.net",
@@ -12223,7 +12223,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3,
+      "candidateWorkCount": 4,
       "works": [],
       "rejectedWorks": [
         {
@@ -12259,6 +12259,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "ConnectionError: HTTPSConnectionPool(host='www.51manga.com', port=443): Max retries exceeded with url: /mh/zVNGEdj468 (Caused by NewConnectionError(\"HTTPSConnection(host='www.51manga.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://www.51manga.com/mh/4k6mMxbQ6E",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.51manga.com', port=443): Max retries exceeded with url: /mh/4k6mMxbQ6E (Caused by NewConnectionError(\"HTTPSConnection(host='www.51manga.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -76298,7 +76311,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 371,
+      "candidateWorkCount": 372,
       "works": [],
       "rejectedWorks": [
         {
@@ -78895,6 +78908,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://www.baozimh.com/comic/jinridezhaochao-gototidu"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c6282e44f098150c",
+          "title": "跪下吧,大公大人!",
+          "detailUrl": "https://www.baozimh.com/comic/guixiabadagongdaren-jkyumkongsamgachunga",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://www.baozimh.com/comic/guixiabadagongdaren-jkyumkongsamgachunga"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -119303,9 +119329,35 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 6,
+      "candidateWorkCount": 8,
       "works": [],
       "rejectedWorks": [
+        {
+          "workId": "7d669e9fc09e1a68",
+          "title": "却以诓骗公爵大小姐为生",
+          "detailUrl": "https://cn.baozimh.com/comic/jiushen-jcchae",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/jiushen-jcchae"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://cn.baozimh.com/comic/yaobuyaozaizhezhuangbeiyixiani-futa",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/yaobuyaozaizhezhuangbeiyixiani-futa"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
         {
           "workId": "3a1271a18ecaad42",
           "title": "保命日记",
@@ -144263,7 +144315,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 961,
+      "candidateWorkCount": 962,
       "works": [],
       "rejectedWorks": [
         {
@@ -156240,6 +156292,19 @@
           ]
         },
         {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://www.dm5.cn/manhua-ruyuetongxuenengtingzhishijian/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "14b9c8fe41e7b389",
           "title": "天魔育成",
           "detailUrl": "https://www.dm5.cn/manhua-tianmoyucheng/",
@@ -156769,7 +156834,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3583,
+      "candidateWorkCount": 3590,
       "works": [],
       "rejectedWorks": [
         {
@@ -174878,6 +174943,19 @@
           ]
         },
         {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://www.dm5.com/manhua-jishihuazuohuijin/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "510312b896ab23ff",
           "title": "全职高手",
           "detailUrl": "https://www.dm5.com/manhua-quanzhigaoshou/",
@@ -177759,6 +177837,32 @@
           ]
         },
         {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.dm5.com/m1254802/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://www.dm5.com/m1650927/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1d8d11db3758e4c8",
           "title": "贫穷父女",
           "detailUrl": "https://www.dm5.com/manhua-pinqiongfunv/",
@@ -180107,6 +180211,33 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "ab43a1dc443b0020",
+          "title": "问者：沿着了望塔",
+          "detailUrl": "https://www.dm5.com/manhua-wenzhe-yanzhelewangta/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://www.dm5.com/manhua-yinhehuweidui-yinhexidezuigaotongji/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -200756,6 +200887,33 @@
           ]
         },
         {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://www.dm5.com/m1242218/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e819a09d0bec2f0c",
+          "title": "妹红戒菸记",
+          "detailUrl": "https://www.dm5.com/manhua-meihongjieyanji-1/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "a19d8a4668f26e3e",
           "title": "天下第一",
           "detailUrl": "https://www.dm5.com/manhua-tianxiadiyiribenzuiqiangwushixuanbasai/",
@@ -205641,8 +205799,8 @@
       "policyVersions": [
         "readability-v5"
       ],
-      "verifiedWorkCount": 631,
-      "candidateWorkCount": 926,
+      "verifiedWorkCount": 632,
+      "candidateWorkCount": 928,
       "works": [
         {
           "workId": "003800cff7469bfa",
@@ -209606,7 +209764,7 @@
               "position": "latest",
               "chapterTitle": "第10话",
               "chapterUrl": "https://www.dongmanmanhua.cn/LOVE/maosiwodehaizi/%E7%AC%AC10%E8%AF%9D/viewer?title_no=2716&episode_no=10",
-              "imageCount": 76,
+              "imageCount": 75,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/17198147610662716107.jpg?x-oss-process=image/quality"
             }
@@ -209961,6 +210119,38 @@
               "imageCount": 201,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/17476611294092781102.jpg?x-oss-process=image/quality"
+            }
+          ]
+        },
+        {
+          "workId": "d0dc5d4c9dedd555",
+          "title": "血之复仇者",
+          "detailUrl": "https://www.dongmanmanhua.cn/FANTASY/xuezhifuchouzhe/list?title_no=2134&page=1",
+          "verifiedChapterCount": 10,
+          "samples": [
+            {
+              "position": "first",
+              "chapterTitle": "第1话",
+              "chapterUrl": "https://www.dongmanmanhua.cn/FANTASY/xuezhifuchouzhe/%E7%AC%AC1%E8%AF%9D/viewer?title_no=2134&episode_no=1",
+              "imageCount": 136,
+              "readable": true,
+              "firstImageUrl": "https://cdn.dongmanmanhua.cn/1655359543436213416.jpg?x-oss-process=image/quality"
+            },
+            {
+              "position": "middle",
+              "chapterTitle": "第6话",
+              "chapterUrl": "https://www.dongmanmanhua.cn/FANTASY/xuezhifuchouzhe/%E7%AC%AC6%E8%AF%9D/viewer?title_no=2134&episode_no=6",
+              "imageCount": 95,
+              "readable": true,
+              "firstImageUrl": "https://cdn.dongmanmanhua.cn/1655359902051213460.jpg?x-oss-process=image/quality"
+            },
+            {
+              "position": "latest",
+              "chapterTitle": "第10话",
+              "chapterUrl": "https://www.dongmanmanhua.cn/FANTASY/xuezhifuchouzhe/%E7%AC%AC10%E8%AF%9D/viewer?title_no=2134&episode_no=10",
+              "imageCount": 88,
+              "readable": true,
+              "firstImageUrl": "https://cdn.dongmanmanhua.cn/16553600846472134106.jpg?x-oss-process=image/quality"
             }
           ]
         },
@@ -217558,7 +217748,7 @@
               "position": "first",
               "chapterTitle": "阅读第一话",
               "chapterUrl": "https://www.dongmanmanhua.cn/LOVE/maosiwodehaizi/%E7%AC%AC1%E8%AF%9D/viewer?title_no=2716&episode_no=1",
-              "imageCount": 74,
+              "imageCount": 73,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/1718966141199271611.jpg?x-oss-process=image/quality"
             },
@@ -217566,7 +217756,7 @@
               "position": "middle",
               "chapterTitle": "第6话",
               "chapterUrl": "https://www.dongmanmanhua.cn/LOVE/maosiwodehaizi/%E7%AC%AC6%E8%AF%9D/viewer?title_no=2716&episode_no=6",
-              "imageCount": 76,
+              "imageCount": 75,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/1719215069567271661.jpg?x-oss-process=image/quality"
             },
@@ -217574,7 +217764,7 @@
               "position": "latest",
               "chapterTitle": "第10话",
               "chapterUrl": "https://www.dongmanmanhua.cn/LOVE/maosiwodehaizi/%E7%AC%AC10%E8%AF%9D/viewer?title_no=2716&episode_no=10",
-              "imageCount": 76,
+              "imageCount": 77,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/17198147610662716107.jpg?x-oss-process=image/quality"
             }
@@ -218110,7 +218300,7 @@
               "position": "middle",
               "chapterTitle": "第3话",
               "chapterUrl": "https://www.dongmanmanhua.cn/LOVE/qinggeiwoyibeishiguangkafei/%E7%AC%AC3%E8%AF%9D/viewer?title_no=1555&episode_no=4",
-              "imageCount": 69,
+              "imageCount": 67,
               "readable": true,
               "firstImageUrl": "https://cdn.dongmanmanhua.cn/1605182086514155541.jpg?x-oss-process=image/quality"
             },
@@ -228120,6 +228310,18 @@
           "workId": "0a39c7a5bdd33d99",
           "title": "宝贝暴君",
           "detailUrl": "https://www.dongmanmanhua.cn/LOVE/baobeibaojun/list?title_no=2383&page=1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c6282e44f098150c",
+          "title": "跪下吧,大公大人!",
+          "detailUrl": "https://www.dongmanmanhua.cn/episodeList?titleNo=2834",
           "status": "rejected",
           "rejectionReasons": [
             "chapter_order_or_completeness_gate_failed"
@@ -240559,7 +240761,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1571,
+      "candidateWorkCount": 1572,
       "works": [],
       "rejectedWorks": [
         {
@@ -246541,6 +246743,20 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://formed-diesel-notifications-reducing.trycloudflare.com/proxy/fetch?url=https%3A%2F%2Fwww.duokanmh.com%2Fmanhua%2FDOy3kP4yqe"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.duokanmh.com/manhua/9OpwZxmyGP",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -299133,7 +299349,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 4,
+      "candidateWorkCount": 5,
       "works": [],
       "rejectedWorks": [
         {
@@ -299166,6 +299382,19 @@
           "workId": "29ebb66ac7216a08",
           "title": "C85连环画",
           "detailUrl": "https://www.guamanhua.com/comic/69299/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ChunkedEncodingError: Response ended prematurely"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://www.guamanhua.com/comic/69362/",
           "status": "unreachable",
           "rejectionReasons": [
             "ChunkedEncodingError: Response ended prematurely"
@@ -299561,8 +299790,8 @@
       "policyVersions": [
         "readability-v5"
       ],
-      "verifiedWorkCount": 83,
-      "candidateWorkCount": 4675,
+      "verifiedWorkCount": 84,
+      "candidateWorkCount": 4676,
       "works": [
         {
           "workId": "19e4e5372592ae8c",
@@ -301225,6 +301454,38 @@
               "imageCount": 116,
               "readable": true,
               "firstImageUrl": "https://img.guazicdn.com/th/comics/chapters/11717/260421/14_1.webp"
+            }
+          ]
+        },
+        {
+          "workId": "c6282e44f098150c",
+          "title": "跪下吧,大公大人!",
+          "detailUrl": "https://www.guazimanhua.com/comic.php?id=14281",
+          "verifiedChapterCount": 41,
+          "samples": [
+            {
+              "position": "first",
+              "chapterTitle": "第1话",
+              "chapterUrl": "https://www.guazimanhua.com/chapter.php?id=1584081",
+              "imageCount": 97,
+              "readable": true,
+              "firstImageUrl": "https://img.guazicdn.com/th/comics/chapters/11679/260424/1_1.webp"
+            },
+            {
+              "position": "middle",
+              "chapterTitle": "第21话",
+              "chapterUrl": "https://www.guazimanhua.com/chapter.php?id=1584681",
+              "imageCount": 93,
+              "readable": true,
+              "firstImageUrl": "https://img.guazicdn.com/th/comics/chapters/11679/260424/21_1.webp"
+            },
+            {
+              "position": "latest",
+              "chapterTitle": "第41话 阅读",
+              "chapterUrl": "https://www.guazimanhua.com/chapter.php?id=1585247",
+              "imageCount": 78,
+              "readable": true,
+              "firstImageUrl": "https://img.guazicdn.com/th/comics/chapters/11679/260424/41_1.webp"
             }
           ]
         },
@@ -379194,7 +379455,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 38,
+      "candidateWorkCount": 39,
       "works": [],
       "rejectedWorks": [
         {
@@ -379552,6 +379813,18 @@
           "workId": "1289515e3cc3c116",
           "title": "失误关系处理中",
           "detailUrl": "https://hazelmaka.com/comic/23383/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c6282e44f098150c",
+          "title": "跪下吧,大公大人!",
+          "detailUrl": "https://hazelmaka.com/comic/14281/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -386369,7 +386642,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3,
+      "candidateWorkCount": 5,
       "works": [],
       "rejectedWorks": [
         {
@@ -386386,9 +386659,35 @@
           ]
         },
         {
+          "workId": "e7693256492fd21c",
+          "title": "厉鬼孛儿帖",
+          "detailUrl": "https://hk.dm9.com/m1145413/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "38f6109b5e085dfa",
           "title": "异世界偶像，参上！",
           "detailUrl": "https://hk.dm9.com/m1265094/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f43a2942e2b797b5",
+          "title": "如此美好的努秘",
+          "detailUrl": "https://hk.dm9.com/m1255528/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -420851,7 +421150,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 31,
+      "candidateWorkCount": 32,
       "works": [],
       "rejectedWorks": [
         {
@@ -421019,6 +421318,19 @@
           "workId": "ef2079f9e8fc8cf7",
           "title": "洞穴人间",
           "detailUrl": "https://www.kaixinman.com/comic/WXyo8mQpnE",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c6282e44f098150c",
+          "title": "跪下吧,大公大人!",
+          "detailUrl": "https://www.kaixinman.com/comic/L61RmNBpn7",
           "status": "rejected",
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed"
@@ -435307,8 +435619,8 @@
       "policyVersions": [
         "readability-v5"
       ],
-      "verifiedWorkCount": 144,
-      "candidateWorkCount": 303,
+      "verifiedWorkCount": 145,
+      "candidateWorkCount": 305,
       "works": [
         {
           "workId": "048b47384ffa3262",
@@ -435382,7 +435694,7 @@
           "samples": [
             {
               "position": "first",
-              "chapterTitle": "开始阅读",
+              "chapterTitle": "第一话",
               "chapterUrl": "https://kkwebtoon.com/chapter/31105/23695",
               "imageCount": 54,
               "readable": true,
@@ -435390,7 +435702,7 @@
             },
             {
               "position": "middle",
-              "chapterTitle": "第11话",
+              "chapterTitle": "12 第11话 2025-12-10 免费",
               "chapterUrl": "https://kkwebtoon.com/chapter/31105/23706",
               "imageCount": 27,
               "readable": true,
@@ -435398,7 +435710,7 @@
             },
             {
               "position": "latest",
-              "chapterTitle": "第21话",
+              "chapterTitle": "23 第21话 2025-12-10 免费",
               "chapterUrl": "https://kkwebtoon.com/chapter/31105/23717",
               "imageCount": 40,
               "readable": true,
@@ -437327,6 +437639,38 @@
           ]
         },
         {
+          "workId": "1d26d5a8f9fc1333",
+          "title": "贵腐人罗莎在暗中守护爱",
+          "detailUrl": "https://kkwebtoon.com/comic/31330",
+          "verifiedChapterCount": 20,
+          "samples": [
+            {
+              "position": "first",
+              "chapterTitle": "第一话",
+              "chapterUrl": "https://kkwebtoon.com/chapter/31330/6036",
+              "imageCount": 41,
+              "readable": true,
+              "firstImageUrl": "https://s3-tbu-og.kkwebtoon.com//chapter/godmanga/24074/1137737/20251207823137.webp"
+            },
+            {
+              "position": "middle",
+              "chapterTitle": "11 第11话 1970-01-01 免费",
+              "chapterUrl": "https://kkwebtoon.com/chapter/31330/6046",
+              "imageCount": 29,
+              "readable": true,
+              "firstImageUrl": "https://s3-tbu-og.kkwebtoon.com//chapter/godmanga/24074/1323020/20251207824043.webp"
+            },
+            {
+              "position": "latest",
+              "chapterTitle": "20 第20话 2026-04-05 免费",
+              "chapterUrl": "https://kkwebtoon.com/chapter/31330/1622487",
+              "imageCount": 42,
+              "readable": true,
+              "firstImageUrl": "https://s3-tbu-og.kkwebtoon.com//chapter/godmanga/24074/1795143/20260405816141.webp"
+            }
+          ]
+        },
+        {
           "workId": "29248bbf93d2a030",
           "title": "道士x契约妖",
           "detailUrl": "https://kkwebtoon.com/comic/1290",
@@ -437430,7 +437774,7 @@
           "samples": [
             {
               "position": "first",
-              "chapterTitle": "开始阅读",
+              "chapterTitle": "第一话",
               "chapterUrl": "https://www.kkwebtoon.com/chapter/29313/128977",
               "imageCount": 142,
               "readable": true,
@@ -437438,7 +437782,7 @@
             },
             {
               "position": "middle",
-              "chapterTitle": "第99话",
+              "chapterTitle": "99 第99话 2025-12-11 免费",
               "chapterUrl": "https://www.kkwebtoon.com/chapter/29313/129075",
               "imageCount": 77,
               "readable": true,
@@ -437446,7 +437790,7 @@
             },
             {
               "position": "latest",
-              "chapterTitle": "第196话",
+              "chapterTitle": "196 第196话 2026-05-15 免费",
               "chapterUrl": "https://www.kkwebtoon.com/chapter/29313/1625209",
               "imageCount": 251,
               "readable": true,
@@ -437878,7 +438222,7 @@
           "samples": [
             {
               "position": "first",
-              "chapterTitle": "开始阅读",
+              "chapterTitle": "第一话",
               "chapterUrl": "https://kkwebtoon.com/chapter/24607/452610",
               "imageCount": 232,
               "readable": true,
@@ -437886,7 +438230,7 @@
             },
             {
               "position": "middle",
-              "chapterTitle": "[第70话] 目标（7）",
+              "chapterTitle": "70 [第70话] 目标（7） 2026-01-07 免费",
               "chapterUrl": "https://kkwebtoon.com/chapter/24607/452679",
               "imageCount": 82,
               "readable": true,
@@ -437894,7 +438238,7 @@
             },
             {
               "position": "latest",
-              "chapterTitle": "[第138话] 遇难者们（17）",
+              "chapterTitle": "138 [第138话] 遇难者们（17） 2026-01-07 免费",
               "chapterUrl": "https://kkwebtoon.com/chapter/24607/452747",
               "imageCount": 69,
               "readable": true,
@@ -440540,6 +440884,19 @@
           "detailUrl": "https://kkwebtoon.com/comic/30730",
           "status": "rejected",
           "rejectionReasons": [
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.kkwebtoon.com/comic/15276",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
             "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
@@ -448276,7 +448633,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2730,
+      "candidateWorkCount": 2734,
       "works": [],
       "rejectedWorks": [
         {
@@ -451984,6 +452341,19 @@
           "workId": "9b2f99e47bff910c",
           "title": "千姿百态怪兽儿童行进曲",
           "detailUrl": "https://www.kuaikanmanhua.com/engine1/71350_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e7693256492fd21c",
+          "title": "厉鬼孛儿帖",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/193179_9_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -456392,6 +456762,19 @@
           "workId": "9a995c687fff5dcf",
           "title": "迷途之人",
           "detailUrl": "https://www.kuaikanmanhua.com/web/topic/11928/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/190332_375_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -472384,6 +472767,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "56559ac6e6d60fdc",
+          "title": "妖精之耳",
+          "detailUrl": "https://www.kuaikanmanhua.com/query1/1336209",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "33d6fb622730e99d",
+          "title": "妹妹变成画了",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/179913_374_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -560899,7 +561308,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 233,
+      "candidateWorkCount": 234,
       "works": [],
       "rejectedWorks": [
         {
@@ -563615,6 +564024,20 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://m.dm5.com/manhua-ruyuetongxuenengtingzhishijian/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -573262,7 +573685,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 990,
+      "candidateWorkCount": 997,
       "works": [],
       "rejectedWorks": [
         {
@@ -575168,6 +575591,32 @@
           ]
         },
         {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/45727_1_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e7693256492fd21c",
+          "title": "厉鬼孛儿帖",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/193179_14_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "810b16fa0010a030",
           "title": "攀岩的小寺同学",
           "detailUrl": "https://m.kuaikanmanhua.com/query/1389428",
@@ -576581,6 +577030,19 @@
           "workId": "8203748890830659",
           "title": "羊毛魔理沙",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/179000_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/190332_15_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -582018,6 +582480,45 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/193872_15_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "56559ac6e6d60fdc",
+          "title": "妖精之耳",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/130727_363_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "33d6fb622730e99d",
+          "title": "妹妹变成画了",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/179913_14_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "ccc0ecf6bdd163c9",
           "title": "女巨人也要谈恋爱",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/25946_6_1",
@@ -582684,6 +583185,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/189752_18_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -590553,7 +591067,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 194,
+      "candidateWorkCount": 195,
       "works": [],
       "rejectedWorks": [
         {
@@ -592902,6 +593416,18 @@
           ],
           "selectionReasons": [
             "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://m.manhuagui.com/comic/28152/371782.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -608230,7 +608756,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 167,
+      "candidateWorkCount": 168,
       "works": [],
       "rejectedWorks": [
         {
@@ -609433,6 +609959,19 @@
           "workId": "6900f06cbf96f059",
           "title": "杀戮猎鹰",
           "detailUrl": "https://manhua.zaimanhua.com/details/83866",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://manhua.zaimanhua.com/details/77124",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -612169,7 +612708,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 181,
+      "candidateWorkCount": 185,
       "works": [],
       "rejectedWorks": [
         {
@@ -612560,6 +613099,18 @@
           ]
         },
         {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://www.manhuagui.com/comic/18989/411976.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "198ff537f109112a",
           "title": "伊奥冲绳潜水日记",
           "detailUrl": "https://www.manhuagui.com/comic/4253/",
@@ -612835,6 +613386,19 @@
           "workId": "b1321e46aafd1ad0",
           "title": "恋慕花花",
           "detailUrl": "https://www.manhuagui.com/comic/62625/928053.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://www.manhuagui.com/comic/37009/509204.html",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -613755,6 +614319,18 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://www.manhuagui.com/comic/44923/807782.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "eabf51cf3a352a4f",
           "title": "一之濑君不能兴奋",
           "detailUrl": "https://www.manhuagui.com/comic/26725/",
@@ -614386,6 +614962,18 @@
           ]
         },
         {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://www.manhuagui.com/comic/28152/458292.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "bb179b953bb70f45",
           "title": "卿卿",
           "detailUrl": "https://www.manhuagui.com/author/5158/new.html",
@@ -614511,7 +615099,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 982,
+      "candidateWorkCount": 983,
       "works": [],
       "rejectedWorks": [
         {
@@ -623667,6 +624255,18 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://www.manhuahao.com/ruguojinglinghuozaixiandai-8eWDiRlkK",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "60bef91dfc278f24",
           "title": "不良指导官",
           "detailUrl": "https://www.manhuahao.com/buliangzhidaoguan-3VZo3",
@@ -629778,7 +630378,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2608,
+      "candidateWorkCount": 2614,
       "works": [],
       "rejectedWorks": [
         {
@@ -644924,6 +645524,19 @@
           ]
         },
         {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://www.manhuaren.com/chapterlist31564/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "6184beb79323f8d5",
           "title": "假面骑士",
           "detailUrl": "https://www.manhuaren.com/manhua-jiamianqishi",
@@ -646502,6 +647115,33 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "ab43a1dc443b0020",
+          "title": "问者：沿着了望塔",
+          "detailUrl": "https://www.manhuaren.com/manhua-wenzhe-yanzhelewangta/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://www.manhuaren.com/manhua-yinhehuweidui-yinhexidezuigaotongji/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -659362,6 +660002,19 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://www.manhuaren.com/manhua-ruguojinglinghuozaixiandai/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "cda2e1e0bba26352",
           "title": "我的天劫女友",
           "detailUrl": "https://www.manhuaren.com/manhua-wodetianjienvyou/",
@@ -661599,6 +662252,33 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/manhua-14-suiyuchahuajia/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://www.manhuaren.com/manhua-ruyuetongxuenengtingzhishijian/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e819a09d0bec2f0c",
+          "title": "妹红戒菸记",
+          "detailUrl": "https://www.manhuaren.com/m1025171/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -698180,7 +698860,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3152,
+      "candidateWorkCount": 3155,
       "works": [],
       "rejectedWorks": [
         {
@@ -708400,6 +709080,19 @@
           ]
         },
         {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://www.manhuazhan.com/comic/458632",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/458632 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1ae611e38dfa0a9e",
           "title": "追风",
           "detailUrl": "https://www.manhuazhan.com/comic/228600",
@@ -711603,6 +712296,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://formed-diesel-notifications-reducing.trycloudflare.com/proxy/fetch?url=https%3A%2F%2Fwww.manhuazhan.com%2Fcomic%2F226247"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.manhuazhan.com/comic/242145",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/242145 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -729714,6 +730420,19 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://www.manhuazhan.com/comic/248965",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/248965 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "45af46aa995d0300",
           "title": "凹凸世界",
           "detailUrl": "https://www.manhuazhan.com/comic/231836",
@@ -747075,7 +747794,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 21,
+      "candidateWorkCount": 23,
       "works": [],
       "rejectedWorks": [
         {
@@ -747120,6 +747839,18 @@
           "workId": "e656e8fdd7a8cf18",
           "title": "惩罚者：平安夜",
           "detailUrl": "https://manwame.com/book/chengfazhepinganye-Gaw0D",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://manwame.com/book/yinhehuweiduiyinhexidezuigaotongji-24aqJ",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -747248,6 +747979,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://manwame.com/book/ruguojinglinghuozaixiandai-Ly0Mn",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "three_chapter_readability_gate_failed"
@@ -747442,7 +748186,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2412,
+      "candidateWorkCount": 2415,
       "works": [],
       "rejectedWorks": [
         {
@@ -756622,6 +757366,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://formed-diesel-notifications-reducing.trycloudflare.com/proxy/fetch?url=https%3A%2F%2Fmanwang.net%2Fbook%2F502901"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://www.manwang.net/book/509945",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/509945 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x7726d9c33d40>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -771036,6 +771793,19 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://www.manwang.net/book/529273",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/529273 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x75aa6a940e00>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1a5868d453a4471e",
           "title": "善意的竞争",
           "detailUrl": "https://www.manwang.net/book/547425",
@@ -777563,6 +778333,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://formed-diesel-notifications-reducing.trycloudflare.com/proxy/fetch?url=https%3A%2F%2Fwww.manwang.net%2Fbook%2F526035"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://www.manwang.net/book/531258",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x70b0aaccb8f0>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -825284,7 +826067,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 89,
+      "candidateWorkCount": 95,
       "works": [],
       "rejectedWorks": [
         {
@@ -825434,6 +826217,19 @@
           "workId": "be106fe98430da26",
           "title": "恶灵附身",
           "detailUrl": "https://mycomic.com/cn/chapters/163621",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://mycomic.com/cn/comics/18989",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -825600,6 +826396,19 @@
           ]
         },
         {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://mycomic.com/cn/comics/37009",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "b1593af95974326f",
           "title": "女高中生最强",
           "detailUrl": "https://mycomic.com/cn/comics/44666",
@@ -825694,6 +826503,19 @@
           "workId": "440e506287eda9e3",
           "title": "禁断毒天使",
           "detailUrl": "https://mycomic.com/cn/chapters/119903",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://mycomic.com/cn/comics/53990",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -826055,6 +826877,19 @@
           ]
         },
         {
+          "workId": "090ad8b1249eb57c",
+          "title": "如果精灵活在现代",
+          "detailUrl": "https://mycomic.com/cn/comics/44923",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "fad588f52beeb28a",
           "title": "神明大人把我变成妹了",
           "detailUrl": "https://mycomic.com/cn/chapters/25510",
@@ -826149,6 +826984,32 @@
           "workId": "3d7ab80b9083e664",
           "title": "龙的争乱",
           "detailUrl": "https://mycomic.com/cn/comics/7453",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "306d3de2925b073b",
+          "title": "如月同学能停止时间",
+          "detailUrl": "https://mycomic.com/cn/comics/43129",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e819a09d0bec2f0c",
+          "title": "妹红戒菸记",
+          "detailUrl": "https://mycomic.com/cn/comics/17226",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -849217,7 +850078,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 956,
+      "candidateWorkCount": 957,
       "works": [],
       "rejectedWorks": [
         {
@@ -852435,6 +853296,19 @@
           "workId": "55a928d010b3bd73",
           "title": "万年除草工",
           "detailUrl": "https://www.pigmh.com/comic/PAxkeVmPbM",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://www.pigmh.com/comic/aYx5almxw4",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -940835,7 +941709,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 612,
+      "candidateWorkCount": 613,
       "works": [],
       "rejectedWorks": [
         {
@@ -948532,6 +949406,19 @@
           "workId": "c12a446c535ddfe1",
           "title": "江户川乱步异人馆",
           "detailUrl": "https://www.sjmanhua.com/jianghuchuanluanbuyirenguan/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "d1bfe9765b85afb4",
+          "title": "(C105)名侦探小桃井",
+          "detailUrl": "https://www.sjmanhua.com/C105mingzhentanxiaotaojing/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -977015,8 +977902,8 @@
       "policyVersions": [
         "readability-v5"
       ],
-      "verifiedWorkCount": 77,
-      "candidateWorkCount": 193,
+      "verifiedWorkCount": 78,
+      "candidateWorkCount": 194,
       "works": [
         {
           "workId": "076050ee259d00c2",
@@ -977371,34 +978258,66 @@
           ]
         },
         {
+          "workId": "a41b260cb6178041",
+          "title": "羞“色”的红叶同学",
+          "detailUrl": "https://www.stcwz.com/bookshell/0513.html",
+          "verifiedChapterCount": 13,
+          "samples": [
+            {
+              "position": "first",
+              "chapterTitle": "第01话",
+              "chapterUrl": "https://www.stcwz.com/bookshell/0513/1.html",
+              "imageCount": 56,
+              "readable": true,
+              "firstImageUrl": "https://pic.bndindia.com/img/yp3.webp"
+            },
+            {
+              "position": "middle",
+              "chapterTitle": "第07话",
+              "chapterUrl": "https://www.stcwz.com/bookshell/0513/7.html",
+              "imageCount": 28,
+              "readable": true,
+              "firstImageUrl": "https://pic.bndindia.com/img/yp3.webp"
+            },
+            {
+              "position": "latest",
+              "chapterTitle": "第13话",
+              "chapterUrl": "https://www.stcwz.com/bookshell/0513/13.html",
+              "imageCount": 23,
+              "readable": true,
+              "firstImageUrl": "https://sx.mangafunb.fun/x/xiusedehongyetongxue/7dc5a/1680154208740010.jpg.c1500x.jpg"
+            }
+          ]
+        },
+        {
           "workId": "b67e813fbc861f07",
           "title": "顽固小鬼头的不屈之心",
           "detailUrl": "https://www.stcwz.com/bookshell/31188.html",
-          "verifiedChapterCount": 8,
+          "verifiedChapterCount": 6,
           "samples": [
             {
               "position": "first",
               "chapterTitle": "第01话",
               "chapterUrl": "https://www.stcwz.com/bookshell/31188/1.html",
-              "imageCount": 41,
+              "imageCount": 42,
               "readable": true,
-              "firstImageUrl": "https://sw.mangafunb.fun/w/wgxgtdbqzx/4e571/16406626750304/c1500x.jpg"
+              "firstImageUrl": "https://pic.bndindia.com/img/yp1.webp"
             },
             {
               "position": "middle",
-              "chapterTitle": "第05话",
-              "chapterUrl": "https://www.stcwz.com/bookshell/31188/5.html",
-              "imageCount": 19,
+              "chapterTitle": "第04话",
+              "chapterUrl": "https://www.stcwz.com/bookshell/31188/4.html",
+              "imageCount": 20,
               "readable": true,
-              "firstImageUrl": "https://si.mangafunb.fun/i/ikojinadochibitofukustunokokoro0/eb671/1647792340840001.jpg.c1500x.jpg"
+              "firstImageUrl": "https://pic.bndindia.com/img/yp1.webp"
             },
             {
               "position": "latest",
-              "chapterTitle": "第08话",
-              "chapterUrl": "https://www.stcwz.com/bookshell/31188/8.html",
-              "imageCount": 44,
+              "chapterTitle": "第06话",
+              "chapterUrl": "https://www.stcwz.com/bookshell/31188/6.html",
+              "imageCount": 19,
               "readable": true,
-              "firstImageUrl": "https://si.mangafunb.fun/i/ikojinadochibitofukustunokokoro0/6ac1d/1696354015580010.jpg.c1500x.jpg"
+              "firstImageUrl": "https://si.mangafunb.fun/i/ikojinadochibitofukustunokokoro0/8019e/1647792320810001.jpg.c1500x.jpg"
             }
           ]
         },
@@ -1003793,7 +1004712,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 777,
+      "candidateWorkCount": 781,
       "works": [],
       "rejectedWorks": [
         {
@@ -1007856,6 +1008775,19 @@
           ]
         },
         {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://tuku.cc/chapter417531/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "810b16fa0010a030",
           "title": "攀岩的小寺同学",
           "detailUrl": "https://www.tuku.cc/manga-52155/",
@@ -1008454,6 +1009386,19 @@
           ]
         },
         {
+          "workId": "2ebe1e01caf74f6c",
+          "title": "要不要在这装备一下呢？",
+          "detailUrl": "https://www.tuku.cc/manga-39364/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "ceab990e4e883590",
           "title": "噬魂师",
           "detailUrl": "https://www.tuku.cc/chapter170340/",
@@ -1008997,6 +1009942,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "ab43a1dc443b0020",
+          "title": "问者：沿着了望塔",
+          "detailUrl": "https://www.tuku.cc/manga-67034/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://www.tuku.cc/manga-45945/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1020137,7 +1021108,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 6,
+      "candidateWorkCount": 7,
       "works": [],
       "rejectedWorks": [
         {
@@ -1020163,6 +1021134,18 @@
           ],
           "selectionReasons": [
             "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "4a1021fda3240090",
+          "title": "蝙蝠女v3",
+          "detailUrl": "https://tw.manhuagui.com/comic/37009/509204.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -1024038,7 +1025021,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 11,
+      "candidateWorkCount": 13,
       "works": [],
       "rejectedWorks": [
         {
@@ -1024106,6 +1025089,19 @@
           ]
         },
         {
+          "workId": "7d669e9fc09e1a68",
+          "title": "却以诓骗公爵大小姐为生",
+          "detailUrl": "https://veryim.com/manhua/11467/1422580.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "228e9b4390ddd88c",
           "title": "蔷薇&铳弹",
           "detailUrl": "https://www.veryim.com/manhua/10923/",
@@ -1024134,6 +1025130,18 @@
           "workId": "6b4cd3235c275134",
           "title": "世纪末领袖传",
           "detailUrl": "https://www.veryim.com/manhua/5127/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aaa2c7d81173c5cc",
+          "title": "如果我是OOO的话",
+          "detailUrl": "https://www.veryim.com/manhua/30244/",
           "status": "rejected",
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed"
@@ -1054903,7 +1055911,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 19,
+      "candidateWorkCount": 20,
       "works": [],
       "rejectedWorks": [
         {
@@ -1055040,6 +1056048,19 @@
           "workId": "74a57072f06c6e3e",
           "title": "全新毒液V1",
           "detailUrl": "https://wiki.zaimanhua.com/details/comic/quanxinduyev1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://wiki.zaimanhua.com/details/comic/yinhehuweiduiyinhexidezuigaotongjip6",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1069819,7 +1070840,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 24,
+      "candidateWorkCount": 26,
       "works": [],
       "rejectedWorks": [
         {
@@ -1069855,6 +1070876,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "bf2a25266a9d87a5",
+          "title": "即使化作灰烬",
+          "detailUrl": "https://woimh.com/book/mh5341",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "SSLError: HTTPSConnectionPool(host='woimh.com', port=443): Max retries exceeded with url: /book/mh5341 (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'woimh.com'. (_ssl.c:1011)\")))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1070024,6 +1071058,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aaa2c7d81173c5cc",
+          "title": "如果我是OOO的话",
+          "detailUrl": "https://www.woimh.com/chapter/115309-1135369",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1076873,7 +1077920,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 703,
+      "candidateWorkCount": 704,
       "works": [],
       "rejectedWorks": [
         {
@@ -1080377,6 +1081424,19 @@
           "workId": "f37a3ebdcfd6af28",
           "title": "致命功夫之拳：帮派战争",
           "detailUrl": "https://www.xiaoaimanhua.com/95823",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f1f4da8bfb14f1a1",
+          "title": "银河护卫队：银河系的最高通缉",
+          "detailUrl": "https://www.xiaoaimanhua.com/88888",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"

@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-05T15:49:49.232295+00:00",
+  "generatedAt": "2026-12-05T16:10:31.395548+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -62678,6 +62678,93 @@
         "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "ddd0666dc0bad5db",
+      "language": "zh-Hans",
+      "title": "Ruby On The Cake ~食人魔女的晚宴~",
+      "domain": "hikarinagi.org",
+      "detailUrl": "https://www.hikarinagi.org/mangas/42724",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d1bfe9765b85afb4",
+      "language": "zh-Hans",
+      "title": "(C105)名侦探小桃井",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/C105mingzhentanxiaotaojing/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/28152/371782.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/28152/458292.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "51manga.com",
+      "detailUrl": "https://www.51manga.com/mh/4k6mMxbQ6E",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.51manga.com', port=443): Max retries exceeded with url: /mh/4k6mMxbQ6E (Caused by NewConnectionError(\"HTTPSConnection(host='www.51manga.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "manwang.net",
+      "detailUrl": "https://www.manwang.net/book/531258",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x70b0aaccb8f0>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     }
