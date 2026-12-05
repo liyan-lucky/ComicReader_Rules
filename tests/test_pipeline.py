@@ -22,6 +22,36 @@ from analyze_domain_rule import bounded_works
 from verify_search_coverage import quality_gate
 import build_app_catalog_transport as app_transport
 from verify_catalog_replay import evaluate
+from publish_online_title_catalog import index_verified_titles
+from incremental_category_search import choose_pending
+
+
+def test_title_links_are_ranked_across_categories_without_merging_sequels():
+    row = lambda name, count, url: {'title': name, 'language': 'zh-Hans', 'verifiedChapterCount': count, 'detailUrl': url}
+    first = row('某某 第一季', 8, 'https://a.example/first')
+    second = row('某某 第二季', 1, 'https://a.example/second')
+    longer = row('某某第一季', 12, 'https://b.example/first')
+    result = index_verified_titles({'id1': [first], 'id2': [second, first], 'id3': [longer]})
+    assert result['某某第一季'] == [longer, first]
+    assert result['某某第二季'] == [second]
+
+
+def test_pending_scheduler_preserves_most_slots_for_general_discovery():
+    rows = [{'id': str(n), 'canonicalTitle': str(n)} for n in range(12)]
+    assert [row['id'] for row in choose_pending(rows, {'9': 1, '10': 1, '11': 1}, 6)] == ['9', '10', '0', '1', '2', '3']
+
+
+def test_legacy_transport_keeps_previously_shipped_chapters_first():
+    def item(name):
+        return {'id': name, 'sources': [{'detailUrl': f'https://example.com/{name}',
+                                         'chapters': [{'title': 'x' * 200, 'url': 'https://example.com/1'}]}]}
+    first, second = item('new'), item('old')
+    doc = {'categories': {'x': {'items': [first, second]}}}
+    prior = {'categories': {'x': {'items': [second]}}}
+    payload, missing = app_transport.pack(doc, prior, len(app_transport.encoded(doc)) - 40)
+    rows = json.loads(payload)['categories']['x']['items']
+    assert missing == 1 and 'chapters' not in rows[0]['sources'][0] and rows[1] == second
+    assert first['sources'][0]['chapters']
 
 
 def test_replay_gate_detects_replacements_even_at_the_same_total():

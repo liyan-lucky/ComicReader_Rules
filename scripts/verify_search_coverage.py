@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 import audit_category_sources as engine
 import github_search_fallback
+from publish_online_title_catalog import index_verified_titles, load_verified_sources, title_key
 
 LIVE_PATHS = ('public_api', 'github_fallback', 'diy_publisher', 'diy_web')
 
@@ -69,7 +70,7 @@ def probe(session, item, candidates):
             'hasChapters': with_chapters, 'sampleReadable': readable}
 
 
-def verify(item):
+def verify(item, known_titles=None):
     result = {'title': item['title'], 'category': item['category']}
     with requests.Session() as session:
         session.headers.update({'User-Agent': engine.UA, 'Accept-Language': 'zh-CN,zh;q=0.9'})
@@ -80,7 +81,8 @@ def verify(item):
             result['public_api'] = {'unavailable': True}
         published = [source['detailUrl'] for source in item['sources'] if source.get('detailUrl')]
         result['published'] = probe(session, item, published)
-        direct = github_search_fallback.search(session, item['title'], item['language'])
+        previously_verified = [row['detailUrl'] for row in (known_titles or {}).get(title_key(item['title']), ())]
+        direct = github_search_fallback.search(session, item['title'], item['language'], previously_verified)
         result['github_fallback'] = probe(session, item, direct)
         for web in (False, True):
             name = 'diy_web' if web else 'diy_publisher'
@@ -95,8 +97,9 @@ def verify(item):
 
 def main():
     catalog = json.loads(Path('catalog/catalog.zh-Hans.json').read_text(encoding='utf-8-sig'))
+    known = index_verified_titles(load_verified_sources(Path('generated/v3/best_sources.zh-Hans.json')))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(verify, samples(catalog)))
+        results = list(pool.map(lambda item: verify(item, known), samples(catalog)))
     summary = {}
     for name in ('public_api', 'published', 'github_fallback', 'diy_publisher', 'diy_web'):
         values = [row[name] for row in results if name in row]

@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-MAX_LEGACY_BYTES = 5 * 1024 * 1024
+MAX_LEGACY_BYTES = 5 * 1024 * 1024 - 64 * 1024
 MIN_BOOKS = 30000
 
 
@@ -28,7 +28,7 @@ def build(catalog):
             sources = item['sources']
             has_detail = any(row.get('detailUrl') for row in sources)
             if has_detail:
-                # Keep every validated chapter, cover and alternate source intact.
+                # Preserve all reading metadata here; the transport budget is handled separately.
                 items.append(item)
                 readable += bool(item.get('verifiedChapterCount'))
             else:
@@ -46,18 +46,59 @@ def build(catalog):
     return {**catalog, 'categories': categories}, readable
 
 
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+
+
+def pack(catalog, previous=None, byte_limit=MAX_LEGACY_BYTES):
+    payload = encoded(catalog) + b'\n'
+    if len(payload) < byte_limit:
+        return payload, 0
+    old_bindings = {(row['id'], source.get('detailUrl')) for category in (previous or {}).get('categories', {}).values()
+                    for row in category['items'] for source in row['sources'] if source.get('chapters')}
+    pending = []
+    categories = {}
+    for key, category in catalog['categories'].items():
+        rows = []
+        for row in category['items']:
+            sources = []
+            for rank, source in enumerate(row['sources']):
+                bare = dict(source)
+                chapters = bare.pop('chapters', None)
+                if chapters:
+                    old = (row['id'], source.get('detailUrl')) in old_bindings
+                    pending.append((not old, rank, row['id'], bare, chapters))
+                sources.append(bare)
+            rows.append({**row, 'sources': sources})
+        categories[key] = {**category, 'items': rows}
+    compact = {**catalog, 'categories': categories, 'deferredChapterManifests': len(pending)}
+    used = len(encoded(compact)) + 1
+    skipped = 0
+    for _, _, _, source, chapters in sorted(pending, key=lambda entry: entry[:3]):
+        cost = len(b',"chapters":') + len(encoded(chapters))
+        if used + cost < byte_limit:
+            source['chapters'] = chapters
+            used += cost
+        else:
+            skipped += 1
+    compact['deferredChapterManifests'] = skipped
+    return encoded(compact) + b'\n', skipped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     catalog, readable = build(json.loads(args.catalog.read_text(encoding='utf-8-sig')))
-    payload = (json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+    previous = json.loads(args.output.read_text(encoding='utf-8-sig')) if args.output.exists() else None
+    payload, skipped = pack(catalog, previous)
     if len(payload) >= MAX_LEGACY_BYTES:
         raise SystemExit(f'App catalog is {len(payload)} bytes; 5 MiB compatibility ceiling exceeded. Previous release retained.')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(payload)
-    print(f'App catalog {catalog["version"]}: {catalog["totalItems"]} unique titles, {readable} verified readable, {len(payload)} bytes')
+    print(f'App catalog {catalog["version"]}: {catalog["totalItems"]} unique titles, {readable} verified links, '
+          f'{len(payload)} bytes, {skipped} chapter manifests only in the full catalog')
 
 
 if __name__ == '__main__':

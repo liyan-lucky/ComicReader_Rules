@@ -52,10 +52,28 @@ def load_verified_sources(path: Path) -> dict[str, list[dict]]:
             continue
         if not str(source.get("detailUrl", "")).startswith("https://"):
             continue
+        if int(source.get('verifiedChapterCount') or 0) <= 0 or len(source.get('chapters', [])) != int(source['verifiedChapterCount']):
+            continue
         results.setdefault(work_id, []).append(source)
     for group in results.values():
         group.sort(key=lambda item: int(item.get("verifiedChapterCount") or 0), reverse=True)
     return results
+
+
+def index_verified_titles(by_work):
+    by_title = {}
+    for group in by_work.values():
+        for source in group:
+            name = title_key(str(source.get('title', '')))
+            if name and source.get('language') == 'zh-Hans':
+                by_title.setdefault(name, []).append(source)
+    for key, group in by_title.items():
+        ranked = sorted(group, key=lambda source: (-int(source['verifiedChapterCount']), source['detailUrl']))
+        unique = {}
+        for row in ranked:
+            unique.setdefault(row['detailUrl'], row)
+        by_title[key] = list(unique.values())[:3]
+    return by_title
 
 
 def main() -> int:
@@ -73,11 +91,13 @@ def main() -> int:
 
     config = json.loads((ROOT / "config" / "catalog_config.json").read_text(encoding="utf-8-sig"))
     verified_by_work = load_verified_sources(args.sources)
+    verified_by_title = index_verified_titles(verified_by_work)
     seen_titles: set[str] = set()
     categories: dict[str, dict] = {}
     flattened: list[dict] = []
     dropped = Counter()
     direct_count = 0
+    overflow = []
 
     for category in config["categories"]:
         category_id = str(category["id"])
@@ -87,19 +107,18 @@ def main() -> int:
         works.sort(key=lambda work: (-len(work.get("platformEvidence", [])), str(work.get("canonicalTitle", "")).casefold()))
         items: list[dict] = []
         for work in works:
-            if len(items) >= args.max_per_category:
-                break
             title = str(work.get("canonicalTitle", "")).strip()
             key = title_key(title)
+            if len(items) >= args.max_per_category and key not in verified_by_title:
+                continue
             if not usable_title(title):
                 dropped["invalid_title"] += 1
                 continue
             if key in seen_titles:
                 dropped["duplicate_title"] += 1
                 continue
-            seen_titles.add(key)
             work_id = str(work.get("id", ""))
-            candidates = verified_by_work.get(work_id, [])
+            candidates = verified_by_title.get(key, []) or verified_by_work.get(work_id, [])[:3]
             sources: list[dict] = []
             if candidates:
                 for candidate in candidates[:3]:
@@ -109,7 +128,6 @@ def main() -> int:
                         "coverUrl": https_cover(candidate.get("coverUrl")),
                         "chapters": candidate.get("chapters", []),
                     })
-                direct_count += 1
                 policy = "readability-v5"
                 chapters = int(candidates[0].get("verifiedChapterCount") or 0)
             else:
@@ -127,9 +145,25 @@ def main() -> int:
                 "verifiedChapterCount": chapters,
                 "validationPolicy": policy,
             }
-            items.append(item)
-            flattened.append(item)
+            if len(items) < args.max_per_category:
+                seen_titles.add(key)
+                items.append(item)
+                flattened.append(item)
+                direct_count += bool(chapters)
+            elif chapters:
+                overflow.append((key, category_id, item))
         categories[category_id] = {"id": category_id, "name": category["name"], "count": len(items), "items": items}
+
+    # Keep baseline discovery titles and their categories unchanged. Verified
+    # overflow is added after the discovery pass, never in place of old titles.
+    for key, category_id, item in overflow:
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        categories[category_id]["items"].append(item)
+        categories[category_id]["count"] += 1
+        flattened.append(item)
+        direct_count += 1
 
     preserved_count = 0
     if args.existing and args.existing.exists():

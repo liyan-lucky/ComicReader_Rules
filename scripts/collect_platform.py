@@ -36,8 +36,9 @@ def fetch(session: requests.Session, url: str, retries: int = 3) -> str:
             response.raise_for_status()
             response.encoding = response.apparent_encoding or "utf-8"
             return response.text
-        except requests.RequestException:
-            if attempt + 1 >= retries:
+        except requests.RequestException as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            if status in {401, 403, 429} or attempt + 1 >= retries:
                 raise
             time.sleep(2 * (attempt + 1))
 

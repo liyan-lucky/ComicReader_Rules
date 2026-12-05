@@ -14,6 +14,7 @@ import requests
 
 import audit_category_sources as engine
 import github_search_fallback
+from publish_online_title_catalog import index_verified_titles, load_verified_sources, title_key
 
 
 def now() -> str:
@@ -43,6 +44,14 @@ def try_diy_fallbacks(session, work, audit_candidates, has_verified, web_limit=8
 def fingerprint(work: dict, policy: dict, cycle_count: int = 0) -> str:
     value = engine.POLICY_VERSION + engine.CHECKPOINT_SCHEMA + str(cycle_count) + str(work.get("id", "")) + str(work.get("canonicalTitle", ""))
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def choose_pending(pending, known, size):
+    # Keep most of each batch in the normal retry rotation; use at most a
+    # third for independently proven, exact-name links from other categories.
+    priority = [work for work in pending if title_key(work['canonicalTitle']) in known][:size // 3]
+    prioritized = {work['id'] for work in priority}
+    return priority + [work for work in pending if work['id'] not in prioritized][:size - len(priority)]
 
 
 def search_entries(works, policy, previous):
@@ -107,7 +116,8 @@ def main() -> int:
         return (3, t)
     pending.sort(key=lambda work: (entries[str(work["id"])].get("lastAttemptAt", ""), sort_key(work)))
 
-    selected = pending[:batch_size]
+    known_titles = index_verified_titles(load_verified_sources(Path('generated/v3/best_sources.zh-Hans.json')))
+    selected = choose_pending(pending, known_titles, batch_size)
     existing = {}
     if args.audits.exists():
         for line in args.audits.read_text(encoding="utf-8-sig").splitlines():
@@ -160,6 +170,11 @@ def main() -> int:
             def has_verified():
                 return any(item.get("status") == "verified" for item in audits)
 
+            known = [row['detailUrl'] for row in known_titles.get(title_key(title), ())]
+            if known:
+                audit_candidates(engine.diverse_urls(known, min(3, candidate_limit)))
+                if has_verified():
+                    print(f"[pinned-title] {title}: verified a historical exact-name candidate", flush=True)
             try_diy_fallbacks(session, work, audit_candidates, has_verified, web_limit=min(8, candidate_limit))
             if not has_verified():
                 known = [prior_best.get(wid), *(row.get("detailUrl") for row in existing.get(wid, [])

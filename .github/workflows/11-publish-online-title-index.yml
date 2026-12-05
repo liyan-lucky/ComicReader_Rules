@@ -36,7 +36,7 @@ jobs:
           python scripts/publish_online_title_catalog.py --parameters "$data/parameters/catalog/zh-Hans" --sources "$data/generated/v3/best_sources.zh-Hans.json" --existing catalog/catalog.zh-Hans.json --output catalog/catalog.zh-Hans.json --max-per-category 4500 --minimum-items 30000 --no-previous-top-up
       - name: Independently replay the catalog from platform snapshots
         env: {SNAPSHOT: '${{ steps.candidate.outputs.snapshot }}', REVISION: '${{ steps.candidate.outputs.revision }}'}
-        run: python scripts/verify_catalog_replay.py --platforms "$SNAPSHOT/observations/rough/zh-Hans/platforms" --candidate catalog/catalog.zh-Hans.json --previous "$RUNNER_TEMP/previous-catalog.json" --source-revision "$REVISION" --report "$RUNNER_TEMP/catalog-replay.json"
+        run: python scripts/verify_catalog_replay.py --platforms "$SNAPSHOT/observations/rough/zh-Hans/platforms" --sources "$SNAPSHOT/generated/v3/best_sources.zh-Hans.json" --candidate catalog/catalog.zh-Hans.json --previous "$RUNNER_TEMP/previous-catalog.json" --source-revision "$REVISION" --report "$RUNNER_TEMP/catalog-replay.json"
       - uses: actions/upload-artifact@v4
         if: '!cancelled()'
         with: {name: catalog-replay, path: '${{ runner.temp }}/catalog-replay.json', if-no-files-found: warn}

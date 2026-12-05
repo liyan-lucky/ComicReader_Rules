@@ -12,8 +12,12 @@ import argparse
 import hashlib
 import json
 import re
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Semaphore
+from urllib.parse import urlsplit
 
 import requests
 
@@ -24,15 +28,15 @@ def title_key(value: str) -> str:
 
 def verify_image(url: str, timeout: int = 15) -> dict:
     try:
-        response = requests.get(url, timeout=timeout, stream=True,
-                                headers={"User-Agent": "ComicReader-CoverAudit/1.0"})
-        response.raise_for_status()
-        content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
-        data = bytearray()
-        for chunk in response.iter_content(65536):
-            data.extend(chunk)
-            if len(data) > 2_000_000:
-                break
+        with requests.get(url, timeout=timeout, stream=True,
+                          headers={"User-Agent": "ComicReader-CoverAudit/1.0"}) as response:
+            response.raise_for_status()
+            content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
+            data = bytearray()
+            for chunk in response.iter_content(65536):
+                data.extend(chunk)
+                if len(data) > 2_000_000:
+                    break
         valid = content_type.startswith("image/") and len(data) >= 10_000
         return {"reachable": True, "validImage": valid, "contentType": content_type,
                 "byteSize": len(data), "sha256": hashlib.sha256(data).hexdigest() if valid else ""}
@@ -40,10 +44,37 @@ def verify_image(url: str, timeout: int = 15) -> dict:
         return {"reachable": False, "validImage": False, "error": type(exc).__name__}
 
 
-def build(catalog: dict, online: bool = True, previous: tuple = ()) -> dict:
+def inspect_covers(urls, workers):
+    domains = defaultdict(list)
+    for url in dict.fromkeys(urls):
+        domains[urlsplit(url).hostname].append(url)
+    queues = list(domains.values())
+    # Interleave domains so slow covers on one origin do not occupy all workers.
+    ordered = [queue[i] for i in range(max(map(len, queues), default=0)) for queue in queues if i < len(queue)]
+    limits = {domain: Semaphore(3) for domain in domains}
+
+    def run(url):
+        with limits[urlsplit(url).hostname]:
+            return verify_image(url)
+
+    proofs = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = {pool.submit(run, url): url for url in ordered}
+        for i, job in enumerate(as_completed(jobs), start=1):
+            proofs[jobs[job]] = job.result()
+            if i % 50 == 0 or i == len(ordered):
+                print(f'cover progress: {i}/{len(ordered)} unique images checked', flush=True)
+    return proofs
+
+
+def build(catalog: dict, online: bool = True, previous: tuple = (), workers: int = 8) -> dict:
     entries = []
     seen_work_ids = set()
-    proofs = {}
+    proofs = inspect_covers((source['coverUrl'] for category in catalog['categories'].values()
+                            for item in category['items'] if item.get('validationPolicy') == 'readability-v5'
+                            for source in item.get('sources', [])
+                            if str(source.get('coverUrl', '')).startswith('https://')
+                            and str(source.get('detailUrl', '')).startswith('https://')), workers) if online else {}
     previous_by_binding = {
         (item.get("workId"), item.get("detailUrl"), item.get("coverUrl")): item
         for item in previous
@@ -64,8 +95,6 @@ def build(catalog: dict, online: bool = True, previous: tuple = ()) -> dict:
                 detail = str(source.get("detailUrl", ""))
                 if not title or not cover.startswith("https://") or not detail.startswith("https://"):
                     continue
-                if online and cover not in proofs:
-                    proofs[cover] = verify_image(cover)
                 proof = proofs[cover] if online else {"reachable": True, "validImage": True,
                     "contentType": "image/test", "byteSize": 10000, "sha256": "offline"}
                 if not proof.get("validImage"):

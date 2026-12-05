@@ -49,6 +49,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platforms', required=True, type=Path)
     parser.add_argument('--candidate', required=True, type=Path)
+    parser.add_argument('--sources', type=Path, help='Pinned independently verified sources, for readable overflow')
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--source-revision', required=True)
     parser.add_argument('--report', required=True, type=Path)
@@ -65,7 +66,7 @@ def main():
             run('refine_category.py', '--input', target / 'rough' / f'{key}.jsonl', '--category', key,
                 '--config', ROOT / 'config/categories' / f'{key}.json', '--output', target / 'parameters' / f'{key}.json')
         run('publish_online_title_catalog.py', '--parameters', target / 'parameters',
-            '--sources', target / 'no-existing-source-audits.json', '--output', target / 'rebuilt.json',
+            '--sources', args.sources or target / 'no-existing-source-audits.json', '--output', target / 'rebuilt.json',
             '--no-previous-top-up')
         candidate = records(load(args.candidate))
         report = evaluate(candidate, records(load(target / 'rebuilt.json')),

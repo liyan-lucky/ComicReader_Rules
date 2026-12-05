@@ -88,6 +88,10 @@ def build_section(section: str, tag: str, language_code: str = "", language_name
             "name": language_name or language_code,
         },
     }
+    if section == 'catalog' and source.get('deferredChapterManifests'):
+        canonical = ROOT / f'catalog/catalog.{language_code}.json'
+        if canonical.is_file() and canonical.stat().st_size < 48 * 1024 * 1024:
+            data['fullUrl'] = f'{REPO_RAW_BASE}/catalog/catalog.{language_code}.json'
     return data
 
 
@@ -113,7 +117,8 @@ def main() -> int:
     existing = manifest.get(section_key) if isinstance(manifest.get(section_key), dict) else {}
     existing_language = existing.get("languages", {}).get(args.language_code, {}) if isinstance(existing.get("languages"), dict) else {}
     if (args.only_if_changed and str(existing_language.get("version", "")) == section_data["version"]
-            and existing_language.get("url") == section_data["url"]):
+            and existing_language.get("url") == section_data["url"]
+            and existing_language.get('fullUrl') == section_data.get('fullUrl')):
         print(f"Unchanged {args.section}/{args.language_code}: {section_data['version']}")
         return 0
     languages = existing.get("languages") if isinstance(existing.get("languages"), dict) else {}
