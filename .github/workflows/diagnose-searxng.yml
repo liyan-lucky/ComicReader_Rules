@@ -17,6 +17,39 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
+      - name: 单独验证 Google API 与漫画站覆盖
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import requests
+          import re
+          from urllib.parse import urlsplit
+          import audit_category_sources as search
+          if 'Google' not in search.configured_providers():
+              print('::warning::Google is missing GOOGLE_API_KEY or GOOGLE_CX.')
+              raise SystemExit(0)
+          queries = (
+              ('configured-domain control', 'site:google.com Google Search'),
+              ('licensed publisher control', 'site:ac.qq.com 一人之下 漫画'),
+              ('comic title A', '斗破苍穹 漫画'),
+              ('comic title B', '再婚皇后 漫画'),
+          )
+          with requests.Session() as session:
+              for label, query in queries:
+                  try:
+                      response = search.provider_request(session, 'Google', query, 5)
+                      payload = response.json()
+                  except (requests.RequestException, ValueError) as error:
+                      print(f'Google / {label}: {type(error).__name__}')
+                      continue
+                  rows = payload.get('items') or []
+                  domains = sorted({urlsplit(row.get('link', '')).hostname or '(none)' for row in rows})
+                  reasons = [item.get('reason', '') for item in (payload.get('error') or {}).get('errors', [])]
+                  reasons = [reason for reason in reasons if re.fullmatch(r'[A-Za-z0-9_]{1,60}', reason)]
+                  print(f'Google / {label}: HTTP {response.status_code}, results={len(rows)}, '
+                        f'domains={",".join(domains) or "none"}, reasons={",".join(reasons) or "none"}')
+                  if response.status_code in {401, 403, 429}:
+                      break
+          PY
       - run: bash scripts/start_diy_search.sh
       - name: 验证生产流程使用的站内搜索
         run: |
