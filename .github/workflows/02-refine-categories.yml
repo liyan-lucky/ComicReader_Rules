@@ -1,9 +1,9 @@
 name: 02 分类增量搜索处理
-run-name: "02 分类增量搜索处理（续跑）"
+run-name: "02 分类增量搜索处理"
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 * * * *'
+    - cron: '13 20 * * *'
 permissions: {contents: write, actions: write}
 concurrency: {group: catalog-v3-category-pipelines, cancel-in-progress: false}
 jobs:
@@ -138,5 +138,16 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set -euo pipefail
-          gh workflow run 11-publish-online-title-index.yml --ref main
-          gh workflow run 03-batch-replay.yml --ref main
+          for workflow in 11-publish-online-title-index.yml 03-batch-replay.yml; do
+            if ! state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow" --jq '.state'); then
+              echo "::warning::无法查询 $workflow 的状态。02 搜索进度已提交。"
+              continue
+            fi
+            if [[ "$state" != active ]]; then
+              echo "跳过 $workflow（状态：$state）。"
+              continue
+            fi
+            if ! gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "::warning::未能触发 $workflow，可单独重跑该流程。02 搜索进度已提交。"
+            fi
+          done

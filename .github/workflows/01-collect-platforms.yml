@@ -5,7 +5,7 @@ on:
       pages: {description: 每个平台每分类页数（0=自动抓到末页）, required: true, default: '0'}
   schedule:
     - cron: '20 18 * * *'
-permissions: {contents: write, actions: write}
+permissions: {contents: write}
 concurrency: {group: catalog-v3-platform-collection, cancel-in-progress: false}
 jobs:
   setup:
@@ -136,13 +136,3 @@ jobs:
           git add observations/rough/zh-Hans parameters/catalog/zh-Hans
           git diff --cached --quiet || git commit -m 'names: refresh audited platform text catalogs'
           bash scripts/ci_push_with_retry.sh
-      - name: 触发 02 搜索
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in 1 2 3; do
-            gh workflow run 02-refine-categories.yml --ref main && exit 0
-            echo "触发 02 失败 (尝试 $i/3)，等待 10s 重试..."
-            sleep 10
-          done
-          exit 1
