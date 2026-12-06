@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-05T16:10:31.395548+00:00",
+  "generatedAt": "2026-12-06T01:49:00.969054+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -62761,7 +62761,67 @@
       "detailUrl": "https://www.manwang.net/book/531258",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x70b0aaccb8f0>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x786a5b4a3380>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "ddd0666dc0bad5db",
+      "language": "zh-Hans",
+      "title": "Ruby On The Cake ~食人魔女的晚宴~",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-69107/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d1bfe9765b85afb4",
+      "language": "zh-Hans",
+      "title": "(C105)名侦探小桃井",
+      "domain": "manwame.com",
+      "detailUrl": "https://manwame.com/book/c105mingzhentanxiaotaojing-LbZZE/1.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "labimanhua.com",
+      "detailUrl": "https://www.labimanhua.com/053gqag6jL",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/QjdWqMQpa9",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
