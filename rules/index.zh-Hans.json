@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261208065522",
-  "updatedAt": "2026-12-08T06:55:22.851797+00:00",
+  "version": "20261209045732",
+  "updatedAt": "2026-12-09T04:57:32.842781+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -1957,8 +1957,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.chapter-link",
-          "a.toolBar-toolRead",
           "*.lay-flex a[href]",
+          "a.toolBar-toolRead",
           "*.chapter-item a[href]",
           "*.bottom-chapter-item a[href]"
         ],
@@ -2676,18 +2676,18 @@
           "40364af689af5f24",
           "f971bb8c33e77580",
           "b78091bc0adfb96a",
-          "1a162a7765fdd5b5",
+          "1a5868d453a4471e",
           "3e55803be0699fb9",
-          "59f5c4e9991b1f95",
-          "75e30683ccea7165",
-          "910299ad79a60cc3",
+          "5a8c3fc2c8032c6b",
+          "76391d9dd567aea6",
+          "928e2da4cbaac262",
           "acb0c41fc73bfc09",
-          "c9e92b5fffa62ba3",
+          "ca8e0c35cbc88d52",
           "e70d0b19fd4fbbf8",
           "ec633e6d8e701cb0"
         ],
         "replayWorkCount": 12,
-        "availableWorkCount": 634,
+        "availableWorkCount": 636,
         "failures": [],
         "status": "verified"
       }
@@ -9093,8 +9093,8 @@
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
-          "img.reader-page-image",
-          "*.reader-page-img img"
+          "*.reader-page-img img",
+          "img.reader-page-image"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -10646,8 +10646,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.social-links a[href]",
-          "*.chapter-item a[href]"
+          "*.chapter-item a[href]",
+          "*.social-links a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
