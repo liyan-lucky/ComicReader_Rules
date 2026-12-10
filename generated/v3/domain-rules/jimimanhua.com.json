@@ -1,0 +1,33 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "jimimanhua_com",
+  "domain": "jimimanhua.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "a.button",
+    "*.chapter-grid a[href]",
+    "*.detail-actions a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "1c3d23fe214a2f1c",
+    "5d4d2d9a35f116f6"
+  ],
+  "replayWorkCount": 2,
+  "availableWorkCount": 2,
+  "failures": [],
+  "status": "rejected"
+}
