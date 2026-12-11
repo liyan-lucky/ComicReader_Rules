@@ -1,6 +1,6 @@
 {
   "schema": "comic_domain_ledger_v3",
-  "generatedAt": "2026-12-10T08:57:21.117406+00:00",
+  "generatedAt": "2026-12-11T10:18:54.815874+00:00",
   "domains": [
     {
       "domain": "001yun.net",
@@ -59266,6 +59266,32 @@
             "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
+      "domain": "baibian365.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "be106fe98430da26",
+          "title": "恶灵附身",
+          "detailUrl": "https://www.baibian365.com/4Kyouxi/20317.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         }
@@ -119519,7 +119545,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 17,
+      "candidateWorkCount": 19,
       "works": [],
       "rejectedWorks": [
         {
@@ -119529,6 +119555,32 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/jiushen-jcchae"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b56ee06d01a155bf",
+          "title": "嘻嘻嘻嘻吸血鬼",
+          "detailUrl": "https://cn.baozimh.com/comic/xixixixixixiegui-aodaohiromasaaodaokuanya",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/xixixixixixiegui-aodaohiromasaaodaokuanya"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "585ec1ea43a4d604",
+          "title": "啾啾幻想曲",
+          "detailUrl": "https://cn.baozimh.com/comic/jiujiuhuanxiangqu-shuishangwuzhi",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/jiujiuhuanxiangqu-shuishangwuzhi"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -122426,7 +122478,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 182,
+      "candidateWorkCount": 183,
       "works": [],
       "rejectedWorks": [
         {
@@ -123630,6 +123682,19 @@
           "workId": "52f612440dceaa1e",
           "title": "帝国之战：黑豹",
           "detailUrl": "https://cnc.dm5.com/m1684758/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://cnc.dm5.com/m1058886/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -130973,9 +131038,22 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1,
+      "candidateWorkCount": 2,
       "works": [],
       "rejectedWorks": [
+        {
+          "workId": "be106fe98430da26",
+          "title": "恶灵附身",
+          "detailUrl": "https://cread.jd.com/read/startRead.action?bookId=30681516&readType=1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
         {
           "workId": "8e4fa24fc3c46a15",
           "title": "体育馆之谜",
@@ -144726,7 +144804,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 981,
+      "candidateWorkCount": 983,
       "works": [],
       "rejectedWorks": [
         {
@@ -150619,6 +150697,19 @@
           ]
         },
         {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://www.dm5.cn/manhua-weirao-lianai-fashengdejianniangmendeduanpianji/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "41403bbba814f16b",
           "title": "摊牌了，我全职业系统！",
           "detailUrl": "https://www.dm5.cn/manhua-tanpaile-woquanzhiyexitong1/",
@@ -151271,6 +151362,19 @@
           "workId": "eaad463c1597e597",
           "title": "(C102)铁星",
           "detailUrl": "https://www.dm5.cn/m1773226/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://www.dm5.cn/m587942-p11/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -157491,7 +157595,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3665,
+      "candidateWorkCount": 3669,
       "works": [],
       "rejectedWorks": [
         {
@@ -178873,6 +178977,19 @@
           ]
         },
         {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://www.dm5.com/m1125758-p34/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1d8d11db3758e4c8",
           "title": "贫穷父女",
           "detailUrl": "https://www.dm5.com/manhua-pinqiongfunv/",
@@ -181705,6 +181822,33 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://www.dm5.com/manhua-xinbianzhongren-wangzhezhihun/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://www.dm5.com/manhua-xingqiudazhan--heianzhixin/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -202541,6 +202685,19 @@
           "workId": "6b6373c197e74d36",
           "title": "LV1魔王的呆呆秘书官",
           "detailUrl": "https://www.dm5.com/m1613112/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c4658feb10ef7a64",
+          "title": "学园冰河期~热血教师物语~",
+          "detailUrl": "https://www.dm5.com/manhua-xueyuanbingheqi-rexuejiaoshiwuyu/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -267031,7 +267188,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 69,
+      "candidateWorkCount": 70,
       "works": [],
       "rejectedWorks": [
         {
@@ -267468,6 +267625,19 @@
           "workId": "c37b57dd762f5893",
           "title": "X特攻队V4",
           "detailUrl": "https://en.dm5.com/m194338/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://en.dm5.com/m690262/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -301799,7 +301969,7 @@
         "readability-v5"
       ],
       "verifiedWorkCount": 90,
-      "candidateWorkCount": 4688,
+      "candidateWorkCount": 4689,
       "works": [
         {
           "workId": "19e4e5372592ae8c",
@@ -354848,6 +355018,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/comic.php?id=28840"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c4658feb10ef7a64",
+          "title": "学园冰河期~热血教师物语~",
+          "detailUrl": "https://www.guazimanhua.com/chapter.php?id=2580075",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -451540,7 +451723,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2744,
+      "candidateWorkCount": 2745,
       "works": [],
       "rejectedWorks": [
         {
@@ -460914,6 +461097,19 @@
           "workId": "3fd052545e467119",
           "title": "大河原邦男 勇者系列动画 设定图册",
           "detailUrl": "https://www.kuaikanmanhua.com/engine1/154909_21_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/77482_17_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -569895,6 +570091,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "m.gs4x7nq4.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "b56ee06d01a155bf",
+          "title": "嘻嘻嘻嘻吸血鬼",
+          "detailUrl": "https://m.gs4x7nq4.com/detail/141815",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "m.guamanhua.com",
       "languages": [
         "zh-Hans"
@@ -576986,7 +577208,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1017,
+      "candidateWorkCount": 1019,
       "works": [],
       "rejectedWorks": [
         {
@@ -580822,6 +581044,32 @@
           "workId": "3fd052545e467119",
           "title": "大河原邦男 勇者系列动画 设定图册",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/154909_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/77482_363_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/177617_363_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -594628,7 +594876,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 216,
+      "candidateWorkCount": 217,
       "works": [],
       "rejectedWorks": [
         {
@@ -596844,6 +597092,18 @@
           ],
           "selectionReasons": [
             "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c4658feb10ef7a64",
+          "title": "学园冰河期~热血教师物语~",
+          "detailUrl": "https://m.manhuagui.com/comic/62255/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -612599,7 +612859,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 195,
+      "candidateWorkCount": 197,
       "works": [],
       "rejectedWorks": [
         {
@@ -614137,6 +614397,19 @@
           ]
         },
         {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://manhua.zaimanhua.com/details/56510",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "fe8b6bf5b6c08c70",
           "title": "病弱少年，实则绝伦。—莉谢尔的治疗记录—",
           "detailUrl": "https://manhua.zaimanhua.com/details/88372",
@@ -615128,6 +615401,19 @@
           "workId": "d1bfe9765b85afb4",
           "title": "(C105)名侦探小桃井",
           "detailUrl": "https://manhua.zaimanhua.com/details/80271",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "ddd0666dc0bad5db",
+          "title": "Ruby On The Cake ~食人魔女的晚宴~",
+          "detailUrl": "https://manhua.zaimanhua.com/details/76307",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -616902,7 +617188,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 217,
+      "candidateWorkCount": 218,
       "works": [],
       "rejectedWorks": [
         {
@@ -619174,6 +619460,18 @@
           ],
           "selectionReasons": [
             "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "c4658feb10ef7a64",
+          "title": "学园冰河期~热血教师物语~",
+          "detailUrl": "https://www.manhuagui.com/comic/62255/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -635087,7 +635385,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2674,
+      "candidateWorkCount": 2679,
       "works": [],
       "rejectedWorks": [
         {
@@ -647110,6 +647408,19 @@
           ]
         },
         {
+          "workId": "be106fe98430da26",
+          "title": "恶灵附身",
+          "detailUrl": "https://www.manhuaren.com/m187130/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/m187130/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "9b2dc4908b7d3627",
           "title": "黑色骑士",
           "detailUrl": "https://www.manhuaren.com/m404512/",
@@ -650587,6 +650898,19 @@
           ]
         },
         {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://www.manhuaren.com/m1125758/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "6184beb79323f8d5",
           "title": "假面骑士",
           "detailUrl": "https://www.manhuaren.com/manhua-jiamianqishi",
@@ -652521,6 +652845,33 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://www.manhuaren.com/manhua-xinbianzhongren-wangzhezhihun",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://www.manhuaren.com/manhua-xingqiudazhan--heianzhixin/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -667769,6 +668120,19 @@
           ]
         },
         {
+          "workId": "c4658feb10ef7a64",
+          "title": "学园冰河期~热血教师物语~",
+          "detailUrl": "https://www.manhuaren.com/manhua-xueyuanbingheqi-rexuejiaoshiwuyu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "a19d8a4668f26e3e",
           "title": "天下第一",
           "detailUrl": "https://www.manhuaren.com/manhua-tianxiadiyiribenzuiqiangwushixuanbasai/",
@@ -672058,7 +672422,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2432,
+      "candidateWorkCount": 2433,
       "works": [],
       "rejectedWorks": [
         {
@@ -684753,6 +685117,19 @@
           "workId": "27b0c949016588c2",
           "title": "T型异龙",
           "detailUrl": "https://www.manhuatuan.com/comic/x0L6P8G1Ee",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://www.manhuatuan.com/comic/KwQ4VgWb0n",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -850268,6 +850645,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "oletv.xin",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "b56ee06d01a155bf",
+          "title": "嘻嘻嘻嘻吸血鬼",
+          "detailUrl": "https://www.oletv.xin/vod/xixixixixixueguidianyingjieshuo-1voyw.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "olivedo.net",
       "languages": [
         "zh-Hans"
@@ -875207,6 +875610,32 @@
           "workId": "fe1279b0246f1954",
           "title": "迷宫",
           "detailUrl": "https://playmazebase.com/zh",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
+      "domain": "playstation.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "be106fe98430da26",
+          "title": "恶灵附身",
+          "detailUrl": "https://www.playstation.com/zh-hans-hk/support/account/games-tested-online-id-change/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -919458,9 +919887,22 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3,
+      "candidateWorkCount": 4,
       "works": [],
       "rejectedWorks": [
+        {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://www.qiqimanhua.com/comic/88255/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ChunkedEncodingError: Response ended prematurely"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
         {
           "workId": "994d076deb9b3727",
           "title": "北方列车X47",
@@ -937273,6 +937715,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "sesemh.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "be106fe98430da26",
+          "title": "恶灵附身",
+          "detailUrl": "https://sesemh.com/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "set.baidu.com",
       "languages": [
         "zh-Hans"
@@ -948243,7 +948711,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 624,
+      "candidateWorkCount": 625,
       "works": [],
       "rejectedWorks": [
         {
@@ -952162,6 +952630,19 @@
           "workId": "784e962d61e488e6",
           "title": "X特攻队V6",
           "detailUrl": "https://www.sjmanhua.com/Xtegongduiv6/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://www.sjmanhua.com/xingqiudazhanheianzhixin/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -999208,7 +999689,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 11,
+      "candidateWorkCount": 12,
       "works": [],
       "rejectedWorks": [
         {
@@ -999267,6 +999748,19 @@
           "workId": "ee9bca762d98a474",
           "title": "(C99)人类幽灵DirtyDerby",
           "detailUrl": "https://tel.dm5.com/m1350403/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://tel.dm5.com/m1125758/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1011549,7 +1012043,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 817,
+      "candidateWorkCount": 820,
       "works": [],
       "rejectedWorks": [
         {
@@ -1016470,6 +1016964,19 @@
           ]
         },
         {
+          "workId": "f3e5dc3b50e864a8",
+          "title": "围绕「恋爱」发生的舰娘们的短篇集",
+          "detailUrl": "https://www.tuku.cc/manga-36974/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "ceab990e4e883590",
           "title": "噬魂师",
           "detailUrl": "https://www.tuku.cc/chapter170340/",
@@ -1017179,6 +1017686,19 @@
           "workId": "3fd052545e467119",
           "title": "大河原邦男 勇者系列动画 设定图册",
           "detailUrl": "https://www.tuku.cc/manga-20600/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f68c5b4aae58d4df",
+          "title": "新变种人：亡者之魂",
+          "detailUrl": "https://tuku.cc/manga-48485/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -1021804,6 +1022324,19 @@
           "workId": "f33c361077fd1a88",
           "title": "HUNDRED NOTE 高中生侦探 天命大地",
           "detailUrl": "https://www.tuku.cc/chapter848137/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "eed482f0015552e2",
+          "title": "被毁坏的源泉",
+          "detailUrl": "https://www.tuku.cc/chapter87421/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1032377,7 +1032910,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 13,
+      "candidateWorkCount": 14,
       "works": [],
       "rejectedWorks": [
         {
@@ -1032451,6 +1032984,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "585ec1ea43a4d604",
+          "title": "啾啾幻想曲",
+          "detailUrl": "https://www.veryim.com/author/1278/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1034111,7 +1034657,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 46,
+      "candidateWorkCount": 47,
       "works": [],
       "rejectedWorks": [
         {
@@ -1034160,6 +1034706,20 @@
           "workId": "2a3d96be41fb769e",
           "title": "新52末日未来：金色先锋",
           "detailUrl": "https://vomicmh.com/detail/56823",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "582e8654de52d789",
+          "title": "星球大战 ：黑暗之心",
+          "detailUrl": "https://vomicmh.com/detail/21011",
           "status": "rejected",
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed",
@@ -1078325,7 +1078885,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 26,
+      "candidateWorkCount": 27,
       "works": [],
       "rejectedWorks": [
         {
@@ -1078374,6 +1078934,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "SSLError: HTTPSConnectionPool(host='woimh.com', port=443): Max retries exceeded with url: /book/mh5341 (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'woimh.com'. (_ssl.c:1011)\")))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "585ec1ea43a4d604",
+          "title": "啾啾幻想曲",
+          "detailUrl": "https://www.woimh.com/booklist?page=204",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
