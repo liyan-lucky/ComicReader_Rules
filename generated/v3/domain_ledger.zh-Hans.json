@@ -1,6 +1,6 @@
 {
   "schema": "comic_domain_ledger_v3",
-  "generatedAt": "2026-12-11T10:18:54.815874+00:00",
+  "generatedAt": "2026-12-12T10:37:18.134284+00:00",
   "domains": [
     {
       "domain": "001yun.net",
@@ -83358,6 +83358,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "beilemh.cc",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "b426627468729adf",
+          "title": "血腥契约",
+          "detailUrl": "https://www.beilemh.cc/index.php/comic/xuexingqiyue",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "beiwo18.com",
       "languages": [
         "zh-Hans"
@@ -106268,6 +106294,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "christiantimes.org.hk",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://www.christiantimes.org.hk/Common/Reader/News/ShowNews.jsp?Nid=33121&Pid=5&Version=0&Cid=220&Charset=gb2312",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "christies.com",
       "languages": [
         "zh-Hans"
@@ -117300,9 +117352,22 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2,
+      "candidateWorkCount": 3,
       "works": [],
       "rejectedWorks": [
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://www.cidianwang.com/mingju/b9d5a5684.htm",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "SSLError: HTTPSConnectionPool(host='www.cidianwang.com', port=443): Max retries exceeded with url: /mingju/b9d5a5684.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)')))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
         {
           "workId": "aa52c6e0b509df2f",
           "title": "二星",
@@ -119545,7 +119610,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 19,
+      "candidateWorkCount": 22,
       "works": [],
       "rejectedWorks": [
         {
@@ -119705,6 +119770,32 @@
           ]
         },
         {
+          "workId": "d2f5a01493bdde03",
+          "title": "退一步说、这是爱",
+          "detailUrl": "https://cn.baozimh.com/comic/tuiyibushuozheshiai-tengmomo",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/tuiyibushuozheshiai-tengmomo"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "81b22acee45a95f0",
+          "title": "血脉诅咒",
+          "detailUrl": "https://cn.baozimh.com/comic/xiemaizuzhou-zhuxiaog1sqbb",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/xiemaizuzhou-zhuxiaog1sqbb"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "3a1271a18ecaad42",
           "title": "保命日记",
           "detailUrl": "https://cn.baozimh.com/comic/baomingriji-bainantstudio",
@@ -119789,6 +119880,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/ladycoolkunulang-xufeigang"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://cn.baozimh.com/comic/yinghuoshanshuozhishi-longqishi07xiaochinokuto",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/yinghuoshanshuozhishi-longqishi07xiaochinokuto"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -128937,6 +129041,32 @@
           "workId": "cad2bc7d3a78c939",
           "title": "足下定江山",
           "detailUrl": "https://www.comicabc.com/html/20203.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
+      "domain": "comicavenue.hk",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://www.comicavenue.hk/zh-hans/introduction/comicwall/Alan_Tsui/?back=bf2dceb564c0ddd8ca4a408dd2ed44fe",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -157595,7 +157725,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3669,
+      "candidateWorkCount": 3672,
       "works": [],
       "rejectedWorks": [
         {
@@ -175756,6 +175886,20 @@
           ]
         },
         {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://www.dm5.com/manhua-shengaiermozhihuo/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "510312b896ab23ff",
           "title": "全职高手",
           "detailUrl": "https://www.dm5.com/manhua-quanzhigaoshou/",
@@ -181849,6 +181993,19 @@
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed",
             "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.dm5.com/manhua-yuekanjidongbingqi/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -199306,6 +199463,19 @@
           "workId": "4e3d83be12395665",
           "title": "神秘博士：第三任博士",
           "detailUrl": "https://www.dm5.com/m1803826/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://www.dm5.com/m1800952/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -389263,6 +389433,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "hk.on.cc",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://hk.on.cc/hk/bkn/cnt/entertainment/20200318/bkn-20200318135259288-0318_00862_001_cn.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "hk01.com",
       "languages": [
         "zh-Hans"
@@ -423895,7 +424091,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 48,
+      "candidateWorkCount": 50,
       "works": [],
       "rejectedWorks": [
         {
@@ -424166,6 +424362,19 @@
           ]
         },
         {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.kaixinman.com/comic/Vndq7BgpJl",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "f8d504f461085781",
           "title": "伊藤润二画集 异形世界",
           "detailUrl": "https://www.kaixinman.com/comic/9OpwRmzyGP",
@@ -424335,6 +424544,19 @@
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed",
             "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://www.kaixinman.com/comic/BgyLPA5yxo",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -424580,7 +424802,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 67,
+      "candidateWorkCount": 68,
       "works": [],
       "rejectedWorks": [
         {
@@ -424798,6 +425020,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://www.kalamanhua.com/comic/117006.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -427465,7 +427700,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 366,
+      "candidateWorkCount": 367,
       "works": [],
       "rejectedWorks": [
         {
@@ -429646,6 +429881,19 @@
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed",
             "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://www.kanmanh.com/chapter/1550/50272.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -451723,7 +451971,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2745,
+      "candidateWorkCount": 2751,
       "works": [],
       "rejectedWorks": [
         {
@@ -459894,6 +460142,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://www.kuaikanmanhua.com/webs/world/123732874540582764567",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://www.kuaikanmanhua.com/qa1/89574",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -468230,6 +468504,45 @@
           "workId": "b8465cbaf1b32981",
           "title": "虽是咸鱼却被甘甜的宠爱淹没了",
           "detailUrl": "https://www.kuaikanmanhua.com/engine1/193877_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b2c9a630c078ab0b",
+          "title": "血誓盟约",
+          "detailUrl": "https://www.kuaikanmanhua.com/web/comic/84196",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "1b11eb898627f969",
+          "title": "飞野同学是笨蛋",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/50781_16_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "81b22acee45a95f0",
+          "title": "血脉诅咒",
+          "detailUrl": "https://www.kuaikanmanhua.com/web/topic/11012",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -479917,6 +480230,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "1f394f631ba75704",
+          "title": "我和抱枕不能结婚!",
+          "detailUrl": "https://www.kuaikanmanhua.com/webs/world/123672536954517819434",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -499609,7 +499935,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 472,
+      "candidateWorkCount": 473,
       "works": [],
       "rejectedWorks": [
         {
@@ -502241,6 +502567,18 @@
           "workId": "4cb1586145870e38",
           "title": "怪形：疑点研究",
           "detailUrl": "https://www.laimanhuaba.com/kanmanhua/guaixingyidianyanjiu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.laimanhuaba.com/kanmanhua/yuekanjidongbingqi/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -568183,7 +568521,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 38,
+      "candidateWorkCount": 40,
       "works": [],
       "rejectedWorks": [
         {
@@ -568375,6 +568713,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "b5aaf01d1e956a52",
+          "title": "雨无痕",
+          "detailUrl": "https://m.duiduiman.com/mh/18735.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "eb5f6cb73bbeb84a",
+          "title": "血腥糖果",
+          "detailUrl": "https://m.duiduiman.com/jh/48.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -575675,6 +576039,32 @@
       "ruleStatus": "candidate_only"
     },
     {
+      "domain": "m.jj20.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "4732d6b65ae2b9d8",
+          "title": "天长地久",
+          "detailUrl": "https://m.jj20.com/tx/dongman/217199.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
       "domain": "m.jjwxc.com",
       "languages": [
         "zh-Hans"
@@ -577208,7 +577598,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1019,
+      "candidateWorkCount": 1030,
       "works": [],
       "rejectedWorks": [
         {
@@ -579153,6 +579543,18 @@
           ]
         },
         {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/166113_12_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "810b16fa0010a030",
           "title": "攀岩的小寺同学",
           "detailUrl": "https://m.kuaikanmanhua.com/query/1389428",
@@ -580618,6 +581020,45 @@
           "workId": "d4e926691c800df4",
           "title": "变态一夏",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/76216_13_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/133341_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "6c082bc3876699c9",
+          "title": "天子历险记",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/194188_369_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "d791baed9d6e5ee3",
+          "title": "天涯地角若比邻",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/186257_20_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -584960,6 +585401,70 @@
           ]
         },
         {
+          "workId": "b2c9a630c078ab0b",
+          "title": "血誓盟约",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/26258_373_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "1b11eb898627f969",
+          "title": "飞野同学是笨蛋",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/50781_12_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "81b22acee45a95f0",
+          "title": "血脉诅咒",
+          "detailUrl": "https://m.kuaikanmanhua.com/query/1037425",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "8112cc064b54dea8",
+          "title": "血色之吻",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/116751_6_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "aff7292a7d481633",
+          "title": "血色十字架",
+          "detailUrl": "https://m.kuaikanmanhua.com/query/1360453",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "4135fba37452594d",
           "title": "关山月",
           "detailUrl": "https://m.kuaikanmanhua.com/mobile/4121/list/",
@@ -587004,6 +587509,19 @@
           "workId": "1e5e1ef800d86f33",
           "title": "女神大人被善于照顾人的男子变成了废柴",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/190764_17_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "1f394f631ba75704",
+          "title": "我和抱枕不能结婚!",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/182148_28_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -589950,6 +590468,19 @@
             "no_chapters"
           ],
           "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e0a72b69ea4a6ed3",
+          "title": "超自然提线木偶",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/118118_25",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -594876,7 +595407,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 217,
+      "candidateWorkCount": 218,
       "works": [],
       "rejectedWorks": [
         {
@@ -596854,6 +597385,19 @@
           "workId": "4e3d83be12395665",
           "title": "神秘博士：第三任博士",
           "detailUrl": "https://m.manhuagui.com/comic/60509/896232.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://m.manhuagui.com/comic/60422/894856.html",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -612859,7 +613403,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 197,
+      "candidateWorkCount": 199,
       "works": [],
       "rejectedWorks": [
         {
@@ -614059,6 +614603,19 @@
           ]
         },
         {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://manhua.zaimanhua.com/details/48313",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "197e4f0ed4833998",
           "title": "钢铁侠v6",
           "detailUrl": "https://manhua.zaimanhua.com/details/82406",
@@ -615089,6 +615646,19 @@
           "workId": "a74a40b56f1d8b12",
           "title": "忍者神龟：小金书与绘本集",
           "detailUrl": "https://manhua.zaimanhua.com/details/59156",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://manhua.zaimanhua.com/details/87259",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -617188,7 +617758,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 218,
+      "candidateWorkCount": 219,
       "works": [],
       "rejectedWorks": [
         {
@@ -619191,6 +619761,18 @@
           ],
           "selectionReasons": [
             "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://www.manhuagui.com/comic/60422/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -635385,7 +635967,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2679,
+      "candidateWorkCount": 2683,
       "works": [],
       "rejectedWorks": [
         {
@@ -647421,6 +648003,19 @@
           ]
         },
         {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://www.manhuaren.com/chapterlist57421/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "9b2dc4908b7d3627",
           "title": "黑色骑士",
           "detailUrl": "https://www.manhuaren.com/m404512/",
@@ -650911,6 +651506,19 @@
           ]
         },
         {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://www.manhuaren.com/chapterlist49753/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "6184beb79323f8d5",
           "title": "假面骑士",
           "detailUrl": "https://www.manhuaren.com/manhua-jiamianqishi",
@@ -652872,6 +653480,19 @@
           "rejectionReasons": [
             "chapter_identity_or_content_variation_gate_failed",
             "chapter_order_or_completeness_gate_failed"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.manhuaren.com/chapterlist93429/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -665787,6 +666408,19 @@
           "workId": "1d753a9a612a4853",
           "title": "猫咪不适合项圈",
           "detailUrl": "https://www.manhuaren.com/m1289318/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "542c7593cbc1c0dc",
+          "title": "转生者酱",
+          "detailUrl": "https://www.manhuaren.com/manhua-zhuanshengzhejiang/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -753875,7 +754509,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 33,
+      "candidateWorkCount": 34,
       "works": [],
       "rejectedWorks": [
         {
@@ -753898,6 +754532,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://manwame.com/book/heaidebaomu-L3D4k/34.html"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://manwame.com/book/heisewuyecao-2A1YK/110.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -805315,6 +805962,32 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://mhkami.com/book/36395/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
+      "domain": "mhkjm2.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "ceddfffb0311479f",
+          "title": "月光骑士的复仇v2",
+          "detailUrl": "https://www.mhkjm2.com/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -948711,7 +949384,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 625,
+      "candidateWorkCount": 626,
       "works": [],
       "rejectedWorks": [
         {
@@ -951494,6 +952167,19 @@
           "workId": "6e269edb870999ed",
           "title": "双影双书",
           "detailUrl": "https://www.sjmanhua.com/shuangyingshuangshu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://www.sjmanhua.com/shengaiermozhihuo/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -957998,7 +958684,7 @@
         "readability-v5"
       ],
       "verifiedWorkCount": 1,
-      "candidateWorkCount": 1703,
+      "candidateWorkCount": 1704,
       "works": [
         {
           "workId": "1e2354e038357d44",
@@ -961883,6 +962569,19 @@
           "workId": "793cfdd06b5f9700",
           "title": "我在末世有座黄金宫",
           "detailUrl": "https://songzimanhua.com/read/1404417/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://songzimanhua.com/read/1507323/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -995363,7 +996062,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 12,
+      "candidateWorkCount": 13,
       "works": [],
       "rejectedWorks": [
         {
@@ -995445,6 +996144,19 @@
           "workId": "bcc5ce5d0c516942",
           "title": "2021：无限命运",
           "detailUrl": "https://www.taiyueschool.com/comic/35681",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.taiyueschool.com/comic/33312",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1012043,7 +1012755,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 820,
+      "candidateWorkCount": 823,
       "works": [],
       "rejectedWorks": [
         {
@@ -1016145,6 +1016857,19 @@
           ]
         },
         {
+          "workId": "fb741ec048508e47",
+          "title": "圣艾尔摩之火",
+          "detailUrl": "https://www.tuku.cc/manga-20397/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "810b16fa0010a030",
           "title": "攀岩的小寺同学",
           "detailUrl": "https://www.tuku.cc/manga-52155/",
@@ -1016977,6 +1017702,19 @@
           ]
         },
         {
+          "workId": "2c0729249c629151",
+          "title": "天子VS琪露诺",
+          "detailUrl": "https://tuku.cc/chapter81504/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "ceab990e4e883590",
           "title": "噬魂师",
           "detailUrl": "https://www.tuku.cc/chapter170340/",
@@ -1017702,6 +1018440,19 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://tuku.cc/manga-73614/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1034657,7 +1035408,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 47,
+      "candidateWorkCount": 48,
       "works": [],
       "rejectedWorks": [
         {
@@ -1035261,6 +1036012,20 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "5c7eac5a3c2bc1b1",
+          "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
+          "detailUrl": "https://vomicmh.com/detail/53488",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1078885,7 +1079650,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 27,
+      "candidateWorkCount": 28,
       "works": [],
       "rejectedWorks": [
         {
@@ -1079087,6 +1079852,19 @@
           "workId": "04a7fcfd2cbe8440",
           "title": "葡萄与紫萝兰",
           "detailUrl": "https://www.woimh.com/chapter/41292",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "1b11eb898627f969",
+          "title": "飞野同学是笨蛋",
+          "detailUrl": "https://www.woimh.com/chapter/244945",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -1104714,7 +1105492,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1160,
+      "candidateWorkCount": 1161,
       "works": [],
       "rejectedWorks": [
         {
@@ -1112300,6 +1113078,19 @@
           "workId": "996cf016b8ae9b0c",
           "title": "9号杀手-赤色拦截",
           "detailUrl": "https://www.xmanhua.net/38213xm/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7d089b1072763568",
+          "title": "月刊机动兵器",
+          "detailUrl": "https://www.xmanhua.net/41941xm/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
