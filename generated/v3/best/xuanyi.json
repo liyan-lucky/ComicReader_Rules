@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-13T08:39:09.546173+00:00",
+  "generatedAt": "2026-12-14T09:04:33.753735+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -61446,9 +61446,9 @@
       "title": "#我要说出真相",
       "domain": "mycomic.com",
       "detailUrl": "https://mycomic.com/cn/chapters/817755",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/chapters/817755"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -61461,9 +61461,9 @@
       "title": "#我要说出真相",
       "domain": "mycomic.com",
       "detailUrl": "https://mycomic.com/cn/comics/10059",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/10059"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -61580,9 +61580,9 @@
       "title": "HUNDRED NOTE 高中生侦探 天命大地",
       "domain": "guazimanhua.com",
       "detailUrl": "https://www.guazimanhua.com/chapter.php?id=2531903",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/chapter.php?id=2531903"
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -61655,12 +61655,12 @@
       "title": "Ruby On The Cake ~食人魔女的晚宴~",
       "domain": "manhuaku.com.cn",
       "detailUrl": "https://www.manhuaku.com.cn/comic/1434.html",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "chapter_identity_or_content_variation_gate_failed",
-        "chapter_order_or_completeness_gate_failed"
+        "HTTPError: 502 Server Error: Bad Gateway for url: https://www.manhuaku.com.cn/comic/1434.html"
       ],
       "selectionReasons": [
+        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -61670,9 +61670,9 @@
       "title": "(C105)名侦探小桃井",
       "domain": "mycomic.com",
       "detailUrl": "https://mycomic.com/cn/comics/54939",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/54939"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -61714,9 +61714,9 @@
       "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
       "domain": "mycomic.com",
       "detailUrl": "https://mycomic.com/cn/comics/43642",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/43642"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -63482,6 +63482,36 @@
         "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "moegirl.uk",
+      "detailUrl": "https://moegirl.uk/index.php?title=%E8%90%A4%E7%81%AB%E9%97%AA%E7%83%81%E4%B9%8B%E6%97%B6&variant=zh",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://moegirl.uk/index.php?title=%E8%90%A4%E7%81%AB%E9%97%AA%E7%83%81%E4%B9%8B%E6%97%B6&variant=zh"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f98a7cd43012293d",
+      "language": "zh-Hans",
+      "title": "萤火闪烁之时",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m612729/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     }

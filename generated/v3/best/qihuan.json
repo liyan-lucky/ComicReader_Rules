@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-13T08:39:08.194455+00:00",
+  "generatedAt": "2026-12-14T09:04:31.973257+00:00",
   "selected": [
     {
       "workId": "013f552d9e904f56",
@@ -169530,12 +169530,12 @@
       "title": "Wandering-徘徊",
       "domain": "manhuaku.com.cn",
       "detailUrl": "https://www.manhuaku.com.cn/comic/33.html",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "chapter_identity_or_content_variation_gate_failed",
-        "chapter_order_or_completeness_gate_failed"
+        "HTTPError: 502 Server Error: Bad Gateway for url: https://www.manhuaku.com.cn/comic/33.html"
       ],
       "selectionReasons": [
+        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -170848,9 +170848,9 @@
       "title": "loop支配者",
       "domain": "zerobyw33.com",
       "detailUrl": "https://www.zerobyw33.com/pc/details/?kuid=7885",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://www.zerobyw33.com/pc/details/?kuid=7885"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -172465,6 +172465,381 @@
       "status": "rejected",
       "rejectionReasons": [
         "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e48c64c1ddb45813",
+      "language": "zh-Hans",
+      "title": "Wandering-徘徊",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1749360/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/m1749360/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e48c64c1ddb45813",
+      "language": "zh-Hans",
+      "title": "Wandering-徘徊",
+      "domain": "laimanhuaba.com",
+      "detailUrl": "https://www.laimanhuaba.com/kanmanhua/Wanderingpaihuai/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2b78eeece527d469",
+      "language": "zh-Hans",
+      "title": "WIXOSS起源故事",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1703894/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2b78eeece527d469",
+      "language": "zh-Hans",
+      "title": "WIXOSS起源故事",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-wixoss-qiyuangushi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2b78eeece527d469",
+      "language": "zh-Hans",
+      "title": "WIXOSS起源故事",
+      "domain": "wmanhua.com",
+      "detailUrl": "https://www.wmanhua.com/comic/9063.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "bookwalker.com.tw",
+      "detailUrl": "https://www.bookwalker.com.tw/product/82636",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/comics/31132",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://xmanhua.net/28973xm/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/130367_363_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/m1288992/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8257f4ddad5a6ba4",
+      "language": "zh-Hans",
+      "title": "SINNERS罪魂使",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-sinners-zuihunshi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "575016af1e7d6e2a",
+      "language": "zh-Hans",
+      "title": "TS雌性小鬼魔王即堕",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/TScixingxiaoguimowangjiduo/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "575016af1e7d6e2a",
+      "language": "zh-Hans",
+      "title": "TS雌性小鬼魔王即堕",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-36880/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "575016af1e7d6e2a",
+      "language": "zh-Hans",
+      "title": "TS雌性小鬼魔王即堕",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/TScixingxiaoguimowangjiduo/0.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8e6869d6fd666ff4",
+      "language": "zh-Hans",
+      "title": "loop支配者",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/WXyv7ZRpqK",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0bd61ac94059b907",
+      "language": "zh-Hans",
+      "title": "2015年的冬木市",
+      "domain": "mycomic.com",
+      "detailUrl": "https://mycomic.com/comics/28074",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0bd61ac94059b907",
+      "language": "zh-Hans",
+      "title": "2015年的冬木市",
+      "domain": "baomh.com",
+      "detailUrl": "https://baomh.com/comic/496129",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='baomh.com', port=443): Max retries exceeded with url: /comic/496129 (Caused by ConnectTimeoutError(<HTTPSConnection(host='baomh.com', port=443) at 0x7d5c9694fcb0>, 'Connection to baomh.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0bd61ac94059b907",
+      "language": "zh-Hans",
+      "title": "2015年的冬木市",
+      "domain": "vomicmh.com",
+      "detailUrl": "https://vomicmh.com/detail/90007",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fcbb74608e4a4ea2",
+      "language": "zh-Hans",
+      "title": "(C62)月刊琥珀",
+      "domain": "kaixinman.com",
+      "detailUrl": "https://www.kaixinman.com/comic/kwyQAA3ybL",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fcbb74608e4a4ea2",
+      "language": "zh-Hans",
+      "title": "(C62)月刊琥珀",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://www.xmanhua.net/m512884/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fcbb74608e4a4ea2",
+      "language": "zh-Hans",
+      "title": "(C62)月刊琥珀",
+      "domain": "kalamanhua.com",
+      "detailUrl": "https://www.kalamanhua.com/comic/119309.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fcbb74608e4a4ea2",
+      "language": "zh-Hans",
+      "title": "(C62)月刊琥珀",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m1822265/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "833fa51a13be2bdd",
+      "language": "zh-Hans",
+      "title": "(C95)巨人规则",
+      "domain": "en.dm5.com",
+      "detailUrl": "https://en.dm5.com/manhua--c-95-jurenguize/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "833fa51a13be2bdd",
+      "language": "zh-Hans",
+      "title": "(C95)巨人规则",
+      "domain": "manle.me",
+      "detailUrl": "https://manle.me/chapter/1kQ8OUG5qm.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='manle.me', port=443): Max retries exceeded with url: /chapter/1kQ8OUG5qm.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='manle.me', port=443) at 0x7d5c96ffc0e0>, 'Connection to manle.me timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6701e3f4b418c91c",
+      "language": "zh-Hans",
+      "title": "99级冒险者的首次领地经营",
+      "domain": "hazelmaka.com",
+      "detailUrl": "https://hazelmaka.com/chapter/2596901/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
