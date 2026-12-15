@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-14T09:04:33.753735+00:00",
+  "generatedAt": "2026-12-15T15:04:17.043057+00:00",
   "selected": [
     {
       "workId": "03d2a4c09cfa208f",
@@ -61655,12 +61655,12 @@
       "title": "Ruby On The Cake ~食人魔女的晚宴~",
       "domain": "manhuaku.com.cn",
       "detailUrl": "https://www.manhuaku.com.cn/comic/1434.html",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 502 Server Error: Bad Gateway for url: https://www.manhuaku.com.cn/comic/1434.html"
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
-        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -63509,6 +63509,50 @@
       "status": "rejected",
       "rejectionReasons": [
         "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f33c361077fd1a88",
+      "language": "zh-Hans",
+      "title": "HUNDRED NOTE 高中生侦探 天命大地",
+      "domain": "guazimanhua.com",
+      "detailUrl": "https://www.guazimanhua.com/chapter.php?id=2531905",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f33c361077fd1a88",
+      "language": "zh-Hans",
+      "title": "HUNDRED NOTE 高中生侦探 天命大地",
+      "domain": "songzimanhua.com",
+      "detailUrl": "https://songzimanhua.com/book/36507/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5c7eac5a3c2bc1b1",
+      "language": "zh-Hans",
+      "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
+      "domain": "xmanhua.net",
+      "detailUrl": "https://xmanhua.net/m252566/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
