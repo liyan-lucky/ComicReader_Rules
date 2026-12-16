@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-15T15:04:14.789088+00:00",
+  "generatedAt": "2026-12-16T09:19:09.180977+00:00",
   "selected": [
     {
       "workId": "013f552d9e904f56",
@@ -172840,6 +172840,36 @@
       "status": "rejected",
       "rejectionReasons": [
         "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2582418e821f5560",
+      "language": "zh-Hans",
+      "title": "家仙学园·飒漫画",
+      "domain": "cn.baozimh.com",
+      "detailUrl": "https://cn.baozimh.com/comic/jiaxianxueyuansamanhua-samanhua",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/jiaxianxueyuansamanhua-samanhua"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2582418e821f5560",
+      "language": "zh-Hans",
+      "title": "家仙学园·飒漫画",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/462975",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/462975 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",

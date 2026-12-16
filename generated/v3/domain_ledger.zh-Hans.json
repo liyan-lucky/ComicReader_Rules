@@ -1,6 +1,6 @@
 {
   "schema": "comic_domain_ledger_v3",
-  "generatedAt": "2026-12-15T15:04:20.364541+00:00",
+  "generatedAt": "2026-12-16T09:19:14.277981+00:00",
   "domains": [
     {
       "domain": "001yun.net",
@@ -56850,8 +56850,7 @@
           "detailUrl": "https://aquarium-comic.com/comic/281",
           "status": "rejected",
           "rejectionReasons": [
-            "chapter_identity_or_content_variation_gate_failed",
-            "chapter_order_or_completeness_gate_failed"
+            "chapter_identity_or_content_variation_gate_failed"
           ],
           "selectionReasons": [
             "three_chapter_readability_gate_failed"
@@ -83387,6 +83386,32 @@
           "status": "unreachable",
           "rejectionReasons": [
             "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        }
+      ],
+      "ruleStatus": "candidate_only"
+    },
+    {
+      "domain": "beiwo13.com",
+      "languages": [
+        "zh-Hans"
+      ],
+      "policyVersions": [],
+      "verifiedWorkCount": 0,
+      "candidateWorkCount": 1,
+      "works": [],
+      "rejectedWorks": [
+        {
+          "workId": "7a7149c85369936b",
+          "title": "Twitter小短篇",
+          "detailUrl": "https://www.beiwo13.com/comic/HH/46195",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://beiwo13.com/comic/HH/46195"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -119636,7 +119661,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 27,
+      "candidateWorkCount": 28,
       "works": [],
       "rejectedWorks": [
         {
@@ -119893,6 +119918,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/chaoguiwujidechouxianglunpochenyangqunxingshanyaozhishi-gululuanke"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2582418e821f5560",
+          "title": "家仙学园·飒漫画",
+          "detailUrl": "https://cn.baozimh.com/comic/jiaxianxueyuansamanhua-samanhua",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/jiaxianxueyuansamanhua-samanhua"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -157868,7 +157906,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3683,
+      "candidateWorkCount": 3686,
       "works": [],
       "rejectedWorks": [
         {
@@ -179342,6 +179380,19 @@
           ]
         },
         {
+          "workId": "33892fa22e183419",
+          "title": "最上医生",
+          "detailUrl": "https://www.dm5.com/m85936/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "1d8d11db3758e4c8",
           "title": "贫穷父女",
           "detailUrl": "https://www.dm5.com/manhua-pinqiongfunv/",
@@ -182253,6 +182304,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.dm5.com/m1179609/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e155b6cc3aa5e056",
+          "title": "罗宾与蝙蝠侠",
+          "detailUrl": "https://www.dm5.com/manhua-luobinyubianfuxia/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -282327,7 +282404,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 24,
+      "candidateWorkCount": 25,
       "works": [],
       "rejectedWorks": [
         {
@@ -282570,6 +282647,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "ConnectionError: HTTPSConnectionPool(host='www.favcomic.com', port=443): Max retries exceeded with url: /comic/detail/guaishoulaiye (Caused by NameResolutionError(\"HTTPSConnection(host='www.favcomic.com', port=443): Failed to resolve 'www.favcomic.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "6b6373c197e74d36",
+          "title": "LV1魔王的呆呆秘书官",
+          "detailUrl": "https://www.favcomic.com/comic/chapter/1094072314909302784",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.favcomic.com', port=443): Max retries exceeded with url: /comic/chapter/1094072314909302784 (Caused by NameResolutionError(\"HTTPSConnection(host='www.favcomic.com', port=443): Failed to resolve 'www.favcomic.com' ([Errno -2] Name or service not known)\"))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -362853,9 +362943,9 @@
           "workId": "f33c361077fd1a88",
           "title": "HUNDRED NOTE 高中生侦探 天命大地",
           "detailUrl": "https://www.guazimanhua.com/chapter.php?id=2531903",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "title_identity_mismatch"
+            "HTTPError: 403 Client Error: Forbidden for url: https://www.guazimanhua.com/chapter.php?id=2531903"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -391708,7 +391798,7 @@
         "readability-v5"
       ],
       "verifiedWorkCount": 1,
-      "candidateWorkCount": 95,
+      "candidateWorkCount": 96,
       "works": [
         {
           "workId": "fc161ca8586d4f68",
@@ -392922,6 +393012,19 @@
           "workId": "86a8fe6b4ff695b3",
           "title": "神神神神神神神神神经病娇啊…",
           "detailUrl": "https://www.hmgmanhua.com/hmdl/31788/1342366.html",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ChunkedEncodingError: Response ended prematurely"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "856f768d1f952067",
+          "title": "青春草莓蛋",
+          "detailUrl": "https://hmgmanhua.com/ylm43730.html",
           "status": "unreachable",
           "rejectionReasons": [
             "ChunkedEncodingError: Response ended prematurely"
@@ -424639,7 +424742,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 57,
+      "candidateWorkCount": 58,
       "works": [],
       "rejectedWorks": [
         {
@@ -424963,6 +425066,19 @@
           ]
         },
         {
+          "workId": "e155b6cc3aa5e056",
+          "title": "罗宾与蝙蝠侠",
+          "detailUrl": "https://www.kaixinman.com/comic/jMdrvW0dEm",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ReadTimeout: HTTPSConnectionPool(host='www.kaixinman.com', port=443): Read timed out. (read timeout=15)"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "f8d504f461085781",
           "title": "伊藤润二画集 异形世界",
           "detailUrl": "https://www.kaixinman.com/comic/9OpwRmzyGP",
@@ -425209,10 +425325,9 @@
           "workId": "46df99209792f276",
           "title": "HAL幼女战记短篇集",
           "detailUrl": "https://www.kaixinman.com/comic/Rv1JvNX1Ar",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "chapter_identity_or_content_variation_gate_failed",
-            "chapter_order_or_completeness_gate_failed"
+            "ReadTimeout: HTTPSConnectionPool(host='www.kaixinman.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -425358,9 +425473,9 @@
           "workId": "ddd0666dc0bad5db",
           "title": "Ruby On The Cake ~食人魔女的晚宴~",
           "detailUrl": "https://www.kaixinman.com/comic/EadB7BayQW",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "chapter_identity_or_content_variation_gate_failed"
+            "ReadTimeout: HTTPSConnectionPool(host='www.kaixinman.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -425385,9 +425500,9 @@
           "workId": "f98a7cd43012293d",
           "title": "萤火闪烁之时",
           "detailUrl": "https://www.kaixinman.com/comic/QjdWqMQpa9",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "chapter_identity_or_content_variation_gate_failed"
+            "ReadTimeout: HTTPSConnectionPool(host='www.kaixinman.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -425443,7 +425558,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 70,
+      "candidateWorkCount": 71,
       "works": [],
       "rejectedWorks": [
         {
@@ -426310,7 +426425,20 @@
           "detailUrl": "https://www.kalamanhua.com/comic/117419.html",
           "status": "rejected",
           "rejectionReasons": [
-            "no_chapters"
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "6b6373c197e74d36",
+          "title": "LV1魔王的呆呆秘书官",
+          "detailUrl": "https://kalamanhua.com/comic/86894.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -427106,7 +427234,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 23,
+      "candidateWorkCount": 24,
       "works": [],
       "rejectedWorks": [
         {
@@ -427191,6 +427319,19 @@
           "workId": "3f4abab66f4953c6",
           "title": "乐高蝙蝠侠",
           "detailUrl": "https://www.kalamh.com/comics/100505.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.kalamh.com/comics/62823.html",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -452676,7 +452817,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2756,
+      "candidateWorkCount": 2757,
       "works": [],
       "rejectedWorks": [
         {
@@ -460913,6 +461054,19 @@
             "no_chapters"
           ],
           "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "33892fa22e183419",
+          "title": "最上医生",
+          "detailUrl": "https://www.kuaikanmanhua.com/engine1/64834_20_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -562771,7 +562925,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 54,
+      "candidateWorkCount": 56,
       "works": [],
       "rejectedWorks": [
         {
@@ -563457,6 +563611,32 @@
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "da010aa0b556faed",
+          "title": "AI手机阿里郎",
+          "detailUrl": "https://m.benbenmh.com/manhua/117915/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://m.benbenmh.com/manhua/117915/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "29ebb66ac7216a08",
+          "title": "C85连环画",
+          "detailUrl": "https://m.benbenmh.com/manhua/67165/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 403 Client Error: Forbidden for url: https://m.benbenmh.com/manhua/67165/"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -578392,7 +578572,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1041,
+      "candidateWorkCount": 1042,
       "works": [],
       "rejectedWorks": [
         {
@@ -581931,6 +582111,19 @@
           "workId": "c6c4549e70a446e2",
           "title": "幽香酱是喜欢花田的植物系女子",
           "detailUrl": "https://m.kuaikanmanhua.com/engine/167385_381_1",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "33892fa22e183419",
+          "title": "最上医生",
+          "detailUrl": "https://m.kuaikanmanhua.com/engine/116633_20_1",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -596344,7 +596537,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 220,
+      "candidateWorkCount": 222,
       "works": [],
       "rejectedWorks": [
         {
@@ -597309,6 +597502,19 @@
           "workId": "d85f386fe2f0a10c",
           "title": "偿还欠债的露米娅",
           "detailUrl": "https://m.manhuagui.com/comic/60030/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "33892fa22e183419",
+          "title": "最上医生",
+          "detailUrl": "https://m.manhuagui.com/comic/4405/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -598566,12 +598772,11 @@
           "workId": "a05d9205eabaaab9",
           "title": "303号室的神大人小剧场",
           "detailUrl": "https://m.manhuagui.com/comic/58890/",
-          "status": "unreachable",
+          "status": "rejected",
           "rejectionReasons": [
-            "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/58890/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7eb65fcb85f0>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+            "chapter_identity_or_content_variation_gate_failed"
           ],
           "selectionReasons": [
-            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -598609,6 +598814,19 @@
             "no_chapters"
           ],
           "selectionReasons": [
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "6b6373c197e74d36",
+          "title": "LV1魔王的呆呆秘书官",
+          "detailUrl": "https://m.manhuagui.com/author/14410/rate.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -614364,7 +614582,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 203,
+      "candidateWorkCount": 204,
       "works": [],
       "rejectedWorks": [
         {
@@ -616955,6 +617173,19 @@
           ]
         },
         {
+          "workId": "58ec628094ef6cc8",
+          "title": "AMOR-恋之丘比特阿莫尔",
+          "detailUrl": "https://manhua.zaimanhua.com/details/86975",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "5c7eac5a3c2bc1b1",
           "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
           "detailUrl": "https://manhua.zaimanhua.com/details/64511",
@@ -618771,7 +619002,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 220,
+      "candidateWorkCount": 221,
       "works": [],
       "rejectedWorks": [
         {
@@ -619858,6 +620089,19 @@
           "workId": "996cf016b8ae9b0c",
           "title": "9号杀手-赤色拦截",
           "detailUrl": "https://www.manhuagui.com/comic/12079/121262.html",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.manhuagui.com/comic/41331/583964.html",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -620962,12 +621206,11 @@
           "workId": "6b6373c197e74d36",
           "title": "LV1魔王的呆呆秘书官",
           "detailUrl": "https://www.manhuagui.com/comic/57274/852204.html",
-          "status": "unreachable",
+          "status": "rejected",
           "rejectionReasons": [
-            "ReadTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Read timed out. (read timeout=15)"
+            "no_chapters"
           ],
           "selectionReasons": [
-            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
@@ -637018,7 +637261,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 2691,
+      "candidateWorkCount": 2695,
       "works": [],
       "rejectedWorks": [
         {
@@ -652635,6 +652878,19 @@
           ]
         },
         {
+          "workId": "33892fa22e183419",
+          "title": "最上医生",
+          "detailUrl": "https://www.manhuaren.com/m85936/",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/m85936/"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "6184beb79323f8d5",
           "title": "假面骑士",
           "detailUrl": "https://www.manhuaren.com/manhua-jiamianqishi",
@@ -654635,6 +654891,20 @@
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.manhuaren.com/manhua-luobinyumaichong/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "chapter_identity_or_content_variation_gate_failed",
+            "chapter_order_or_completeness_gate_failed"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -669912,6 +670182,32 @@
           "workId": "c4658feb10ef7a64",
           "title": "学园冰河期~热血教师物语~",
           "detailUrl": "https://www.manhuaren.com/manhua-xueyuanbingheqi-rexuejiaoshiwuyu/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "7eccaea2c6b9a61f",
+          "title": "MeMeMe的灭灭灭",
+          "detailUrl": "https://www.manhuaren.com/manhua-mememe-demiemiemie/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "dd7cd0eca402474e",
+          "title": "15分钟的匣庭",
+          "detailUrl": "https://www.manhuaren.com/m767653/",
           "status": "rejected",
           "rejectionReasons": [
             "no_chapters"
@@ -706600,7 +706896,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 3167,
+      "candidateWorkCount": 3168,
       "works": [],
       "rejectedWorks": [
         {
@@ -738322,6 +738618,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/237795 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "2582418e821f5560",
+          "title": "家仙学园·飒漫画",
+          "detailUrl": "https://www.manhuazhan.com/comic/462975",
+          "status": "unreachable",
+          "rejectionReasons": [
+            "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/462975 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -786440,7 +786749,7 @@
           "detailUrl": "https://www.manwang.net/book/531258",
           "status": "unreachable",
           "rejectionReasons": [
-            "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x786a5b4a3380>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
+            "ConnectTimeout: HTTPSConnectionPool(host='www.manwang.net', port=443): Max retries exceeded with url: /book/531258 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manwang.net', port=443) at 0x70a5c091fb30>, 'Connection to www.manwang.net timed out. (connect timeout=15)'))"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -834343,7 +834652,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 123,
+      "candidateWorkCount": 124,
       "works": [],
       "rejectedWorks": [
         {
@@ -835068,6 +835377,19 @@
           "status": "unreachable",
           "rejectionReasons": [
             "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/12079"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://mycomic.com/cn/comics/41331",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835832,9 +836154,9 @@
           "workId": "3ea277fabcf112df",
           "title": "#我要说出真相",
           "detailUrl": "https://mycomic.com/cn/chapters/817755",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/chapters/817755"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835845,9 +836167,9 @@
           "workId": "eed482f0015552e2",
           "title": "被毁坏的源泉",
           "detailUrl": "https://mycomic.com/cn/comics/41455",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/41455"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835858,9 +836180,9 @@
           "workId": "7d36811f2c48ebe1",
           "title": "LADY COOL 酷女郎",
           "detailUrl": "https://mycomic.com/cn/chapters/127640",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/chapters/127640"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835871,9 +836193,9 @@
           "workId": "d1bfe9765b85afb4",
           "title": "(C105)名侦探小桃井",
           "detailUrl": "https://mycomic.com/cn/comics/54939",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/54939"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835884,9 +836206,9 @@
           "workId": "5c7eac5a3c2bc1b1",
           "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
           "detailUrl": "https://mycomic.com/cn/comics/43642",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/43642"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -835897,9 +836219,9 @@
           "workId": "f98a7cd43012293d",
           "title": "萤火闪烁之时",
           "detailUrl": "https://mycomic.com/cn/comics/28152",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 403 Client Error: Forbidden for url: https://mycomic.com/cn/comics/28152"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -950693,7 +951015,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 629,
+      "candidateWorkCount": 630,
       "works": [],
       "rejectedWorks": [
         {
@@ -954651,6 +954973,19 @@
           "workId": "582e8654de52d789",
           "title": "星球大战 ：黑暗之心",
           "detailUrl": "https://www.sjmanhua.com/xingqiudazhanheianzhixin/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.sjmanhua.com/luobinyumaichong/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -1014153,7 +1014488,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 829,
+      "candidateWorkCount": 832,
       "works": [],
       "rejectedWorks": [
         {
@@ -1019910,6 +1020245,32 @@
           ]
         },
         {
+          "workId": "9df9dc013e641d5a",
+          "title": "罗宾与脉冲",
+          "detailUrl": "https://www.tuku.cc/manga-38294/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "e155b6cc3aa5e056",
+          "title": "罗宾与蝙蝠侠",
+          "detailUrl": "https://www.tuku.cc/manga-41243/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "no_chapters"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
           "workId": "d88cbae933ed533c",
           "title": "猫眼",
           "detailUrl": "https://www.tuku.cc/manga-46872/",
@@ -1024245,6 +1024606,19 @@
           "workId": "dd7cd0eca402474e",
           "title": "15分钟的匣庭",
           "detailUrl": "https://www.tuku.cc/manga-15590/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "46df99209792f276",
+          "title": "HAL幼女战记短篇集",
+          "detailUrl": "https://tuku.cc/chapter779407/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -1096532,9 +1096906,9 @@
           "workId": "7eccaea2c6b9a61f",
           "title": "MeMeMe的灭灭灭",
           "detailUrl": "https://www.xiaoaimanhua.com/100739",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "title_identity_mismatch"
+            "ReadTimeout: HTTPSConnectionPool(host='www.xiaoaimanhua.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1097364,9 +1097738,9 @@
           "workId": "d1bfe9765b85afb4",
           "title": "(C105)名侦探小桃井",
           "detailUrl": "https://www.xiaoaimanhua.com/87815",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "title_identity_mismatch"
+            "ReadTimeout: HTTPSConnectionPool(host='www.xiaoaimanhua.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1097377,9 +1097751,9 @@
           "workId": "3ea277fabcf112df",
           "title": "#我要说出真相",
           "detailUrl": "https://www.xiaoaimanhua.com/101286",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "title_identity_mismatch"
+            "ReadTimeout: HTTPSConnectionPool(host='www.xiaoaimanhua.com', port=443): Read timed out. (read timeout=15)"
           ],
           "selectionReasons": [
             "title_identity_mismatch",
@@ -1107188,7 +1107562,7 @@
       ],
       "policyVersions": [],
       "verifiedWorkCount": 0,
-      "candidateWorkCount": 1164,
+      "candidateWorkCount": 1165,
       "works": [],
       "rejectedWorks": [
         {
@@ -1122301,6 +1122675,19 @@
           "workId": "5c7eac5a3c2bc1b1",
           "title": "TOSHISAN～都市传说特殊搜查本部第三课～",
           "detailUrl": "https://xmanhua.net/m252566/",
+          "status": "rejected",
+          "rejectionReasons": [
+            "title_identity_mismatch"
+          ],
+          "selectionReasons": [
+            "title_identity_mismatch",
+            "three_chapter_readability_gate_failed"
+          ]
+        },
+        {
+          "workId": "f98a7cd43012293d",
+          "title": "萤火闪烁之时",
+          "detailUrl": "https://www.xmanhua.net/1398xm/",
           "status": "rejected",
           "rejectionReasons": [
             "title_identity_mismatch"
@@ -1169129,11 +1169516,12 @@
           "workId": "856f768d1f952067",
           "title": "青春草莓蛋",
           "detailUrl": "https://zh.wikipedia.org/zh-hans/%E9%9D%92%E6%98%A5%E8%8D%89%E8%8E%93%E8%9B%8B",
-          "status": "rejected",
+          "status": "unreachable",
           "rejectionReasons": [
-            "no_chapters"
+            "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-hans/%E9%9D%92%E6%98%A5%E8%8D%89%E8%8E%93%E8%9B%8B"
           ],
           "selectionReasons": [
+            "title_identity_mismatch",
             "three_chapter_readability_gate_failed"
           ]
         },
