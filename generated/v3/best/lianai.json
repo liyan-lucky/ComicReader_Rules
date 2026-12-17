@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-16T09:19:07.575406+00:00",
+  "generatedAt": "2026-12-17T01:32:07.791129+00:00",
   "selected": [
     {
       "workId": "027ab737eb71f930",
@@ -402307,9 +402307,9 @@
       "title": "身为女性向游戏的女主角挑战最强生存剧",
       "domain": "manhuatuan.com",
       "detailUrl": "https://www.manhuatuan.com/comic/Bo1R7MKbOp",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://formed-diesel-notifications-reducing.trycloudflare.com/proxy/fetch?url=https%3A%2F%2Fwww.manhuatuan.com%2Fcomic%2FBo1R7MKbOp"
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -402339,7 +402339,7 @@
       "detailUrl": "https://www.dm5.com/manhua-shenweinvxingxiangyouxidenvzhujiaotiaozhanzuiqiangshengcunju/",
       "status": "rejected",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -402414,10 +402414,9 @@
       "detailUrl": "https://web.hanabimanga.com/zh-CN/comic/3623",
       "status": "rejected",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
-        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -433797,6 +433796,66 @@
       "status": "rejected",
       "rejectionReasons": [
         "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "421e2c79fcb5e442",
+      "language": "zh-Hans",
+      "title": "身为女性向游戏的女主角挑战最强生存剧",
+      "domain": "cn.baozimh.com",
+      "detailUrl": "https://cn.baozimh.com/comic/shenweinuxingxiangyouxidenuzhujiaotiaozhanzuiqiangshengcunju-wakasakobato",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://cn.baozimh.com/comic/shenweinuxingxiangyouxidenuzhujiaotiaozhanzuiqiangshengcunju-wakasakobato"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "421e2c79fcb5e442",
+      "language": "zh-Hans",
+      "title": "身为女性向游戏的女主角挑战最强生存剧",
+      "domain": "manhuaku.com.cn",
+      "detailUrl": "https://www.manhuaku.com.cn/comic/528.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_identity_or_content_variation_gate_failed",
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "421e2c79fcb5e442",
+      "language": "zh-Hans",
+      "title": "身为女性向游戏的女主角挑战最强生存剧",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/46341/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/46341/665578.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7f92b5a7cc50>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "421e2c79fcb5e442",
+      "language": "zh-Hans",
+      "title": "身为女性向游戏的女主角挑战最强生存剧",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/46341/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/46341/665578.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7f92b58459a0>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
