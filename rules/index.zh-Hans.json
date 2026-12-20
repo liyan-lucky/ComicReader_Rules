@@ -1,12 +1,91 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261215151110",
-  "updatedAt": "2026-12-15T15:11:10.229146+00:00",
+  "version": "20261220234059",
+  "updatedAt": "2026-12-20T23:40:59.880481+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
   },
   "rules": [
+    {
+      "id": "18jm18_com",
+      "name": "18jm18.com 已验证公开源",
+      "description": "由 1 部作品首/中/末章回放验证；每域一条规则。",
+      "homepage": "https://18jm18.com",
+      "searchUrl": "",
+      "searchMethod": "url-only",
+      "searchItemRegex": "<a[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{1,240}?)<\\/a>",
+      "searchTitleGroups": [
+        2
+      ],
+      "searchUrlGroups": [
+        1
+      ],
+      "searchCoverGroups": [],
+      "searchResultIsChapter": false,
+      "searchFilterByKeyword": true,
+      "detailChapterRegex": "<a(?=[^>]*class=[\"\\'][^\"\\']*\\bhl\\-play\\-btn\\b[^\"\\']*[\"\\'])[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{0,280}?)<\\/a>",
+      "detailChapterTitleGroups": [
+        2
+      ],
+      "detailChapterUrlGroups": [
+        1
+      ],
+      "detailChapterFilter": true,
+      "readerImageRegex": "<img(?=[^>]*class=[\"\\'][^\"\\']*\\blazy\\b[^\"\\']*[\"\\'])[^>]+(?:data-original|data-src|data-lazy-src|data-url|src|srcset)=[\"\\']([^\"\\']+)[\"\\'][^>]*>",
+      "readerImageGroups": [
+        1
+      ],
+      "userAgent": "Mozilla/5.0 (Linux; HarmonyOS; Mobile) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36 ComicReader",
+      "referer": "https://18jm18.com/",
+      "maxReaderPages": 12,
+      "license": "MIT",
+      "sourceType": "verified-public-domain-rule",
+      "compliance": {
+        "publicOnly": true,
+        "noLoginRequired": true,
+        "noPaymentBypass": true,
+        "noCaptchaBypass": true
+      },
+      "domainApplicabilityList": [
+        "18jm18.com"
+      ],
+      "audit": {
+        "schema": "comic_domain_rule_v1",
+        "id": "18jm18_com",
+        "domain": "18jm18.com",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [
+          "a",
+          "a.hl-play-btn",
+          "*.hl-play-wb a[href]",
+          "*.hl-col-xs-4 a[href]"
+        ],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [
+          "* img",
+          "img.lazy"
+        ],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "fcd9085bb0f12ed8"
+        ],
+        "replayWorkCount": 1,
+        "availableWorkCount": 1,
+        "failures": [],
+        "status": "verified"
+      }
+    },
     {
       "id": "242mh_com",
       "name": "242mh.com 已验证公开源",
@@ -295,8 +374,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a",
-          "a.bds_sqq",
           "* a[href]",
+          "a.bds_sqq",
           "a.bds_tsina",
           "a.bds_qzone"
         ],
@@ -2656,8 +2735,8 @@
           "a",
           "a.on",
           "a.st_r",
-          "a.btn_bx",
-          "a.ico_qq"
+          "a.ico_qq",
+          "a.btn_bx"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -2677,8 +2756,8 @@
           "f971bb8c33e77580",
           "b78091bc0adfb96a",
           "1a5868d453a4471e",
-          "3f066e20f8c5895a",
-          "5b2da8c1628ef899",
+          "3e55803be0699fb9",
+          "5a8c3fc2c8032c6b",
           "76391d9dd567aea6",
           "919acb0304b30fb3",
           "acb0c41fc73bfc09",
@@ -2687,7 +2766,7 @@
           "ec633e6d8e701cb0"
         ],
         "replayWorkCount": 12,
-        "availableWorkCount": 637,
+        "availableWorkCount": 639,
         "failures": [],
         "status": "verified"
       }
@@ -4569,15 +4648,15 @@
           "a",
           "a.flex",
           "a.flex-1",
-          "*.flex a[href]",
-          "*.py-2 a[href]"
+          "*.py-2 a[href]",
+          "*.flex a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
           "* img",
           "img.h-auto",
-          "*.w-full img",
-          "img.lazyload"
+          "img.lazyload",
+          "*.w-full img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -5439,8 +5518,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.px-3",
-          "a.primary-link",
           "*.grid a[href]",
+          "a.primary-link",
           "*.detail-actions a[href]"
         ],
         "detailUrlAttribute": "href",
@@ -8971,8 +9050,8 @@
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
-          "img.reader-page-image",
-          "*.reader-page-img img"
+          "*.reader-page-img img",
+          "img.reader-page-image"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -10524,8 +10603,8 @@
         "detailChapterSelectors": [
           "a",
           "a.social-icon",
-          "*.chapter-item a[href]",
-          "*.social-links a[href]"
+          "*.social-links a[href]",
+          "*.chapter-item a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -10923,37 +11002,6 @@
   ],
   "audit": {
     "rejectedDomains": [
-      {
-        "schema": "comic_domain_rule_v1",
-        "id": "18jm18_com",
-        "domain": "18jm18.com",
-        "languages": [
-          "zh-Hans"
-        ],
-        "policyVersion": "readability-v5",
-        "detailChapterSelectors": [
-          "a",
-          "a.hl-play-btn",
-          "*.hl-play-wb a[href]",
-          "*.hl-col-xs-4 a[href]"
-        ],
-        "detailUrlAttribute": "href",
-        "readerImageSelectors": [],
-        "readerImageAttributes": [
-          "data-original",
-          "data-src",
-          "data-lazy-src",
-          "data-url",
-          "src",
-          "srcset"
-        ],
-        "verifiedWorkIds": [
-          "fcd9085bb0f12ed8"
-        ],
-        "replayWorkCount": 1,
-        "failures": [],
-        "status": "rejected"
-      },
       {
         "schema": "comic_domain_rule_v1",
         "id": "45_142_157_135",
