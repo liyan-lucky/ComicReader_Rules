@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261220234059",
-  "updatedAt": "2026-12-20T23:40:59.880481+00:00",
+  "version": "20261224003104",
+  "updatedAt": "2026-12-24T00:31:04.083897+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -374,8 +374,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a",
-          "* a[href]",
           "a.bds_sqq",
+          "* a[href]",
           "a.bds_tsina",
           "a.bds_qzone"
         ],
@@ -2036,8 +2036,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.chapter-link",
-          "*.lay-flex a[href]",
           "a.toolBar-toolRead",
+          "*.lay-flex a[href]",
           "*.chapter-item a[href]",
           "*.bottom-chapter-item a[href]"
         ],
@@ -4655,8 +4655,8 @@
         "readerImageSelectors": [
           "* img",
           "img.h-auto",
-          "img.lazyload",
-          "*.w-full img"
+          "*.w-full img",
+          "img.lazyload"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -4750,8 +4750,8 @@
           "e45b4b57a38e3b1c",
           "cad09479cb706451",
           "dc10534e9829d630",
-          "ac78aff98d8697e5",
-          "90113a228d169810",
+          "9e9a99e7a0784065",
+          "0d3228a912b06276",
           "e8f39c8fc56eb2df",
           "d2ee75f6b8e67a9b",
           "bf01f306381c6fc7",
@@ -5518,8 +5518,8 @@
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
           "a.px-3",
-          "*.grid a[href]",
           "a.primary-link",
+          "*.grid a[href]",
           "*.detail-actions a[href]"
         ],
         "detailUrlAttribute": "href",
@@ -9050,8 +9050,8 @@
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
-          "*.reader-page-img img",
-          "img.reader-page-image"
+          "img.reader-page-image",
+          "*.reader-page-img img"
         ],
         "readerImageAttributes": [
           "data-original",
@@ -9595,8 +9595,6 @@
         ],
         "policyVersion": "readability-v5",
         "detailChapterSelectors": [
-          "a",
-          "* a[href]",
           "*.pure-u-1-1 a[href]",
           "a.comics-chapters__item"
         ],
