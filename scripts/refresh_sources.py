@@ -85,12 +85,18 @@ def main():
                 row=json.loads(line)
                 if row.get('status')=='verified':
                     work_ids[(title_key(row["queryTitle"]),row["detailUrl"])].add(row["workId"])
+    paused=set()
+    skipped=Counter()
     with requests.Session() as session, output.open('w',encoding='utf8') as out:
         session.trust_env=False
         session.headers.update({'User-Agent':engine.UA})
         for b,n,s in rows:
             if time.monotonic()-start>=args.budget:break
             url=s['detailUrl']
+            domain=engine.host(url)
+            if domain in paused:
+                skipped[domain]+=1
+                continue
             work=dict(id=b['id'],canonicalTitle=b['title'],language=b['language'],category=b['category'])
             check=engine.audit(session,work,url)
             verdict=diagnosis([check])
@@ -112,14 +118,15 @@ def main():
             print(json.dumps(evidence,ensure_ascii=False),file=out,flush=True)
             print(b['id'],n,verdict,flush=True)
             if verdict=="throttled" or any("image_http_429" in a for a in evidence["imageErrors"]):
-                print("::warning::Provider throttled; suspending this sample to avoid further requests.")
-                break
+                paused.add(domain)
+                print(f"::warning::Pausing {domain} for this run; continuing with unrelated providers.")
             time.sleep(1)
     updated=apply_proofs(args.audits,proofs) if args.apply else 0
     withheld=len(proofs)-updated if args.apply else 0
     done=sum(outcomes.values())
     info=dict(version=snapshot["version"],mode=args.mode,slot=slot,slots=args.slots,
-              expected=len(rows),checked=done,pending=len(rows)-done,outcomes=dict(outcomes),updated=updated,heldForReview=withheld)
+              expected=len(rows),checked=done,pending=len(rows)-done,outcomes=dict(outcomes),updated=updated,heldForReview=withheld,
+              pausedProviders=sorted(paused),skippedByProvider=dict(skipped))
     output.with_suffix('.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps(info))
     if os.getenv("GITHUB_STEP_SUMMARY"):

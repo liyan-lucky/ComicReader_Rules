@@ -170,6 +170,10 @@ def same_title(query,matched,lang):
     return len(query_text)>=4 and query_text in matched_text and len(matched_text)-len(query_text)<=18
 def fetch(s,url,referer='',retries=3):
     h={'Referer':referer} if referer else {}
+    # Platform hints and the parsers refer to desktop detail pages. A mobile
+    # client gets redirected to an unsupported host before we can match a title.
+    if host(url) in {'dm5.com', publisher.KUA_HOST, 'ac.qq.com'}:
+        h['User-Agent']='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
     for attempt in range(retries):
         try:
             for redirect in range(4):
@@ -275,7 +279,11 @@ def images(body,base):
             continue
         for attr in ('data-original','data-src','data-lazy-src','data-url','data-echo','data-lazyload','data-original-src','data-img','data-delay','src','srcset'):
             raw=str(img.get(attr) or '')
-            for token in raw.split(','):
+            # A comma in an ordinary URL (e.g. an image resize query) is data,
+            # not a srcset separator. Also omit the lazy loader's transparent pixel.
+            if attr=='src' and re.search(r'/bg_transparency\.png(?:[?#]|$)',raw,re.I):
+                continue
+            for token in (re.split(r',(?=\s+|https?://|/)',raw) if attr=='srcset' else [raw]):
                 url=urljoin(base,token.strip().split(' ')[0]) if token.strip() else ''
                 if url and url not in seen and IMAGE_EXT.search(url) and not IMAGE_BAD.search(url): seen.add(url); values.append(url)
     # Script/JSON fallback is useful for viewers without image nodes, but

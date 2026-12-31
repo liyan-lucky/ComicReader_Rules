@@ -89,6 +89,21 @@ def test_public_images_reject_private_targets(monkeypatch):
         with pytest.raises(ValueError):reader.require_public(u)
 
 
+def test_public_viewer_keeps_panel_queries_and_excludes_lazy_placeholder(monkeypatch):
+    base='https://cdn.example.org/panels/'
+    urls=[base+str(i)+'.jpg?process=resize,w_690&fmt=webp' for i in range(10)]
+    html=''.join(f'<img src="/image/bg_transparency.png" data-url="{url.replace("&","&amp;")}">' for url in urls)
+    assert engine.images(html,base)==urls
+    assert engine.images('<source srcset="'+urls[0]+' 1x, '+urls[1]+' 2x">',base)==urls[:2]
+    monkeypatch.setattr(reader,'require_public',lambda url:None)
+    session=Mock()
+    session.get.return_value.is_redirect=False
+    session.get.return_value.text='ok'
+    assert engine.fetch(session,'https://ac.qq.com/Comic/comicInfo/id/1')=='ok'
+    assert 'Mobile' not in session.get.call_args.kwargs['headers']['User-Agent']
+    assert not session.get.call_args.kwargs['allow_redirects']
+
+
 def test_byte_checks_and_cdn_denial(monkeypatch):
     monkeypatch.setattr(reader,'require_public',lambda u:None)
     monkeypatch.setattr(reader.time,'sleep',lambda delay:None)
@@ -363,3 +378,20 @@ def test_rotating_slots_and_legacy_direct_survive_offline_failure(tmp_path,monke
     assert json.loads(dashboard.read_bytes())['verdict']=='throttled'
     summary=json.loads(dashboard.with_suffix('.json').read_bytes())
     assert summary['expected']==summary['checked']==1 and summary['updated']==0
+
+
+def test_rate_limit_does_not_cancel_unrelated_providers(tmp_path,monkeypatch):
+    book=dict(id='01',title='test',language='zh-Hans',category='test',sources=[
+        dict(detailUrl='https://'+host+'/title/1') for host in ['a.test','www.a.test','b.test']])
+    pub=tmp_path/'catalog.json'
+    pub.write_text(json.dumps({'version':'1','categories':{'a':{'items':[book]}}}),encoding='utf8')
+    output=tmp_path/'health.jsonl'
+    monkeypatch.setattr(sys,'argv',['check','--mode','full','--audits',str(tmp_path/'empty'),
+                                    '--catalog',str(pub),'--output',str(output)])
+    monkeypatch.setattr(refresh.time,'sleep',lambda delay:None)
+    audit=Mock(return_value=dict(status='unreachable',rejectionReasons=['HTTPError: 429 Client Error']))
+    monkeypatch.setattr(refresh.engine,'audit',audit)
+    assert refresh.main()!=0
+    assert [a.args[2] for a in audit.call_args_list]==[book['sources'][i]['detailUrl'] for i in (0,2)]
+    report=json.loads(output.with_suffix('.json').read_bytes())
+    assert report['checked']==2 and report['pending']==1 and report['skippedByProvider']=={'a.test':1}
