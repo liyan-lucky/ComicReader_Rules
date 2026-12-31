@@ -94,6 +94,10 @@ def test_public_viewer_keeps_panel_queries_and_excludes_lazy_placeholder(monkeyp
     urls=[base+str(i)+'.jpg?process=resize,w_690&fmt=webp' for i in range(10)]
     html=''.join(f'<img src="/image/bg_transparency.png" data-url="{url.replace("&","&amp;")}">' for url in urls)
     assert engine.images(html,base)==urls
+    viewer=f'https://www.{reader.EPISODE_HOST}/viewer?title_no=1&episode_no=2'
+    other='<img src="/rec.jpg"><script>var rec="https://cdn.example.org/rec.jpg"</script>'
+    assert engine.images(other,viewer)==[]
+    assert engine.images(other+'<img class="_images" data-url="'+urls[0]+'" src="/wrong.jpg">',viewer)==urls[:1]
     assert engine.images('<source srcset="'+urls[0]+' 1x, '+urls[1]+' 2x">',base)==urls[:2]
     monkeypatch.setattr(reader,'require_public',lambda url:None)
     session=Mock()

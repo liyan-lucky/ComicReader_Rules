@@ -269,7 +269,11 @@ def images(body,base):
     soup=BeautifulSoup(body,'lxml'); values=[]; seen=set()
     if host(base)==reader.ROUTE_HOST:
         return reader.route_pages(soup,base)
-    for img in soup.select('img,source'):
+    # Mirror the App rule for this viewer: unrelated recommendations use the
+    # same CDN and file types. A missing panel list must not trigger script mining.
+    episode_viewer=host(base)==reader.EPISODE_HOST
+    attributes=('data-url',) if episode_viewer else ('data-original','data-src','data-lazy-src','data-url','data-echo','data-lazyload','data-original-src','data-img','data-delay','src','srcset')
+    for img in soup.select('img._images[data-url]' if episode_viewer else 'img,source'):
         marker=' '.join([img.name,str(img.get('id') or ''),str(img.get('class') or ''),str(img.get('alt') or '')])
         # Viewer thumbnail strips often contain the first pages of another or
         # previous chapter and were previously counted as readable content.
@@ -277,7 +281,7 @@ def images(body,base):
         # the App rendered only covers/thumbnails. Audit only main-view images.
         if IMAGE_BAD.search(marker) or re.search(r'(?:thumbnail|_thmb|\bthmb\b)',marker,re.I):
             continue
-        for attr in ('data-original','data-src','data-lazy-src','data-url','data-echo','data-lazyload','data-original-src','data-img','data-delay','src','srcset'):
+        for attr in attributes:
             raw=str(img.get(attr) or '')
             # A comma in an ordinary URL (e.g. an image resize query) is data,
             # not a srcset separator. Also omit the lazy loader's transparent pixel.
@@ -289,7 +293,7 @@ def images(body,base):
     # Script/JSON fallback is useful for viewers without image nodes, but
     # mixing it into a valid DOM result reintroduces logos, thumbnails and
     # recommendation assets from unrelated page regions.
-    if len(values)<MIN_IMAGES:
+    if not episode_viewer and len(values)<MIN_IMAGES:
         for match in re.finditer(r'https?:\\?/\\?/[^\s\"\']+?\.(?:jpe?g|png|webp|avif)(?:\?[^\s\"\']*)?',body,re.I):
             url=html.unescape(match.group(0).replace('\\/','/'))
             if url not in seen and not IMAGE_BAD.search(url): seen.add(url); values.append(url)
