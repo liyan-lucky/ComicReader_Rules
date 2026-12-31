@@ -1,6 +1,7 @@
 """Offline release invariants; no live provider or device needed."""
 import io
 import json
+import subprocess
 import sys
 from pathlib import Path
 from unittest.mock import Mock
@@ -21,6 +22,11 @@ from publish_online_title_catalog import load_verified_sources
 
 def doc(fragment):
     return BeautifulSoup(fragment,'lxml')
+
+
+def test_offline_publisher_does_not_require_crawler_packages():
+    subprocess.run([sys.executable, '-S', str(ROOT/'scripts'/'validate_catalog_continuity.py'), '--help'],
+                   cwd=ROOT, check=True, capture_output=True)
 
 
 def test_same_series_pages_reorder_and_dont_follow_recommendations():

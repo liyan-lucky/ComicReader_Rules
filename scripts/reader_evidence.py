@@ -10,8 +10,6 @@ import re
 import socket
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit, urlunsplit
 
-from bs4 import BeautifulSoup
-
 ROUTE_HOST = 'aquarium-comic.com'
 EPISODE_HOST = 'dongmanmanhua.cn'
 
@@ -41,6 +39,9 @@ def normalize(url):
 
 def episode_catalog(doc, url, fetch_page, limit=80):
     """Only enumerate linked, public pages for the same publisher title."""
+    # Offline publishing imports retained_chapters without the crawler dependencies.
+    from bs4 import BeautifulSoup
+
     series = title_no(url)
     if not series.isdigit():
         raise ValueError('missing title identity')
