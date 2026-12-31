@@ -45,9 +45,8 @@ def fetch(session: requests.Session, url: str, retries: int = 3) -> str:
 
 def observation(platform: dict, category: str, title: str, url: str, page: str, observed_at: str,
                 cover: str = "", chapter_hint: int | None = None) -> dict:
-    # Stage 01 is a text catalog only. URLs, covers and chapter hints are
-    # intentionally not persisted or passed to source discovery.
-    return {"platform": platform["name"], "platformId": platform["id"], "title": title,
+    # Only the independent discovery sidecar receives the unverified detail hint.
+    return {"_hint": url, "platform": platform["name"], "platformId": platform["id"], "title": title,
             "category": category, "language": "zh-Hans", "observedAt": observed_at}
 
 
@@ -343,10 +342,10 @@ def collect_dm5(session, platform, config, pages, observed_at):
                     href = str(a.get("href", ""))
                     if not href.startswith("/manhua-"): continue
                     comic_slug = href.replace("/manhua-", "").strip("/")
-                    if len(comic_slug) <= 10: continue
-                    if re.match(r"^[a-z0-9]$", comic_slug): continue
+                    if len(comic_slug) < 2: continue
+                    if not re.fullmatch(r'[a-z0-9_-]+',comic_slug,re.I): continue
                     if re.match(r"^p\d+$", comic_slug): continue
-                    if "pay" in comic_slug or "st" in comic_slug: continue
+                    if re.match(r'^(?:list-|tag-|search-|pay-|st\d+(?:-|$))',comic_slug):continue
                     url = urljoin(page, href)
                     if url in seen_urls: continue
                     title = str(a.get("title") or a.get_text(" ")).strip()
@@ -443,6 +442,11 @@ def main() -> int:
         status, error = "failed", f"{type(exc).__name__}: {exc}"
         print(f"  ERROR: {error}", flush=True)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    from source_hints import public_detail, write_hints
+    pairs = [(r["title"], public_detail(platform["id"], r.pop("_hint", ""))) for r in rows]
+    if status == "ok" and any(url for _, url in pairs):
+        write_hints(args.output_dir / 'hints' / (platform["id"]+".jsonl"),
+                    [(t,u) for t,u in pairs if u])
     data_path = args.output_dir / f"{platform['id']}.jsonl"
     data_path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
     payload = write_status(args.output_dir / f"{platform['id']}.status.json", platform,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import os
 from datetime import datetime, timezone, timedelta
@@ -32,6 +33,10 @@ def main() -> int:
     lines.append(f"- 本批结束后仍待搜索：**{pending} 本**")
     for category, (count, remaining) in progress.items():
         lines.append(f"- {category}: {count - remaining}/{count}, 待搜索 {remaining}")
+    statuses=Counter(entry.get("outcome","legacy_or_unattempted")
+                     for _,doc in states for entry in doc.get("entries",{}).values())
+    lines.append("")
+    lines.append("最近证据（状态文件，不等同发布数）：" + json.dumps(statuses,ensure_ascii=False))
     if complete:
         stamp = datetime.now(timezone.utc).isoformat()
         cycle_count = max(int(s.get("cycleCount", 0)) for _, s in states) + 1
@@ -53,6 +58,7 @@ def main() -> int:
         "schema": "comic_search_cycle_v1",
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "readyForDomainAnalysis": complete,
+        "outcomes": dict(statuses),
         "searched": searched,
         "pending": pending,
         "total": total,

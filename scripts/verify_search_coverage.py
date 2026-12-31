@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 import audit_category_sources as engine
 import github_search_fallback
+from source_hints import load_hints
 from publish_online_title_catalog import index_verified_titles, load_verified_sources, title_key
 
 LIVE_PATHS = ('public_api', 'github_fallback', 'diy_publisher', 'diy_web')
@@ -54,23 +55,24 @@ def probe(session, item, candidates):
             matched |= title_matches
             if not title_matches:
                 continue
-            chapters = engine.chapters(soup, url)
-            if not chapters:
+            chapters = engine.catalog_chapters(session, soup, url)
+            if not chapters or not engine.chapter_order_audit(chapters)['complete']:
                 continue
             with_chapters = True
             # Crawl one real chapter from the middle of the visible chapter list.
             _, chapter_url = chapters[len(chapters) // 2]
             body = engine.fetch(session, chapter_url, referer=url, retries=1)
-            if len(engine.images(body, chapter_url)) >= engine.MIN_IMAGES:
+            urls = engine.images(body, chapter_url)
+            if len(urls) >= engine.MIN_IMAGES and engine.reader.prove(session,chapter_url,urls)['imageProof']:
                 readable = True
                 break
-        except (requests.RequestException, ValueError):
+        except (requests.RequestException, ValueError, OSError):
             continue
     return {'candidates': len(candidates), 'titleMatched': matched,
             'hasChapters': with_chapters, 'sampleReadable': readable}
 
 
-def verify(item, known_titles=None):
+def verify(item, known_titles=None, listings=None):
     result = {'title': item['title'], 'category': item['category']}
     with requests.Session() as session:
         session.headers.update({'User-Agent': engine.UA, 'Accept-Language': 'zh-CN,zh;q=0.9'})
@@ -82,8 +84,14 @@ def verify(item, known_titles=None):
         published = [source['detailUrl'] for source in item['sources'] if source.get('detailUrl')]
         result['published'] = probe(session, item, published)
         previously_verified = [row['detailUrl'] for row in (known_titles or {}).get(title_key(item['title']), ())]
-        direct = github_search_fallback.search(session, item['title'], item['language'], previously_verified)
-        result['github_fallback'] = probe(session, item, direct)
+        hints=(listings or {}).get(title_key(item['title']),[])
+        direct=list(hints[:2])
+        try:
+            more = github_search_fallback.search(session,item['title'],item['language'],previously_verified)
+        except (engine.SearchUnavailable, requests.RequestException, ValueError):
+            more=[]
+        direct.extend(url for url in more if url not in direct)
+        result['github_fallback'] = probe(session, item, direct[:3])
         for web in (False, True):
             name = 'diy_web' if web else 'diy_publisher'
             try:
@@ -98,8 +106,9 @@ def verify(item, known_titles=None):
 def main():
     catalog = json.loads(Path('catalog/catalog.zh-Hans.json').read_text(encoding='utf-8-sig'))
     known = index_verified_titles(load_verified_sources(Path('generated/v3/best_sources.zh-Hans.json')))
+    hints=load_hints()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(lambda item: verify(item, known), samples(catalog)))
+        results = list(pool.map(lambda item: verify(item, known, hints), samples(catalog)))
     summary = {}
     for name in ('public_api', 'published', 'github_fallback', 'diy_publisher', 'diy_web'):
         values = [row[name] for row in results if name in row]

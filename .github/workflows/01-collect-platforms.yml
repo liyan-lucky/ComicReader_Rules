@@ -124,10 +124,20 @@ jobs:
         with: {name: rough-platform-snapshot, path: snapshot}
       - uses: actions/download-artifact@v4
         with: {pattern: rough-category-*, path: category-files, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {pattern: rough-*, path: daily, merge-multiple: true}
       - name: 合并独立分类工件
         run: |
           mkdir -p observations/rough/zh-Hans/platforms observations/rough/zh-Hans/categories
           cp -a snapshot/platforms/. observations/rough/zh-Hans/platforms/
+          mkdir -p observations/rough/zh-Hans/hints
+          for hints in daily/hints/*.jsonl; do
+            [ -s "$hints" ] || continue
+            id=$(basename "$hints" .jsonl)
+            if jq -e --arg id "$id" '.snapshotFallbacks[$id] == null' snapshot/categories/report.json >/dev/null; then
+              cp "$hints" observations/rough/zh-Hans/hints/
+            fi
+          done
           cp -a category-files/categories/. observations/rough/zh-Hans/categories/
           cp -a category-files/parameters/. parameters/
           cp snapshot/categories/report.json observations/rough/zh-Hans/categories/report.json

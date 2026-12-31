@@ -1,0 +1,27 @@
+name: 13 线上可用性检查（只读）
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 只生成证据，不覆盖线上数据
+        type: choice
+        options: [routes, rotate, full]
+        default: routes
+permissions: {contents: read}
+concurrency: {group: public-reader-health, cancel-in-progress: false}
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: 逐来源读首中末章，记录拒绝访问及未检查数
+        env: {SCOPE: '${{ inputs.scope }}'}
+        run: python scripts/refresh_sources.py --mode "$SCOPE" --budget 18720 --output report/evidence.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: source-health, path: report/, if-no-files-found: error}

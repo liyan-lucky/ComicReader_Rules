@@ -7,6 +7,8 @@ from threading import Lock
 from urllib.parse import urljoin, urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
+import reader_evidence as reader
+import platform_metadata as publisher
 from bs4 import BeautifulSoup
 from title_normalization import clean_title, identity_key
 
@@ -16,7 +18,7 @@ IMAGE_BAD=re.compile(r'(logo|avatar|icon|banner|cover|poster|thumb|sprite|loadin
 IMAGE_EXT=re.compile(r'\.(?:jpe?g|png|webp|avif)(?:\?|$)',re.I)
 BAD_PATH=re.compile(r'/(?:login|register|category|genre|rank|history|search)(?:/|$)',re.I)
 NON_COMIC_PATH=re.compile(r'/(?:novel|xiaoshuo|txt|article)(?:/|\d|$)',re.I)
-POLICY_VERSION='readability-v5'
+from source_contract import POLICY_VERSION
 CHECKPOINT_SCHEMA='chapter-manifest-v12-serper-brave-fallback'
 PIPELINE=json.loads((Path(__file__).resolve().parents[1]/'config/pipeline.json').read_text(encoding='utf-8-sig'))
 MIN_IMAGES=int(PIPELINE['minimumReadableImagesPerSample'])
@@ -170,16 +172,36 @@ def fetch(s,url,referer='',retries=3):
     h={'Referer':referer} if referer else {}
     for attempt in range(retries):
         try:
-            r=s.get(url,headers=h,timeout=15); r.raise_for_status(); r.encoding=r.apparent_encoding or 'utf-8'; return r.text
+            for redirect in range(4):
+                reader.require_public(url)
+                r=s.get(url,headers=h,timeout=15,allow_redirects=False)
+                if r.is_redirect:
+                    target=urljoin(url,r.headers['Location'])
+                    if host(target)!=host(url):raise ValueError('redirect_to_another_site')
+                    url=target
+                    r.close()
+                    continue
+                r.raise_for_status()
+                r.encoding=r.apparent_encoding or 'utf-8'
+                return r.text
+            raise ValueError('too_many_redirects')
+        except ValueError:
+            raise
         except requests.exceptions.HTTPError as e:
-            if e.response is not None and e.response.status_code==403: raise
+            if e.response is not None and e.response.status_code in (401,403,429): raise
             if attempt<retries-1: time.sleep((attempt+1)*0.5)
             else: raise
+        except ValueError:
+            raise
         except Exception:
             if attempt<retries-1: time.sleep((attempt+1)*0.5)
             else: raise
 def page_title(soup):
-    n=soup.select_one('h1') or soup.select_one('meta[property="og:title"]') or soup.select_one('title')
+    n=soup.select_one('h1')
+    if not n or n.get_text(' ',strip=True) in {'登录','注册','登录账号','请先登录','登入','搜索','Login'}:
+        n=soup.select_one('meta[property="og:title"]') or soup.select_one('title')
+    if n and n.name=='title' and n.get_text(strip=True).endswith('动漫屋'):
+        return clean_title(re.sub(r'漫画_.*(?:连载中|已完结|在线漫画).*动漫屋\Z','',n.get_text(strip=True)))
     return clean_title(str(n.get('content') if n and n.name=='meta' else n.get_text(' ') if n else ''))
 def cover(soup,base):
     for sel,attr in [('meta[property="og:image"]','content'),('meta[name="twitter:image"]','content'),('img.cover','src'),('img[class*="cover"]','src')]:
@@ -192,33 +214,57 @@ def clean_chapter_title(value):
     value=re.sub(r'\s+like\s*\d+(?:\s+#\d+)?\s*$','',value,flags=re.I)
     return value.strip()
 def chapters(soup,detail):
-    values=[]; seen=set()
+    values=[]; seen={}
+    if host(detail)==publisher.KUA_HOST:
+        return publisher.free_episodes(soup,detail)
     # A work identifier appearing in the detail URL must remain present in its
     # chapter URLs.  This rejects recommendation cards from another comic.
+    if host(detail)==reader.EPISODE_HOST and reader.title_no(detail):
+        return reader.episode_catalog(soup,detail,None)
     detail_ids=re.findall(r'(?<!\d)(\d{4,})(?!\d)',urlparse(detail).path)
-    for a in soup.select('a[href]'):
+    anchors=soup.select('a[href]')
+    if host(detail)=='dm5.com':
+        anchors=soup.select('ul.chapteritem a[href]')
+    for a in anchors:
         title=clean_chapter_title(a.get_text(' ',strip=True)); url=urljoin(detail,str(a.get('href','')))
         if host(url)!=host(detail) or url==detail or BAD_PATH.search(url) or not (CHAPTER.search(title) or re.search(r'/(?:chapter|chap|read|viewer|episode)/',url,re.I)): continue
-        if detail_ids and not any(token in urlparse(url).path for token in detail_ids): continue
-        if url not in seen: seen.add(url); values.append((title or url,url))
+        if host(detail)==reader.ROUTE_HOST:
+            if not re.fullmatch(r'/read/\d+/[^/]+/?',urlparse(url).path) or 'ch' not in a.get('class',[]):continue
+            if values and urlparse(url).path.split('/')[2] != urlparse(values[0][1]).path.split('/')[2]:
+                continue
+        if host(detail) not in (reader.ROUTE_HOST,'dm5.com') and detail_ids and not any(token in urlparse(url).path for token in detail_ids): continue
+        key=reader.normalize(url)
+        if key not in seen:
+            seen[key]=len(values); values.append((title or url,url))
+        elif CHAPTER.search(title):
+            j=seen[key]
+            if not CHAPTER.search(values[j][0]): values[j]=(title,url)
     return values
 def chapter_order_audit(values):
     numbers=[]
-    for title,_ in values:
-        match=re.search(r'第\s*(\d+)\s*[话話章回集]',title)
+    for title,link in values:
+        episode=reader.number(link) if host(link)==reader.EPISODE_HOST else None
+        if episode is not None:
+            numbers.append(episode)
+            continue
+        match=re.search(r'第\s*(\d+)(?:\.\d+)?\s*[话話章回集]',title)
         if match: numbers.append(int(match.group(1)))
     unique=sorted(set(numbers))
     ascending=all(numbers[i]<=numbers[i+1] for i in range(len(numbers)-1)) if numbers else False
     descending=all(numbers[i]>=numbers[i+1] for i in range(len(numbers)-1)) if numbers else False
     span=(unique[-1]-unique[0]+1) if unique else 0
     coverage=(len(unique)/span) if span else 0.0
+    require_series=any(host(link)==reader.EPISODE_HOST for _,link in values)
+    contiguous=not require_series or (len(unique)==len(values) and unique[0]==1 and coverage==1)
     return {'numberedCount':len(numbers),'firstNumber':numbers[0] if numbers else None,
             'lastNumber':numbers[-1] if numbers else None,'minimumNumber':unique[0] if unique else None,
             'maximumNumber':unique[-1] if unique else None,'direction':'ascending' if ascending else 'descending' if descending else 'mixed',
             'monotonic':ascending or descending,'coverage':round(coverage,4),
-            'complete':len(numbers)>=3 and (ascending or descending) and unique[0]<=3 and coverage>=0.80}
+            'complete':contiguous and len(numbers)>=3 and (ascending or descending) and unique[0]<=3 and coverage>=0.80}
 def images(body,base):
     soup=BeautifulSoup(body,'lxml'); values=[]; seen=set()
+    if host(base)==reader.ROUTE_HOST:
+        return reader.route_pages(soup,base)
     for img in soup.select('img,source'):
         marker=' '.join([img.name,str(img.get('id') or ''),str(img.get('class') or ''),str(img.get('alt') or '')])
         # Viewer thumbnail strips often contain the first pages of another or
@@ -333,17 +379,28 @@ def search_diy(session, title, language, limit, *, web=False, strict=False):
     return diverse_urls(results, limit)
 
 
+def catalog_chapters(session,soup,url):
+    if host(url)==reader.EPISODE_HOST:
+        return reader.episode_catalog(soup,url,lambda page:fetch(session,page,url,retries=1))
+    return chapters(soup,url)
+
+
 def audit(s,work,url):
     base={'workId':work['id'],'language':work['language'],'category':work.get('category',''),
           'queryTitle':work['canonicalTitle'],'detailUrl':url,'domain':host(url),'policyVersion':POLICY_VERSION}
     try:
+        if not url.startswith("https://"):
+            return {**base,'matchedTitle':'','chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['https_required']}
         if base['domain'] in BLOCKED_DOMAINS or search_blocked(url) or NON_COMIC_PATH.search(url):
             return {**base,'matchedTitle':'','chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['non_comic_source']}
         body=fetch(s,url); soup=BeautifulSoup(body,'lxml'); title=page_title(soup); base['matchedTitle']=title
         if not same_title(work['canonicalTitle'],title,work['language']): return {**base,'chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['title_identity_mismatch']}
-        ch=chapters(soup,url)
+        ch=catalog_chapters(s,soup,url)
         if not ch: return {**base,'chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['no_chapters']}
         order_audit=chapter_order_audit(ch)
+        if not order_audit['complete']:
+            return {**base,'chapterCount':len(ch),'chapterOrder':order_audit,'samples':[],
+                    'status':'rejected','rejectionReasons':['chapter_order_or_completeness_gate_failed']}
         # Most comic sites render the newest chapter first.  The published
         # manifest is an app-facing reading order and must start at chapter 1;
         # keep the detected source direction as audit evidence while reversing
@@ -358,12 +415,18 @@ def audit(s,work,url):
         # of earlier readable chapters because the final link is broken.
         original_chapter_count=len(ch); latest_probe=None; latest_index=len(ch)-1
         probe_range=list(range(len(ch)-1,max(-1,len(ch)-21),-1))
+        images_for_latest={}
         def probe_chapter(probe_index):
             chapter_title,chapter_url=ch[probe_index]
             try:
-                chapter_body=fetch(s,chapter_url,url); found=images(chapter_body,chapter_url)
+                chapter_body=fetch(s,chapter_url,url,retries=1); found=images(chapter_body,chapter_url)
+            except requests.exceptions.HTTPError as ex:
+                if ex.response is not None and ex.response.status_code in (403,429):
+                    raise
+                found=[]
             except Exception:
                 found=[]
+            images_for_latest[chapter_url]=found
             return probe_index,{'position':'latest','chapterTitle':chapter_title,'chapterUrl':chapter_url,
                    'imageCount':len(found),'readable':len(found)>=MIN_IMAGES,
                    'firstImageUrl':found[0] if found else ''},set(found)
@@ -387,10 +450,11 @@ def audit(s,work,url):
             if pos=='latest' and latest_probe and latest_probe[0]['chapterUrl']==chapter_url:
                 sample,found_set=latest_probe
             else:
-                chapter_body=fetch(s,chapter_url,url); found=images(chapter_body,chapter_url);found_set=set(found)
+                chapter_body=fetch(s,chapter_url,url,retries=1); found=images(chapter_body,chapter_url);found_set=set(found)
                 sample={'position':pos,'chapterTitle':chapter_title,'chapterUrl':chapter_url,
                         'imageCount':len(found),'readable':len(found)>=MIN_IMAGES,
                         'firstImageUrl':found[0] if found else ''}
+            sample['_orderedImages']=list(found) if pos!='latest' else images_for_latest[sample['chapterUrl']]
             samples.append(sample);image_sets.append(found_set)
         # Static decorations and recommendation thumbnails repeat between
         # chapters. Real comic pages must provide substantially different image
@@ -402,15 +466,24 @@ def audit(s,work,url):
                 union=image_sets[left]|image_sets[right]
                 overlaps.append(len(image_sets[left]&image_sets[right])/len(union) if union else 1.0)
         content_varies=bool(overlaps) and max(overlaps)<0.50
-        readable=all(x['readable'] for x in samples) and distinct_chapters and content_varies
+        panel_sets=[]
+        for sample in samples:
+            urls=sample.pop('_orderedImages',[])
+            if sample['readable']:
+                sample.update(reader.prove(s,sample['chapterUrl'],urls))
+            panel_sets.append(set(sample.get('panelHashes',[])))
+        true_panels=all(len(group)>=2 for group in panel_sets) and all(
+            group-other for i,group in enumerate(panel_sets) for j,other in enumerate(panel_sets) if i!=j)
+        readable=true_panels and all(x['readable'] for x in samples) and distinct_chapters and content_varies
         ok=readable and order_audit['complete']
         reasons=[]
+        if not true_panels: reasons.append('missing_or_repeated_image_bytes')
         if not readable: reasons.append('chapter_identity_or_content_variation_gate_failed')
         if not order_audit['complete']: reasons.append('chapter_order_or_completeness_gate_failed')
         chapter_manifest=[{'title':chapter_title,'url':chapter_url} for chapter_title,chapter_url in ch]
         order_audit={**order_audit,'sourceChapterCount':original_chapter_count,
                      'publishedChapterCount':len(ch),'inaccessibleTailSkipped':inaccessible_tail}
-        return {**base,'matchedTitle':title,'coverUrl':cover(soup,url),'chapterCount':len(ch),'chapters':chapter_manifest,'chapterOrder':order_audit,'samples':samples,
+        return {**base,'matchedTitle':title,'coverUrl':cover(soup,url),'panelProofVersion':1,'chapterCount':len(ch),'chapters':chapter_manifest,'chapterOrder':order_audit,'samples':samples,
                 'status':'verified' if ok else 'rejected','rejectionReasons':reasons}
     except Exception as exc: return {**base,'matchedTitle':'','chapterCount':0,'samples':[],'status':'unreachable','rejectionReasons':[f'{type(exc).__name__}: {exc}']}
 def main():

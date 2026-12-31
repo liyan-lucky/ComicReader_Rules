@@ -7,7 +7,7 @@ from pathlib import Path
 import requests
 import audit_category_sources as engine
 
-NUMBER = re.compile(r"第\s*(\d+)\s*[话話章回集]")
+NUMBER = re.compile(r"第\s*(\d+)(?:\.\d+)?\s*[话話章回集]")
 
 def replay(item: dict) -> dict:
     session = requests.Session()
@@ -19,10 +19,12 @@ def replay(item: dict) -> dict:
     numbers = []
     try:
         body = engine.fetch(session, item["detailUrl"])
-        chapters = engine.chapters(engine.BeautifulSoup(body, "lxml"), item["detailUrl"])
+        chapters = engine.catalog_chapters(session, engine.BeautifulSoup(body, "lxml"), item["detailUrl"])
         numbers = [int(m.group(1)) for title, _ in chapters if (m := NUMBER.search(title))]
     except Exception:
         chapters = []
+    if engine.host(item['detailUrl'])==engine.reader.EPISODE_HOST:
+        numbers=[n for _,u in chapters if (n:=engine.reader.number(u)) is not None]
     ascending = all(numbers[i] <= numbers[i + 1] for i in range(len(numbers) - 1)) if numbers else False
     descending = all(numbers[i] >= numbers[i + 1] for i in range(len(numbers) - 1)) if numbers else False
     gaps = sum(max(0, abs(numbers[i + 1] - numbers[i]) - 1) for i in range(len(numbers) - 1))

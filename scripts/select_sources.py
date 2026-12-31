@@ -11,28 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from title_normalization import identity_key
-from audit_category_sources import POLICY_VERSION
-
-
-def valid_audit(item: dict, min_images: int = 8) -> bool:
-    samples = item.get("samples", [])
-    positions = {sample.get("position") for sample in samples if isinstance(sample, dict)}
-    if item.get("policyVersion") != POLICY_VERSION:
-        return False
-    if item.get("status") != "verified" or int(item.get("chapterCount") or 0) <= 0:
-        return False
-    chapters = item.get("chapters", [])
-    if len(chapters) != int(item.get("chapterCount") or 0):
-        return False
-    chapter_urls = [str(chapter.get("url", "")) for chapter in chapters if isinstance(chapter, dict)]
-    if len(chapter_urls) != len(chapters) or len(chapter_urls) != len(set(chapter_urls)):
-        return False
-    if not {"first", "middle", "latest"}.issubset(positions):
-        return False
-    if any(not sample.get("readable") or int(sample.get("imageCount") or 0) < min_images for sample in samples):
-        return False
-    host = (urlparse(str(item.get("detailUrl", ""))).hostname or "").lower().removeprefix("www.")
-    return bool(host and host == str(item.get("domain", "")).lower().removeprefix("www."))
+from source_contract import POLICY_VERSION, valid_audit
 
 
 def title_matches(item: dict) -> bool:
@@ -65,8 +44,9 @@ def choose(audits: list[dict]) -> dict:
             "category": item.get("category", ""),
             "domain": item["domain"], "detailUrl": item["detailUrl"], "coverUrl": item.get("coverUrl", ""),
             "verifiedChapterCount": item["chapterCount"], "chapters": item.get("chapters", []), "samples": item["samples"],
+            **({"panelProofVersion":1} if item.get("panelProofVersion")==1 else {}),
             "validationPolicy": item["policyVersion"], "chapterOrder": item.get("chapterOrder", {})} for item in candidates]
-        normalized.sort(key=lambda item: (item["verifiedChapterCount"], sum(x["imageCount"] for x in item["samples"]), item["detailUrl"]), reverse=True)
+        normalized.sort(key=lambda item: (item.get('panelProofVersion')==1, item["verifiedChapterCount"], sum(x["imageCount"] for x in item["samples"]), item["detailUrl"]), reverse=True)
         verified_candidates.extend(normalized)
         selected.append({**normalized[0], "candidateCount": len(normalized), "selectionReason": "highest_verified_chapter_count_before_domain_replay"})
     return {"schema": "comic_best_sources_v2", "generatedAt": datetime.now(timezone.utc).isoformat(),

@@ -44,6 +44,14 @@ jobs:
         run: python scripts/validate_online_title_catalog.py --catalog catalog/catalog.zh-Hans.json --minimum-items 30000 --output generated/v3/release_audit.zh-Hans.json
       - name: Package complete catalog for existing HarmonyOS clients
         run: python scripts/build_app_catalog_transport.py --catalog catalog/catalog.zh-Hans.json --output catalog/catalog.app.zh-Hans.json
+      - name: 禁止书目丢失和直连书静默降级
+        run: python scripts/validate_catalog_continuity.py --before "$RUNNER_TEMP/previous-catalog.json" --after catalog/catalog.zh-Hans.json --compact catalog/catalog.app.zh-Hans.json --report "$RUNNER_TEMP/source-continuity.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-continuity
+          path: ${{ runner.temp }}/source-continuity.json
+          if-no-files-found: warn
       - name: Publish manifest only when the index changed
         run: python scripts/update_manifest.py --only-if-changed --section catalog --tag "online-v1-$(date -u +%Y%m%d%H%M%S)" --language-code zh-Hans --language-name 简体中文
       - name: Commit online catalog

@@ -2,6 +2,12 @@ name: 02 分类增量搜索处理
 run-name: "02 分类增量搜索处理"
 on:
   workflow_dispatch:
+    inputs:
+      health_mode:
+        type: choice
+        description: 已发布来源轮检范围（保持原有目录）
+        default: rotate
+        options: [rotate, routes]
   schedule:
     - cron: '13 20 * * *'
 permissions: {contents: write, actions: write}
@@ -66,6 +72,7 @@ jobs:
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
       - name: 启动 SearXNG 站内及全网备用搜索
+        continue-on-error: true
         run: bash scripts/start_diy_search.sh
       - name: 恢复本类逐书检查点
         uses: actions/cache@v4
@@ -93,7 +100,7 @@ jobs:
     needs: [plan, category_pipeline]
     if: '!cancelled() && needs.plan.result == ''success'''
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     outputs:
       pending: ${{ steps.cycle.outputs.pending }}
     steps:
@@ -109,6 +116,14 @@ jobs:
         run: |
           mkdir -p state generated/v3/audits generated/v3/best
           python scripts/safe_merge_artifacts.py merged .
+      - name: 按日轮检已发布来源（无新增也检查，失败保留旧证据）
+        id: health
+        continue-on-error: true
+        env: {HEALTH_MODE: '${{ inputs.health_mode || ''rotate'' }}'}
+        run: python scripts/refresh_sources.py --mode "$HEALTH_MODE" --output health/reader.jsonl --budget 1200 --apply
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: published-reader-health, path: health/, if-no-files-found: warn}
       - name: 重新生成各分类最佳源文件（确保rejected含domain字段）
         run: |
           for f in generated/v3/audits/*.jsonl; do

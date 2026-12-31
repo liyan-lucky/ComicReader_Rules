@@ -44,6 +44,7 @@ def load_verified_sources(path: Path) -> dict[str, list[dict]]:
         return {}
     doc = json.loads(path.read_text(encoding="utf-8-sig"))
     results: dict[str, list[dict]] = {}
+    from source_contract import valid_audit
     for source in doc.get("verifiedCandidates", doc.get("selected", [])):
         work_id = str(source.get("workId", ""))
         if not work_id:
@@ -54,9 +55,13 @@ def load_verified_sources(path: Path) -> dict[str, list[dict]]:
             continue
         if int(source.get('verifiedChapterCount') or 0) <= 0 or len(source.get('chapters', [])) != int(source['verifiedChapterCount']):
             continue
+        if 'panelProofVersion' in source and not valid_audit({
+                **source, 'status':'verified','policyVersion':source['validationPolicy'],
+                'chapterCount':source['verifiedChapterCount']}):
+            continue
         results.setdefault(work_id, []).append(source)
     for group in results.values():
-        group.sort(key=lambda item: int(item.get("verifiedChapterCount") or 0), reverse=True)
+        group.sort(key=lambda item: (item.get('panelProofVersion')==1, int(item.get("verifiedChapterCount") or 0)), reverse=True)
     return results
 
 
@@ -68,7 +73,7 @@ def index_verified_titles(by_work):
             if name and source.get('language') == 'zh-Hans':
                 by_title.setdefault(name, []).append(source)
     for key, group in by_title.items():
-        ranked = sorted(group, key=lambda source: (-int(source['verifiedChapterCount']), source['detailUrl']))
+        ranked = sorted(group, key=lambda source: (source.get('panelProofVersion')!=1,-int(source['verifiedChapterCount']), source['detailUrl']))
         unique = {}
         for row in ranked:
             unique.setdefault(row['detailUrl'], row)
