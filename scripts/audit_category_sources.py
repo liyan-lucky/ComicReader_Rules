@@ -227,6 +227,12 @@ def chapters(soup,detail):
         return reader.episode_catalog(soup,detail,None)
     detail_ids=re.findall(r'(?<!\d)(\d{4,})(?!\d)',urlparse(detail).path)
     anchors=soup.select('a[href]')
+    # Read the chapter table first. Header shortcuts to the newest/first issue
+    # must not take its place ahead of an otherwise ordered list.
+    if host(detail)=='hlgmh.com':
+        anchors=soup.select('.mcd-catalog a[href]') or anchors
+    if host(detail)=='ac.qq.com':
+        anchors=soup.select('.works-chapter-list a[href]') or anchors
     if host(detail)=='dm5.com':
         anchors=soup.select('ul.chapteritem a[href]')
     for a in anchors:
@@ -236,7 +242,10 @@ def chapters(soup,detail):
             if not re.fullmatch(r'/read/\d+/[^/]+/?',urlparse(url).path) or 'ch' not in a.get('class',[]):continue
             if values and urlparse(url).path.split('/')[2] != urlparse(values[0][1]).path.split('/')[2]:
                 continue
-        if host(detail) not in (reader.ROUTE_HOST,'dm5.com') and detail_ids and not any(token in urlparse(url).path for token in detail_ids): continue
+        if host(detail)=='ac.qq.com':
+            work=re.fullmatch(r'/Comic/comicInfo/id/(\d+)/?',urlparse(detail).path,re.I)
+            if not work or not re.fullmatch(r'/ComicView/index/id/'+work[1]+r'/cid/\d+/?',urlparse(url).path,re.I):continue
+        elif host(detail) not in (reader.ROUTE_HOST,'dm5.com') and detail_ids and not any(token in urlparse(url).path for token in detail_ids): continue
         key=reader.normalize(url)
         if key not in seen:
             seen[key]=len(values); values.append((title or url,url))
@@ -252,6 +261,9 @@ def chapter_order_audit(values):
             numbers.append(episode)
             continue
         match=re.search(r'第\s*(\d+)(?:\.\d+)?\s*[话話章回集]',title)
+        if not match and host(link)==publisher.KUA_HOST and re.fullmatch(r'/web/comic/\d+/?',urlparse(link).path):
+            # Some official episode titles use "001契约结婚" without the 第/话 wrappers.
+            match=re.match(r'^(\d{3})(?![\d.])',title)
         if match: numbers.append(int(match.group(1)))
     unique=sorted(set(numbers))
     ascending=all(numbers[i]<=numbers[i+1] for i in range(len(numbers)-1)) if numbers else False
@@ -267,6 +279,8 @@ def chapter_order_audit(values):
             'complete':contiguous and len(numbers)>=3 and (ascending or descending) and unique[0]<=3 and coverage>=0.80}
 def images(body,base):
     soup=BeautifulSoup(body,'lxml'); values=[]; seen=set()
+    if host(base)==publisher.KUA_HOST:
+        return publisher.public_panels(soup,base)
     if host(base)==reader.ROUTE_HOST:
         return reader.route_pages(soup,base)
     # Mirror the App rule for this viewer: unrelated recommendations use the

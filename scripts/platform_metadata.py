@@ -40,6 +40,39 @@ def parameter_map(text, start):
     return table
 
 
+def public_panels(doc,url):
+    """Only the current, explicitly free viewer. Never evaluate embedded JavaScript."""
+    page=urlsplit(url)
+    if site(url)!=KUA_HOST or page.scheme!='https' or not re.fullmatch(r'/web/comic/[1-9]\d{0,12}/?',page.path):
+        return []
+    for script in doc.find_all('script'):
+        text=script.string or ''
+        if len(text)>3000000 or 'window.__NUXT__' not in text:continue
+        series=re.search(r'\bcomic_info:\{id:([^,}]+),[^{}]{0,1500}?\bcomic_images:\[',text)
+        if not series:continue
+        variables=parameter_map(text,series.start())
+        key=literal(series[1],variables)
+        if type(key)!=int or key!=int(page.path.rstrip('/').split('/')[-1]):return []
+        end=text.find(']',series.end())
+        if end<0:return []
+        flags=text[end+1:].split('}',1)[0][:1500]
+        access={k:literal(v,variables)for k,v in re.findall(
+            r',(is_pay_comic|need_vip|locked|is_free|is_vip_exclusive):([\w$]+)(?=,|$)',flags)}
+        if access.get('is_free') is not True or any(access.get(k) is not False for k in
+                ('is_pay_comic','need_vip','locked','is_vip_exclusive')):
+            return []
+        panels=[]
+        for entry in text[series.end():end].split('},{'):
+            token=re.search(r'(?:^|[,{])url:("(?:\\.|[^"\\])*"|[\w$]+)(?=,|}|$)',entry)
+            image=literal(token[1],variables) if token else None
+            if not isinstance(image,str) or len(image)>4096 or not re.fullmatch(
+                    r'https://(?:[a-z0-9-]+\.)*(?:kkmh\.com|kuaikanmanhua\.com)/[^\s\\#]+',image):
+                return []
+            panels.append(image)
+        return panels if len(panels)==len(set(panels)) and len(panels)<=1500 else []
+    return []
+
+
 def free_episodes(doc,url):
     """Only explicit public/free episodes of the exact series, never unlocks."""
     if site(url)!=KUA_HOST or not re.fullmatch(r"/web/topic/\d+/?",urlsplit(url).path):

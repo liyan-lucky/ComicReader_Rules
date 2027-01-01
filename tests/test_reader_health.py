@@ -206,6 +206,22 @@ def test_publisher_directory_filters_login_and_recommendations():
     assert len(engine.chapters(qq,"https://ac.qq.com/Comic/comicInfo/id/1001"))==1
 
 
+def test_shortcuts_do_not_reorder_real_catalog_or_leak_other_titles():
+    def row(i):
+        return f'<a href="/chapter/1001/{i}">第{i}话</a>'
+    listing=doc(row(1)+row(3)+'<div class="mcd-catalog">'+''.join(row(n)for n in (3,2,1))+'</div>')
+    directory=engine.chapters(listing,'https://hlgmh.com/comic/1001')
+    assert engine.chapter_order_audit(directory)['direction']=='descending'
+    assert len(directory)==3
+    other=doc('<a href="/ComicView/index/id/10012/cid/11">第1话</a>')
+    assert not engine.chapters(other,'https://ac.qq.com/Comic/comicInfo/id/1001')
+    import platform_metadata as listing
+    public=[(f'{n:03}章节',f'https://www.{listing.KUA_HOST}/web/comic/{100000+n}')for n in (1,2,3)]
+    assert engine.chapter_order_audit(public)['complete']
+    assert not engine.chapter_order_audit(public[::-1][:1]+public[:2])['complete']
+    assert not engine.chapter_order_audit([(x.replace('003','007'),y) for x,y in public])['complete']
+
+
 def test_public_listing_never_admits_locked_or_other_series_episodes():
     import platform_metadata as listing
     entry='https://www.'+listing.KUA_HOST+'/web/topic/3'
@@ -251,6 +267,23 @@ def test_real_hints_are_title_index_only():
     assert origin
     with origin.open(encoding='utf-8-sig') as source:
         assert all('_hint'not in json.loads(line) for line in source if line.strip())
+
+
+def test_public_viewer_only_accepts_current_free_chapter_assets():
+    import platform_metadata as listing
+    page='https://www.'+listing.KUA_HOST+'/web/comic/88'
+    asset='https://tn1.kkmh.com/pages/001.webp'
+    body=('<script>window.__NUXT__=(function(a,b,e,x){return {comic_info:{id:e,title:"1",'
+          'comic_images:[{width:800,url:x},{width:800,url:"https://tn1.kkmh.com/002.webp"}],'
+          'is_pay_comic:a,need_vip:a,locked:a,is_free:b,is_vip_exclusive:a},other:{is_free:b}}'
+          '}('+f'false,true,88,"{asset}"))</script><img src="/rec.jpg">')
+    assert engine.images(body,page)==[asset,'https://tn1.kkmh.com/002.webp']
+    assert not engine.images(body,page+'1')
+    for key in ('is_pay_comic','need_vip','locked','is_vip_exclusive'):
+        assert not engine.images(body.replace(key+':a',key+':b'),page)
+    for change in (('is_free:b','is_free:a'),('is_free:b','unknown:b'),('tn1.kkmh.com','kkmh.com.bad.test'),
+                   ('url:x','url:fetch(y)'),('comic_images','recommendations')):
+        assert not engine.images(body.replace(*change),page)
 
 
 def test_public_free_items_have_identity_without_login():
