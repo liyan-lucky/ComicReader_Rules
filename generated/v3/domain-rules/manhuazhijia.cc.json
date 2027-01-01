@@ -1,0 +1,35 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "manhuazhijia_cc",
+  "domain": "manhuazhijia.cc",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a.action-btn",
+    "a.chapter-item",
+    "*.action-group a[href]",
+    "*.chapters-grid a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "img.manga-img",
+    "*.img-placeholder img"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "a2ca0ab59ff49804"
+  ],
+  "replayWorkCount": 1,
+  "availableWorkCount": 1,
+  "failures": [],
+  "status": "verified"
+}

@@ -1,7 +1,7 @@
 {
   "schema": "womh_comic_rules_index_v1",
-  "version": "20261231195830",
-  "updatedAt": "2026-12-31T19:58:30.304055+00:00",
+  "version": "20270101020723",
+  "updatedAt": "2027-01-01T02:07:23.957747+00:00",
   "language": {
     "code": "zh-Hans",
     "name": "简体中文"
@@ -2603,6 +2603,92 @@
       }
     },
     {
+      "id": "dm5_com",
+      "name": "dm5.com 已验证公开源",
+      "description": "由 7 部作品首/中/末章回放验证；每域一条规则。",
+      "homepage": "https://dm5.com",
+      "searchUrl": "",
+      "searchMethod": "url-only",
+      "searchItemRegex": "<a[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{1,240}?)<\\/a>",
+      "searchTitleGroups": [
+        2
+      ],
+      "searchUrlGroups": [
+        1
+      ],
+      "searchCoverGroups": [],
+      "searchResultIsChapter": false,
+      "searchFilterByKeyword": true,
+      "detailChapterRegex": "<a(?=[^>]*class=[\"\\'][^\"\\']*\\bbtn\\-2\\b[^\"\\']*[\"\\'])[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{0,280}?)<\\/a>",
+      "detailChapterTitleGroups": [
+        2
+      ],
+      "detailChapterUrlGroups": [
+        1
+      ],
+      "detailChapterFilter": true,
+      "readerImageRegex": "<img(?=[^>]*class=[\"\\'][^\"\\']*\\bload\\-src\\b[^\"\\']*[\"\\'])[^>]+(?:data-original|data-src|data-lazy-src|data-url|src|srcset)=[\"\\']([^\"\\']+)[\"\\'][^>]*>",
+      "readerImageGroups": [
+        1
+      ],
+      "userAgent": "Mozilla/5.0 (Linux; HarmonyOS; Mobile) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36 ComicReader",
+      "referer": "https://dm5.com/",
+      "maxReaderPages": 12,
+      "license": "MIT",
+      "sourceType": "verified-public-domain-rule",
+      "compliance": {
+        "publicOnly": true,
+        "noLoginRequired": true,
+        "noPaymentBypass": true,
+        "noCaptchaBypass": true
+      },
+      "domainApplicabilityList": [
+        "dm5.com"
+      ],
+      "audit": {
+        "schema": "comic_domain_rule_v1",
+        "id": "dm5_com",
+        "domain": "dm5.com",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [
+          "a",
+          "a.btn-2",
+          "a.btn-3",
+          "* a[href]",
+          "*.bottom a[href]"
+        ],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [
+          "* img",
+          "img.load-src"
+        ],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "4a75b8e1af2013b5",
+          "7f35d2cadeb5b9f3",
+          "a8cac732ecdbde64",
+          "eec55f342bb2ce84",
+          "8856a074f8de62b6",
+          "d9f31ab3858b447a",
+          "3ea0115c16ca57ac"
+        ],
+        "replayWorkCount": 7,
+        "availableWorkCount": 7,
+        "failures": [],
+        "status": "verified"
+      }
+    },
+    {
       "id": "dongman_qq_com",
       "name": "dongman.qq.com 已验证公开源",
       "description": "由 3 部作品首/中/末章回放验证；每域一条规则。",
@@ -3153,20 +3239,20 @@
         ],
         "verifiedWorkIds": [
           "7a4d0ea13031e784",
-          "5ab3716ae33cd036",
-          "af35c6adc1f57e17",
-          "e3e445b10adc1be7",
-          "dcbabb6e10824fdf",
-          "e436158347a5d98f",
-          "b45c84733fe4cd75",
-          "0b0934c873019d7a",
-          "7e9e98abea31f2af",
-          "93f55a4e8e423a11",
-          "4ef51d5dc2cc1e8b",
-          "1b08126b1c22fd47"
+          "89e021b66fa7f2ea",
+          "59b49ee283ab6d17",
+          "7b08f687ec33bac6",
+          "937f3f57a2ab4f30",
+          "630e761a7260f135",
+          "04eafbaf130f2d37",
+          "9a4132f4c26dc79a",
+          "22359c18645c8876",
+          "2a1e0ae63f37acb9",
+          "d88421ad167edd25",
+          "8855ed73c0abcb96"
         ],
         "replayWorkCount": 12,
-        "availableWorkCount": 90,
+        "availableWorkCount": 101,
         "failures": [],
         "status": "verified"
       }
@@ -4648,8 +4734,8 @@
           "a",
           "a.flex",
           "a.flex-1",
-          "*.flex a[href]",
-          "*.py-2 a[href]"
+          "*.py-2 a[href]",
+          "*.flex a[href]"
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
@@ -6623,6 +6709,85 @@
           "4bbf03a80f8e0cfc"
         ],
         "replayWorkCount": 2,
+        "failures": [],
+        "status": "verified"
+      }
+    },
+    {
+      "id": "manhuazhijia_cc",
+      "name": "manhuazhijia.cc 已验证公开源",
+      "description": "由 1 部作品首/中/末章回放验证；每域一条规则。",
+      "homepage": "https://manhuazhijia.cc",
+      "searchUrl": "",
+      "searchMethod": "url-only",
+      "searchItemRegex": "<a[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{1,240}?)<\\/a>",
+      "searchTitleGroups": [
+        2
+      ],
+      "searchUrlGroups": [
+        1
+      ],
+      "searchCoverGroups": [],
+      "searchResultIsChapter": false,
+      "searchFilterByKeyword": true,
+      "detailChapterRegex": "<a(?=[^>]*class=[\"\\'][^\"\\']*\\baction\\-btn\\b[^\"\\']*[\"\\'])[^>]+href=[\"\\']([^\"\\']+)[\"\\'][^>]*>([\\s\\S]{0,280}?)<\\/a>",
+      "detailChapterTitleGroups": [
+        2
+      ],
+      "detailChapterUrlGroups": [
+        1
+      ],
+      "detailChapterFilter": true,
+      "readerImageRegex": "<img(?=[^>]*class=[\"\\'][^\"\\']*\\bmanga\\-img\\b[^\"\\']*[\"\\'])[^>]+(?:data-original|data-src|data-lazy-src|data-url|src|srcset)=[\"\\']([^\"\\']+)[\"\\'][^>]*>",
+      "readerImageGroups": [
+        1
+      ],
+      "userAgent": "Mozilla/5.0 (Linux; HarmonyOS; Mobile) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36 ComicReader",
+      "referer": "https://manhuazhijia.cc/",
+      "maxReaderPages": 12,
+      "license": "MIT",
+      "sourceType": "verified-public-domain-rule",
+      "compliance": {
+        "publicOnly": true,
+        "noLoginRequired": true,
+        "noPaymentBypass": true,
+        "noCaptchaBypass": true
+      },
+      "domainApplicabilityList": [
+        "manhuazhijia.cc"
+      ],
+      "audit": {
+        "schema": "comic_domain_rule_v1",
+        "id": "manhuazhijia_cc",
+        "domain": "manhuazhijia.cc",
+        "languages": [
+          "zh-Hans"
+        ],
+        "policyVersion": "readability-v5",
+        "detailChapterSelectors": [
+          "a.action-btn",
+          "a.chapter-item",
+          "*.action-group a[href]",
+          "*.chapters-grid a[href]"
+        ],
+        "detailUrlAttribute": "href",
+        "readerImageSelectors": [
+          "img.manga-img",
+          "*.img-placeholder img"
+        ],
+        "readerImageAttributes": [
+          "data-original",
+          "data-src",
+          "data-lazy-src",
+          "data-url",
+          "src",
+          "srcset"
+        ],
+        "verifiedWorkIds": [
+          "a2ca0ab59ff49804"
+        ],
+        "replayWorkCount": 1,
+        "availableWorkCount": 1,
         "failures": [],
         "status": "verified"
       }
@@ -9050,8 +9215,8 @@
         ],
         "detailUrlAttribute": "href",
         "readerImageSelectors": [
-          "img.reader-page-image",
-          "*.reader-page-img img"
+          "*.reader-page-img img",
+          "img.reader-page-image"
         ],
         "readerImageAttributes": [
           "data-original",

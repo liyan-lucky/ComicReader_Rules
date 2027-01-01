@@ -1,0 +1,42 @@
+{
+  "schema": "comic_domain_rule_v1",
+  "id": "dm5_com",
+  "domain": "dm5.com",
+  "languages": [
+    "zh-Hans"
+  ],
+  "policyVersion": "readability-v5",
+  "detailChapterSelectors": [
+    "a",
+    "a.btn-2",
+    "a.btn-3",
+    "* a[href]",
+    "*.bottom a[href]"
+  ],
+  "detailUrlAttribute": "href",
+  "readerImageSelectors": [
+    "* img",
+    "img.load-src"
+  ],
+  "readerImageAttributes": [
+    "data-original",
+    "data-src",
+    "data-lazy-src",
+    "data-url",
+    "src",
+    "srcset"
+  ],
+  "verifiedWorkIds": [
+    "4a75b8e1af2013b5",
+    "7f35d2cadeb5b9f3",
+    "a8cac732ecdbde64",
+    "eec55f342bb2ce84",
+    "8856a074f8de62b6",
+    "d9f31ab3858b447a",
+    "3ea0115c16ca57ac"
+  ],
+  "replayWorkCount": 7,
+  "availableWorkCount": 7,
+  "failures": [],
+  "status": "verified"
+}
