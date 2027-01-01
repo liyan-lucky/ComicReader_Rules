@@ -7,6 +7,10 @@ on:
         type: choice
         options: [routes, rotate, full]
         default: routes
+      provider:
+        description: 可选，仅复查已发布目录中该域名的来源，例如 example.org；空白表示全部
+        type: string
+        default: ''
 permissions: {contents: read}
 concurrency: {group: public-reader-health, cancel-in-progress: false}
 jobs:
@@ -20,8 +24,8 @@ jobs:
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
       - name: 逐来源读首中末章，记录拒绝访问及未检查数
-        env: {SCOPE: '${{ inputs.scope }}'}
-        run: python scripts/refresh_sources.py --mode "$SCOPE" --budget 18720 --output report/evidence.jsonl
+        env: {SCOPE: '${{ inputs.scope }}', PROVIDER: '${{ inputs.provider }}'}
+        run: python scripts/refresh_sources.py --mode "$SCOPE" --provider "$PROVIDER" --budget 18720 --output report/evidence.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: source-health, path: report/, if-no-files-found: error}

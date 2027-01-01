@@ -180,6 +180,22 @@ def test_rotation_has_no_overlap_and_excludes_search_only():
     catalog={'categories':{'a':{'items':rows}}}
     by_day=[b['id']for j in range(21)for b,n,s in refresh.publisher_rows(catalog,j,21,'rotate')]
     assert len(by_day)==len(set(by_day))==30
+    assert len(list(refresh.publisher_rows(catalog,0,21,'full','example.org')))==30
+    assert not list(refresh.publisher_rows(catalog,0,21,'full','example.org.fake'))
+
+
+def test_provider_review_never_writes_or_succeeds_on_missing_provider(tmp_path,monkeypatch):
+    source=tmp_path/'catalog.json'
+    source.write_text(json.dumps({'version':'1','categories':{}}),encoding='utf8')
+    report=tmp_path/'output.jsonl'
+    args=['check','--mode','full','--catalog',str(source),'--output',str(report),
+          '--audits',str(tmp_path/'none'),'--provider','www.example.org']
+    monkeypatch.setattr(sys,'argv',args)
+    assert refresh.main()!=0
+    assert json.loads(report.with_suffix('.json').read_bytes())['provider']=='example.org'
+    monkeypatch.setattr(sys,'argv',args+['--apply'])
+    with pytest.raises(SystemExit):
+        refresh.main()
 
 
 def test_refresh_never_drops_chapters_or_overwrites_another_work(tmp_path):

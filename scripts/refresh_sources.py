@@ -18,12 +18,13 @@ ROOT=Path(__file__).resolve().parents[1]
 LANG='zh-Hans'
 
 
-def publisher_rows(catalog,slot,slots,mode):
+def publisher_rows(catalog,slot,slots,mode,provider=''):
     for category in catalog['categories'].values():
         for book in category["items"]:
             for index,source in enumerate(book["sources"]):
                 if not source.get("detailUrl"):
                     continue
+                if provider and engine.host(source['detailUrl'])!=provider:continue
                 if mode=="routes" and not needs_repair(source):continue
                 if mode=="rotate" and int(book["id"],16)%slots!=slot:continue
                 yield book,index,source
@@ -67,13 +68,17 @@ def main():
     parser.add_argument('--slot',type=int)
     parser.add_argument('--budget',type=int,default=3600)
     parser.add_argument('--apply',action='store_true')
+    parser.add_argument('--provider',default='',help='Only audit this exact catalog host (read-only).')
     args=parser.parse_args()
+    provider=args.provider.strip().lower().removeprefix('www.')
+    if args.provider.strip() and (not provider or args.apply):
+        parser.error('A provider filter requires a nonempty host and read-only mode.')
     if args.slots<1 or args.budget<1:parser.error("slots and budget must be positive")
     clock=datetime.now(timezone.utc)
     slot=clock.date().toordinal()%args.slots if args.slot is None else args.slot
     if not 0<=slot<args.slots:parser.error('invalid shard')
     snapshot=json.loads(args.catalog.read_bytes())
-    rows=list(publisher_rows(snapshot,slot,args.slots,args.mode))
+    rows=list(publisher_rows(snapshot,slot,args.slots,args.mode,provider))
     output=args.output
     output.parent.mkdir(parents=True,exist_ok=True)
     proofs={}; outcomes=Counter(); start=time.monotonic()
@@ -124,7 +129,7 @@ def main():
     updated=apply_proofs(args.audits,proofs) if args.apply else 0
     withheld=len(proofs)-updated if args.apply else 0
     done=sum(outcomes.values())
-    info=dict(version=snapshot["version"],mode=args.mode,slot=slot,slots=args.slots,
+    info=dict(version=snapshot["version"],mode=args.mode,provider=provider,slot=slot,slots=args.slots,
               expected=len(rows),checked=done,pending=len(rows)-done,outcomes=dict(outcomes),updated=updated,heldForReview=withheld,
               pausedProviders=sorted(paused),skippedByProvider=dict(skipped))
     output.with_suffix('.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -132,7 +137,7 @@ def main():
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],'a',encoding='utf8') as f:
             print("### 已发布来源复查",json.dumps(info,ensure_ascii=False),sep="\n\n",file=f)
-    if done<len(rows) or withheld or (rows and not outcomes["readable"]) or (args.mode!='rotate' and done!=outcomes['readable']):
+    if (provider and not rows) or done<len(rows) or withheld or (rows and not outcomes["readable"]) or (args.mode!='rotate' and done!=outcomes['readable']):
         print('::warning::Incomplete or empty health sample; retaining last known good data.')
         return 1
     return 0
