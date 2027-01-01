@@ -184,6 +184,15 @@ def test_rotation_has_no_overlap_and_excludes_search_only():
     assert not list(refresh.publisher_rows(catalog,0,21,'full','example.org.fake'))
 
 
+def test_health_report_distinguishes_complete_but_unreadable_from_unfinished():
+    report=dict(mode='full',provider='',expected=28,checked=28,pending=0,heldForReview=0,
+                outcomes={'readable':25,'chapter_gate':3})
+    assert refresh.health_failures(report)==['3/28 checked sources failed the reading checks']
+    assert not refresh.health_failures(dict(report,mode='rotate'))
+    assert refresh.health_failures(dict(report,mode='rotate',expected=30,pending=2))==['2 sources were not checked']
+    assert refresh.health_failures(dict(report,mode='rotate',heldForReview=2))
+
+
 def test_provider_review_never_writes_or_succeeds_on_missing_provider(tmp_path,monkeypatch):
     source=tmp_path/'catalog.json'
     source.write_text(json.dumps({'version':'1','categories':{}}),encoding='utf8')
@@ -327,6 +336,21 @@ def test_gate_consults_real_image_probe_for_middle(monkeypatch):
     outcome=monitor.probe(Mock(),{'language':'zh-Hans','title':'斗破苍穹'},['https://test.invalid/works/1'])
     assert outcome['titleMatched'] and outcome['hasChapters'] and not outcome['sampleReadable']
     fake.assert_called_once()
+    assert outcome['attempts'][0]['outcome']=='image_proof_failed'
+
+
+def test_probe_budget_uses_distinct_sites_and_never_credits_an_unreturned_url(monkeypatch):
+    import verify_search_coverage as monitor
+    inspect=Mock(side_effect=['title_mismatch','image_restricted','readable'])
+    monkeypatch.setattr(monitor,'inspect_detail',inspect)
+    cache={}
+    links=['https://one.invalid/1','https://one.invalid/1','https://one.invalid/2',
+           'https://two.invalid/1','https://three.invalid/1']
+    first=monitor.probe(Mock(),{},links,cache)
+    assert first['sampleReadable'] and [a['host']for a in first['attempts']]==['one.invalid','two.invalid','three.invalid']
+    assert not monitor.probe(Mock(),{},links[:2],cache)['sampleReadable']
+    assert not monitor.probe(Mock(),{},[],cache)['sampleReadable']
+    assert inspect.call_count==3
 
 
 def test_source_retry_preserves_release_and_respects_cooldown():

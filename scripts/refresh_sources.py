@@ -58,6 +58,21 @@ def apply_proofs(directory,proofs):
     return len(proofs)-len(remaining)
 
 
+def health_failures(report):
+    """Keep strict gate decisions independent from how many probes actually ran."""
+    issues=[]
+    if report['provider'] and not report['expected']:
+        issues.append('No published sources for this provider and scope')
+    if report['pending']:
+        issues.append(f"{report['pending']} sources were not checked")
+    if report['heldForReview']:
+        issues.append(f"{report['heldForReview']} refreshes held for manual review")
+    failed=report['checked']-report['outcomes'].get('readable',0)
+    if failed and (report['mode']!='rotate' or failed==report['checked']):
+        issues.append(f"{failed}/{report['checked']} checked sources failed the reading checks")
+    return issues
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--catalog',type=Path,default=ROOT/f'catalog/catalog.{LANG}.json')
@@ -121,6 +136,7 @@ def main():
                           previous=len(s.get("chapters",[])),reasons=check.get("rejectionReasons",[]),
                           routeRebind=check.get('routeRebind'),
                           imageCounts=[x.get("imageCount",0)for x in check.get("samples",[])],
+                          order=check.get('chapterOrder',{}),
                           imageErrors=[x.get("imageErrors",[])for x in check.get("samples",[])],
                           proofCounts=[len(x.get('panelHashes',[]))for x in check.get('samples',[])])
             print(json.dumps(evidence,ensure_ascii=False),file=out,flush=True)
@@ -135,13 +151,15 @@ def main():
     info=dict(version=snapshot["version"],mode=args.mode,provider=provider,slot=slot,slots=args.slots,
               expected=len(rows),checked=done,pending=len(rows)-done,outcomes=dict(outcomes),updated=updated,heldForReview=withheld,
               pausedProviders=sorted(paused),skippedByProvider=dict(skipped))
+    info['errors']=health_failures(info)
     output.with_suffix('.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps(info))
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],'a',encoding='utf8') as f:
             print("### 已发布来源复查",json.dumps(info,ensure_ascii=False),sep="\n\n",file=f)
-    if (provider and not rows) or done<len(rows) or withheld or (rows and not outcomes["readable"]) or (args.mode!='rotate' and done!=outcomes['readable']):
-        print('::warning::Incomplete or empty health sample; retaining last known good data.')
+    if info['errors']:
+        for issue in info['errors']:
+            print(f'::error::{issue}; last known good bindings retained.')
         return 1
     return 0
 
