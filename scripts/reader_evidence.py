@@ -241,6 +241,27 @@ def rebound_directory(source, live):
     return [(label,link)for label,link in live if episode_key({'url':link}) in keep]
 
 
+def shipped_directory(source,live):
+    """Recheck the current App's exact HTTPS episode list, never a look-alike or an arbitrary prefix."""
+    previous=source.get('chapters',[])
+    if site(source.get('detailUrl',''))!=ROUTE_HOST or len(previous)<3 or len(previous)>=len(live):
+        return []
+    published=[normalize(ch['url'])for ch in previous]
+    if len(set(published))!=len(published):return []
+    indexed={}
+    for label,link in live:
+        p=urlsplit(link)
+        if (p.scheme!='https' or site(link)!=ROUTE_HOST or not p.path.startswith('/read/')
+                or normalize(link) in indexed):return []
+        indexed[normalize(link)]=(label,link)
+    if not set(published).issubset(indexed):return []
+    # Keep the actual site's order for auditing; never sort a broken series into passing.
+    shipped=set(published)
+    selected=[key for key in indexed if key in shipped]
+    if selected!=published and selected!=published[::-1]:return []
+    return [indexed[key] for key in selected]
+
+
 def retained_chapters(row,new):
     old=row.get('chapters',[])
     if not needs_repair(row):

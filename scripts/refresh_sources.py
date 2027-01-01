@@ -97,6 +97,7 @@ def main():
     output=args.output
     output.parent.mkdir(parents=True,exist_ok=True)
     proofs={}; outcomes=Counter(); start=time.monotonic()
+    expansion_holds=0
     work_ids=defaultdict(set)
     for f in args.audits.glob('*.jsonl'):
         with f.open(encoding='utf-8-sig')as stream:
@@ -125,6 +126,24 @@ def main():
             for detail in check.get("rejectionReasons",[]):
                 if "403 Client Error" in detail or "429 Client Error" in detail:
                     verdict='throttled'
+            expansion=None
+            if (not args.apply and domain==ROUTE_HOST and not needs_repair(s)
+                    and verdict=='chapter_gate' and check.get('chapterCount',0)>len(s.get('chapters',[]))
+                    and not any(e in ('image_http_401','image_http_403','image_http_429','image_backoff')
+                                for sample in check.get('samples',[]) for e in sample.get('imageErrors',[]))):
+                # A bad new episode is a discovery issue only when the entire
+                # shipped directory still exists and independently replays.
+                prior=engine.audit(session,{**work,'shippedDirectory':s},url)
+                if diagnosis([prior]) in ('throttled','image_restricted'):
+                    if diagnosis([prior])=='throttled' or any('image_http_429' in sample.get('imageErrors',[])for sample in prior.get('samples',[])):
+                        paused.add(domain)
+                if (prior.get('publishedRecheck') and eligible(prior) and retained_chapters(s,prior)
+                        and len(prior['chapters'])==len(s['chapters'])):
+                    expansion=dict(liveCount=check['chapterCount'],reasons=check.get('rejectionReasons',[]),
+                                   imageCounts=[x.get("imageCount",0)for x in check.get("samples",[])])
+                    expansion_holds+=1
+                    check=prior
+                    verdict=diagnosis([check])
             if eligible(check) and not retained_chapters(s,check):
                 verdict="directory_regression"
             if verdict=="readable" and eligible(check):
@@ -132,9 +151,11 @@ def main():
                     proofs[(wid,url)]={**check,"workId":wid}
             outcomes[verdict]+=1
             evidence=dict(id=b["id"],title=b["title"],source=n,host=engine.host(url),
+                          publishedRecheck=check.get('publishedRecheck'),
                           verdict=verdict,chapters=check.get("chapterCount",0),
                           previous=len(s.get("chapters",[])),reasons=check.get("rejectionReasons",[]),
                           routeRebind=check.get('routeRebind'),
+                          expansionHeld=expansion,
                           imageCounts=[x.get("imageCount",0)for x in check.get("samples",[])],
                           order=check.get('chapterOrder',{}),
                           bonusPanels=len(check.get('chapterOrder',{}).get('terminalBonus',{}).get('panelHashes',[])),
@@ -152,6 +173,9 @@ def main():
     info=dict(version=snapshot["version"],mode=args.mode,provider=provider,slot=slot,slots=args.slots,
               expected=len(rows),checked=done,pending=len(rows)-done,outcomes=dict(outcomes),updated=updated,heldForReview=withheld,
               pausedProviders=sorted(paused),skippedByProvider=dict(skipped))
+    info['unpublishedExpansionsHeld']=expansion_holds
+    if expansion_holds:
+        print(f'::warning::{expansion_holds} live directory expansions failed; only the separately checked shipped chapters are readable.')
     info['errors']=health_failures(info)
     output.with_suffix('.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps(info))

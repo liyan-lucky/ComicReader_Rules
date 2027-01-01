@@ -431,6 +431,15 @@ def audit(s,work,url):
                 base['routeRebind']={'liveCount':len(ch),'retainedCount':len(rebound)}
                 ch=rebound
         if not ch: return {**base,'chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['no_chapters']}
+        if work.get('shippedDirectory'):
+            released=work['shippedDirectory']
+            if released.get('detailUrl')!=url:raise ValueError('published_series_mismatch')
+            matched=reader.shipped_directory(released,ch)
+            if not matched:
+                return {**base,'chapterCount':len(ch),'samples':[],'status':'rejected',
+                        'rejectionReasons':['shipped_chapters_missing_or_reordered']}
+            base['publishedRecheck']={'liveCount':len(ch),'appCount':len(matched)}
+            ch=matched
         order_audit=chapter_order_audit(ch)
         if not order_audit['complete']:
             return {**base,'chapterCount':len(ch),'chapterOrder':order_audit,'samples':[],

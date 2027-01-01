@@ -293,6 +293,18 @@ def test_public_listing_never_admits_locked_or_other_series_episodes():
     assert not listing.free_episodes(doc(body),'https://other.invalid/web/topic/3')
 
 
+def test_shipped_recheck_requires_exact_old_urls_and_preserves_live_order():
+    base='https://'+reader.ROUTE_HOST
+    links=[('第'+str(i)+'话',base+'/read/13/'+str(i))for i in (1,2,3)]
+    source={'detailUrl':base+'/comic/7','chapters':[dict(title=t,url=u)for t,u in links]}
+    extra=('第55话',base+'/read/13/55')
+    assert reader.shipped_directory(source,links+[extra])==links
+    assert not reader.shipped_directory(source,links[1:]+[extra,extra])
+    assert not reader.shipped_directory(source,[links[1],links[0],links[2],extra])
+    assert not reader.shipped_directory(source,[*links[:2],extra,('第3话',base+'/read/14/3')])
+    assert not reader.shipped_directory(source,[*links,links[0]])
+
+
 def test_migration_distinguishes_renames_from_losses():
     h='https://'+reader.ROUTE_HOST
     def src(prefix,names):
