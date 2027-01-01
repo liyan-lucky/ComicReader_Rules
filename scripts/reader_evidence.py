@@ -182,6 +182,42 @@ def needs_repair(source):
         urlsplit(c["url"]).path.startswith('/chapter/') for c in source.get('chapters',[]))
 
 
+def episode_key(ch):
+    slug=unquote(urlsplit(ch['url']).path.rstrip('/').split('/')[-1])
+    match=re.fullmatch(r'第0*(\d+)(?:\.(\d+))?[话話](前篇|后篇|後篇)?',slug)
+    if match:
+        part=match[2] or {'前篇':'1','后篇':'2','後篇':'2'}.get(match[3],'')
+        slug='ep:'+str(int(match[1]))+('.'+part if part else '')
+    return slug
+
+
+def rebound_directory(source, live):
+    """Match the shipped directory to a site's new routes, never to its row count.
+
+    A provider can add unrelated jumps or a short bonus while migrating. Keep
+    every old episode, in live order. The normal three-chapter image audit and
+    the publication retention check still apply to this exact manifest.
+    """
+    if not needs_repair(source) or not live:return []
+    wanted={episode_key(ch) for ch in source['chapters']}
+    by_key={}
+    for label,link in live:
+        parsed=urlsplit(link)
+        if parsed.scheme!='https' or site(link)!=ROUTE_HOST or not parsed.path.startswith('/read/'):return []
+        token=episode_key({'url':link})
+        if token in by_key and by_key[token]!=link:return []
+        by_key[token]=link
+    keep=set()
+    for key in wanted:
+        if key in by_key:
+            keep.add(key)
+        elif key.startswith('ep:') and key+'.1' in by_key and key+'.2' in by_key:
+            keep.update((key+'.1',key+'.2'))
+        else:
+            return []
+    return [(label,link)for label,link in live if episode_key({'url':link}) in keep]
+
+
 def retained_chapters(row,new):
     old=row.get('chapters',[])
     if not needs_repair(row):
@@ -191,15 +227,7 @@ def retained_chapters(row,new):
     # This host changed both route and numeric identifier. Match decoded episode
     # slugs, not row counts: the old "start reading" link was listed twice.
     def tokens(rows):
-        result=set()
-        for ch in rows:
-            slug=unquote(urlsplit(ch['url']).path.rstrip('/').split('/')[-1])
-            match=re.fullmatch(r'第0*(\d+)(?:\.(\d+))?[话話](前篇|后篇|後篇)?',slug)
-            if match:
-                part=match[2] or {'前篇':'1','后篇':'2','後篇':'2'}.get(match[3],'')
-                slug='ep:'+str(int(match[1]))+('.'+part if part else '')
-            result.add(slug)
-        return result
+        return {episode_key(ch) for ch in rows}
     current=tokens(new["chapters"])
     return all(token in current or (token.startswith('ep:') and token+'.1' in current and
                                     token+'.2' in current) for token in tokens(old))

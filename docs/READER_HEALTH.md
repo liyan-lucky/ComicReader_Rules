@@ -19,6 +19,11 @@ python -m pip install -r requirements.txt pytest
 python -m pytest -q
 python scripts/refresh_sources.py --mode routes --output reports/routes.jsonl
 python scripts/refresh_sources.py --mode rotate --slot 0 --slots 21 --output reports/rotation.jsonl
+python scripts/refresh_sources.py --mode full --provider example.org --output reports/provider.jsonl
 ```
+
+13 的 provider 是可选的精确目录域名，不能新增任意 URL 或与 --apply 一起使用。未匹配来源、未完成和严格复核失败都会报错。域名遇到 403 或 429 时暂停该提供方，对其他来源继续检查，跳过量在报告中独立显示。全量检查按来源计数，同一本书可能有多个来源。
+
+旧章节路径迁移只对原详情页和同站点目录生效。新版目录出现跳号或短番外时，可将已发布章节按编号和分篇映射到新链接，重新验证原有章节集合，首、中、末章的图片要求不变。映射不全、同一章节对应多个地址、旧特典丢失时禁止覆盖。迁移记录中的 routeRebind 说明本次只更新原目录，不宣称新目录里的额外章节均可读。
 
 手动复查默认只读。只有在审核副本中明确提供 `--apply` 才改动同作品同链接的已验证记录；随后必须重新选择、合并、发布预演和校验，不应把原始审核结果当成 App 目录。不要通过降低图片、章节、域名回放门槛消除告警。

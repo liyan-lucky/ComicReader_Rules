@@ -261,6 +261,12 @@ def test_migration_distinguishes_renames_from_losses():
     old=src('chapter/17',['第1话','第01话','第2话前篇','第2话后篇','第3话'])
     fresh=src('read/176',['第01话','第02.1话','第02.2话','第03.1话','第03.2话'])
     assert refresh.retained_chapters(old,fresh)
+    links=[('row',x['url'])for x in fresh['chapters']]
+    extra=('new special',f'https://{reader.ROUTE_HOST}/read/176/special')
+    assert reader.rebound_directory(old,links+[extra])==links
+    assert not reader.rebound_directory(old,links[:-1]+[extra])
+    assert not reader.rebound_directory(old,links+[('wrong','https://other.invalid/read/176/a')])
+    assert not reader.rebound_directory(old,links+[('other volume',f'https://{reader.ROUTE_HOST}/read/998/第01话')])
     assert not refresh.retained_chapters(old,src('read/176',['第01话','第02.1话','第03话']))
 
 

@@ -103,6 +103,8 @@ def main():
                 skipped[domain]+=1
                 continue
             work=dict(id=b['id'],canonicalTitle=b['title'],language=b['language'],category=b['category'])
+            if needs_repair(s):
+                work['rebindDirectory']=s
             check=engine.audit(session,work,url)
             verdict=diagnosis([check])
             for detail in check.get("rejectionReasons",[]):
@@ -117,6 +119,7 @@ def main():
             evidence=dict(id=b["id"],title=b["title"],source=n,host=engine.host(url),
                           verdict=verdict,chapters=check.get("chapterCount",0),
                           previous=len(s.get("chapters",[])),reasons=check.get("rejectionReasons",[]),
+                          routeRebind=check.get('routeRebind'),
                           imageCounts=[x.get("imageCount",0)for x in check.get("samples",[])],
                           imageErrors=[x.get("imageErrors",[])for x in check.get("samples",[])],
                           proofCounts=[len(x.get('panelHashes',[]))for x in check.get('samples',[])])

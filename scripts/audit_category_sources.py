@@ -422,6 +422,14 @@ def audit(s,work,url):
         body=fetch(s,url); soup=BeautifulSoup(body,'lxml'); title=page_title(soup); base['matchedTitle']=title
         if not same_title(work['canonicalTitle'],title,work['language']): return {**base,'chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['title_identity_mismatch']}
         ch=catalog_chapters(s,soup,url)
+        if work.get('rebindDirectory') and base['domain']==reader.ROUTE_HOST:
+            previous=work['rebindDirectory']
+            if previous.get('detailUrl')!=url:
+                raise ValueError('route_rebind_identity_mismatch')
+            rebound=reader.rebound_directory(previous,ch)
+            if rebound and len(rebound)<len(ch):
+                base['routeRebind']={'liveCount':len(ch),'retainedCount':len(rebound)}
+                ch=rebound
         if not ch: return {**base,'chapterCount':0,'samples':[],'status':'rejected','rejectionReasons':['no_chapters']}
         order_audit=chapter_order_audit(ch)
         if not order_audit['complete']:
