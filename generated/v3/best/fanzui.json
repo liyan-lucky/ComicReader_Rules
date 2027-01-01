@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-31T01:06:20.075199+00:00",
+  "generatedAt": "2027-01-01T02:00:25.756494+00:00",
   "selected": [],
   "verifiedCandidates": [],
   "rejected": [
@@ -100,9 +100,9 @@
       "title": "危险社交俱乐部",
       "domain": "manhuazhan.org",
       "detailUrl": "https://www.manhuazhan.org/comic/558423",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://www.manhuazhan.com/comic/558423"
+        "title_identity_mismatch"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -117,7 +117,8 @@
       "detailUrl": "https://www.kuaikanmanhua.com/web/topic/25330/",
       "status": "rejected",
       "rejectionReasons": [
-        "no_chapters"
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -147,7 +148,7 @@
       "detailUrl": "https://manmanapp.com/comic/detail-1577925.html",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://manmanapp.com/comic/detail-1577925.html"
+        "ConnectTimeout: HTTPSConnectionPool(host='manmanapp.com', port=443): Max retries exceeded with url: /comic/detail-1577925.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='manmanapp.com', port=443) at 0x7f8b09916ed0>, 'Connection to manmanapp.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -162,7 +163,6 @@
       "detailUrl": "https://www.sisimanhua.com/manhua/wxsjjlb/",
       "status": "rejected",
       "rejectionReasons": [
-        "chapter_identity_or_content_variation_gate_failed",
         "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
@@ -178,6 +178,785 @@
       "status": "unreachable",
       "rejectionReasons": [
         "HTTPError: 404 Client Error: Not Found for url: https://www.manhuaren.com/m404512/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c46d117b506fdc4b",
+      "language": "zh-Hans",
+      "title": "黑色曼陀罗",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/626639",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c46d117b506fdc4b",
+      "language": "zh-Hans",
+      "title": "黑色曼陀罗",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/23469",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c46d117b506fdc4b",
+      "language": "zh-Hans",
+      "title": "黑色曼陀罗",
+      "domain": "hxgmlsly.com",
+      "detailUrl": "https://www.hxgmlsly.com/manga/276-2z3jbk",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c46d117b506fdc4b",
+      "language": "zh-Hans",
+      "title": "黑色曼陀罗",
+      "domain": "houmags.com",
+      "detailUrl": "https://www.houmags.com/manga/273-yfjn3f",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "c46d117b506fdc4b",
+      "language": "zh-Hans",
+      "title": "黑色曼陀罗",
+      "domain": "woimh.com",
+      "detailUrl": "https://www.woimh.com/book/mh5458",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/656493",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/25330",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "gyetfly.net",
+      "detailUrl": "https://www.gyetfly.net/manga/246-gagkdb",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "nicemh.com",
+      "detailUrl": "https://www.nicemh.com/manhua/qDbj4odQZ5",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "hyhospital.org",
+      "detailUrl": "https://www.hyhospital.org/manga/278-c0tfdt",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "duiduiman.com",
+      "detailUrl": "https://www.duiduiman.com/mh/18896.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "m.maomimh.com",
+      "detailUrl": "https://m.maomimh.com/manhua/wxsjjlb/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "SSLError: HTTPSConnectionPool(host='m.maomimh.com', port=443): Max retries exceeded with url: /manhua/wxsjjlb/ (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'm.maomimh.com'. (_ssl.c:1011)\")))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/weixianshejiaojulebu",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "manhuazhan.org",
+      "detailUrl": "https://www.manhuazhan.org/chapter/558423-197467.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6dc32f7416e7b705",
+      "language": "zh-Hans",
+      "title": "危险社交俱乐部",
+      "domain": "bukamh.com",
+      "detailUrl": "https://www.bukamh.com/weixianshejiaojulebu",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.bukamh.com', port=443): Max retries exceeded with url: /weixianshejiaojulebu (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bukamh.com', port=443) at 0x7f8b0ad1d910>, 'Connection to www.bukamh.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b2dc4908b7d3627",
+      "language": "zh-Hans",
+      "title": "黑色骑士",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/549567",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b2dc4908b7d3627",
+      "language": "zh-Hans",
+      "title": "黑色骑士",
+      "domain": "hyhospital.org",
+      "detailUrl": "https://www.hyhospital.org/manga/278-xir3he",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b2dc4908b7d3627",
+      "language": "zh-Hans",
+      "title": "黑色骑士",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&title=%E9%BB%91%E8%89%B2",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b2dc4908b7d3627",
+      "language": "zh-Hans",
+      "title": "黑色骑士",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-jinseqishi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6c4eb0b77ab00897",
+      "language": "zh-Hans",
+      "title": "捕雀者说",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/550520",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6c4eb0b77ab00897",
+      "language": "zh-Hans",
+      "title": "捕雀者说",
+      "domain": "iefrse.org",
+      "detailUrl": "https://www.iefrse.org/manga/283-2vj2ew",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6c4eb0b77ab00897",
+      "language": "zh-Hans",
+      "title": "捕雀者说",
+      "domain": "cstxtj.com",
+      "detailUrl": "https://www.cstxtj.com/manga/240-7fysxg",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6c4eb0b77ab00897",
+      "language": "zh-Hans",
+      "title": "捕雀者说",
+      "domain": "m.mhbar2.com",
+      "detailUrl": "https://m.mhbar2.com/gaoxiao/boquezheshuo/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://m.mhbar2.com/gaoxiao/boquezheshuo/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/633178",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "hbdzseven.com",
+      "detailUrl": "https://www.hbdzseven.com/manga/254-1ddxjj",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "ayredcross.org",
+      "detailUrl": "https://www.ayredcross.org/manga/236-ywoge6",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "baozimh.com",
+      "detailUrl": "https://www.baozimh.com/comic/luzhengnuwang-liangzhimao",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.baozimh.com/comic/luzhengnuwang-liangzhimao"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "miniso.hk",
+      "detailUrl": "https://www.miniso.hk/%F0%9F%8D%99-%E5%BE%8B%E6%94%BF%E5%A5%B3%E7%8E%8B-%E5%85%A8%E9%9B%86%E5%85%8D%E8%B2%BB%E6%BC%AB%E7%95%AB%E7%B7%9A%E4%B8%8A%E7%9C%8B%E4%B8%8B%E6%8B%89%E5%BC%8F/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "18p.fun",
+      "detailUrl": "https://18p.fun/book/46583",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 503 Server Error: Service Unavailable for url: https://18p.fun/book/46583"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "m.qidian.com",
+      "detailUrl": "https://m.qidian.com/ask/qqbskbpbpfotu",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://m.qidian.com/ask/qqbskbpbpfotu"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "books.com.tw",
+      "detailUrl": "https://www.books.com.tw/products/0010896821",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.books.com.tw/products/0010896821"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "lmlthl.cn",
+      "detailUrl": "https://www.lmlthl.cn/manga/local-390-607",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://www.lmlthl.cn/manga/local-390-607"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "mirrorfiction.com",
+      "detailUrl": "https://www.mirrorfiction.com/book/113",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "vomicmh.com",
+      "detailUrl": "https://vomicmh.com/detail/25880",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "tw.kukuc.co",
+      "detailUrl": "https://tw.kukuc.co/comic/luzhengnuwang-liangzhimao",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='tw.kukuc.co', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "048e5ca9ca096a1e",
+      "language": "zh-Hans",
+      "title": "律政女王",
+      "domain": "m.douyinmh.com",
+      "detailUrl": "https://m.douyinmh.com/228126/53142",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='m.douyinmh.com', port=443): Max retries exceeded with url: /228126/53142 (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.douyinmh.com', port=443) at 0x7f8b0ad5fec0>, 'Connection to m.douyinmh.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "70659608eb27ee6e",
+      "language": "zh-Hans",
+      "title": "案发召唤",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/626596",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "70659608eb27ee6e",
+      "language": "zh-Hans",
+      "title": "案发召唤",
+      "domain": "85219900.com",
+      "detailUrl": "https://www.85219900.com/manga/221-pzqk8t",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "70659608eb27ee6e",
+      "language": "zh-Hans",
+      "title": "案发召唤",
+      "domain": "66663333.cc",
+      "detailUrl": "https://www.66663333.cc/manga/220-3j8ec7",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "70659608eb27ee6e",
+      "language": "zh-Hans",
+      "title": "案发召唤",
+      "domain": "525w.net",
+      "detailUrl": "https://www.525w.net/manga/218-y4jh2q",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "70659608eb27ee6e",
+      "language": "zh-Hans",
+      "title": "案发召唤",
+      "domain": "cn.bzmanga.com",
+      "detailUrl": "https://cn.bzmanga.com/comic/anfazhaohuan-baihutang",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='cn.bzmanga.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/656350",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "xn--dpqw2zd7odqq.com",
+      "detailUrl": "https://www.xn--dpqw2zd7odqq.com/manga/231-fjweds",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/zhuanshengzhananwodaiqinvzhengchangsheng",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "bikamanhua.com",
+      "detailUrl": "https://www.bikamanhua.com/zhuanshengzhananwodaiqinuzhengchangsheng",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "colamanga.com",
+      "detailUrl": "https://www.colamanga.com/manga-fs629268/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 521 Server Error: <none> for url: https://www.colamanga.com/manga-fs629268/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2264e84bbe5de943",
+      "language": "zh-Hans",
+      "title": "转生渣男我带妻女证长生",
+      "domain": "cn.webmota.com",
+      "detailUrl": "https://cn.webmota.com/comic/zhuanshengzhananwodaiqinuzhengchangsheng-huixingdongman",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='cn.webmota.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/526342",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "jcbz.net",
+      "detailUrl": "https://www.jcbz.net/manga/289-aphwbo",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "babjb.org",
+      "detailUrl": "https://www.babjb.org/manga/237-4ygqof",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "book.qq.com",
+      "detailUrl": "https://book.qq.com/tag/detail/dba57b31c109a118",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: OK for url: https://book.qq.com/tag/detail/dba57b31c109a118"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "n.cn0411.com",
+      "detailUrl": "https://n.cn0411.com/book/77_4390182_27581203.shtml",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='n.cn0411.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "6eff21b89177f11c",
+      "language": "zh-Hans",
+      "title": "灵杀侦探事务所",
+      "domain": "mingmanhua.com",
+      "detailUrl": "https://mingmanhua.com/mingmanhua/djedc.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='mingmanhua.com', port=443): Max retries exceeded with url: /mingmanhua/djedc.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='mingmanhua.com', port=443) at 0x7f8b0ad1cfb0>, 'Connection to mingmanhua.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",

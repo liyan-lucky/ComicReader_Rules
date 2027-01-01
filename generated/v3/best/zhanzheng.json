@@ -1,6 +1,6 @@
 {
   "schema": "comic_best_sources_v2",
-  "generatedAt": "2026-12-31T01:06:26.460663+00:00",
+  "generatedAt": "2027-01-01T02:00:28.786006+00:00",
   "selected": [
     {
       "workId": "96b295d594c6ea7d",
@@ -3884,9 +3884,9 @@
       "title": "后厨的战争",
       "domain": "zonfibra.com",
       "detailUrl": "https://www.zonfibra.com/zonfbook/6774/",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "ConnectionError: HTTPSConnectionPool(host='www.zonfibra.com', port=443): Max retries exceeded with url: /zonfbook/6774/ (Caused by NewConnectionError(\"HTTPSConnection(host='www.zonfibra.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -3901,7 +3901,7 @@
       "detailUrl": "https://www.5manhua.com/comic/11800.html",
       "status": "unreachable",
       "rejectionReasons": [
-        "SSLError: HTTPSConnectionPool(host='www.5manhua.com', port=443): Max retries exceeded with url: /comic/11800.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)')))"
+        "ConnectTimeout: HTTPSConnectionPool(host='www.5manhua.com', port=443): Max retries exceeded with url: /comic/11800.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.5manhua.com', port=443) at 0x7fe85855a390>, 'Connection to www.5manhua.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -3929,10 +3929,9 @@
       "title": "后厨的战争",
       "domain": "m.qimanwu.app",
       "detailUrl": "https://m.qimanwu.app/comic/eG8XWm0B2L",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "chapter_identity_or_content_variation_gate_failed",
-        "chapter_order_or_completeness_gate_failed"
+        "gaierror: [Errno -2] Name or service not known"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -4874,9 +4873,9 @@
       "title": "如鸾",
       "domain": "manbatu.com",
       "detailUrl": "https://www.manbatu.com/cartoon/6403/6403075/",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "ConnectionError: HTTPSConnectionPool(host='www.manbatu.com', port=443): Max retries exceeded with url: /cartoon/6403/6403075/ (Caused by NewConnectionError(\"HTTPSConnection(host='www.manbatu.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -4891,7 +4890,7 @@
       "detailUrl": "https://www.haoguoman.net/38897",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectionError: HTTPSConnectionPool(host='www.haoguoman.net', port=443): Max retries exceeded with url: /38897 (Caused by NameResolutionError(\"HTTPSConnection(host='www.haoguoman.net', port=443): Failed to resolve 'www.haoguoman.net' ([Errno -2] Name or service not known)\"))"
+        "SSLError: HTTPSConnectionPool(host='www.haoguoman.net', port=443): Max retries exceeded with url: /38897 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5040,9 +5039,9 @@
       "title": "女仆咖啡厅",
       "domain": "aimanhua.org",
       "detailUrl": "https://www.aimanhua.org/comic/614534",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "gaierror: [Errno -2] Name or service not known"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5160,9 +5159,9 @@
       "title": "女仆咖啡厅",
       "domain": "zh.wikipedia.org",
       "detailUrl": "https://zh.wikipedia.org/zh-hans/%E5%A5%B3%E5%83%95%E5%92%96%E5%95%A1%E5%BB%B3_(%E6%BC%AB%E7%95%AB)",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "no_chapters"
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-hans/%E5%A5%B3%E5%83%95%E5%92%96%E5%95%A1%E5%BB%B3_(%E6%BC%AB%E7%95%AB)"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5192,7 +5191,7 @@
       "detailUrl": "https://www.manhuaba.com/comic/Y7r70kxNER",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://www.manhuaba.com/comic/Y7r70kxNER"
+        "gaierror: [Errno -2] Name or service not known"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5205,9 +5204,9 @@
       "title": "女仆咖啡厅",
       "domain": "godamh.com",
       "detailUrl": "https://godamh.com/manga/nupukapeiting-shiheizhengshu",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://godamh.com/manga/nupukapeiting-shiheizhengshu"
+        "no_chapters"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5237,7 +5236,7 @@
       "detailUrl": "https://m.manhuagui.com/comic/5846/",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/5846/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fc2304ad880>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/5846/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fe85835be90>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -5252,7 +5251,7 @@
       "detailUrl": "https://xiaoaimh.com/comic/QlZRypdPb0",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 403 Client Error: Forbidden for url: https://xiaoaimh.com/chapter/PE1RQSeRxO.html"
+        "ConnectTimeout: HTTPSConnectionPool(host='xiaoaimh.com', port=443): Max retries exceeded with url: /comic/QlZRypdPb0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xiaoaimh.com', port=443) at 0x7fe844bca150>, 'Connection to xiaoaimh.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -8931,7 +8930,7 @@
       "detailUrl": "https://zh.wikipedia.org/wiki/%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A_(%E6%B6%88%E6%AD%A7%E4%B9%89)",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/wiki/%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A_(%E6%B6%88%E6%AD%A7%E4%B9%89)"
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/wiki/%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A_(%E6%B6%88%E6%AD%A7%E4%B9%89)"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -8946,7 +8945,7 @@
       "detailUrl": "https://zh.wikipedia.org/zh-sg/不列颠尼亚",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-sg/%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A"
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-sg/%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -9034,12 +9033,11 @@
       "title": "坦克女郎：世界大战",
       "domain": "dm5.com",
       "detailUrl": "https://www.dm5.com/manhua-tankenvlang-shijiedazhan/",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/manhua-tankenvlang-shijiedazhan/"
+        "no_chapters"
       ],
       "selectionReasons": [
-        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -9049,11 +9047,12 @@
       "title": "埃及艳后与铁十字",
       "domain": "m.manhuagui.com",
       "detailUrl": "https://m.manhuagui.com/comic/38143/",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "no_chapters"
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/38143/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fe85839f170>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
+        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -9080,7 +9079,7 @@
       "detailUrl": "https://www.manhuazhan.com/comic/389083",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectionError: HTTPSConnectionPool(host='www.manhuazhan.com', port=443): Max retries exceeded with url: /comic/389083 (Caused by NameResolutionError(\"HTTPSConnection(host='www.manhuazhan.com', port=443): Failed to resolve 'www.manhuazhan.com' ([Errno -2] Name or service not known)\"))"
+        "gaierror: [Errno -2] Name or service not known"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -9108,9 +9107,9 @@
       "title": "埃及艳后与铁十字",
       "domain": "7yuki.com",
       "detailUrl": "https://www.7yuki.com/thread-1641-1-1.html",
-      "status": "rejected",
+      "status": "unreachable",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "ValueError: redirect_to_another_site"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -9125,7 +9124,7 @@
       "detailUrl": "https://www.xyubing.com/comic/427",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        "SSLError: HTTPSConnectionPool(host='www.xyubing.com', port=443): Max retries exceeded with url: /comic/427 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -9138,12 +9137,11 @@
       "title": "埃及艳后与铁十字",
       "domain": "m.dm5.com",
       "detailUrl": "https://m.dm5.com/manhua-aijiyanhouyutieshizi/",
-      "status": "unreachable",
+      "status": "rejected",
       "rejectionReasons": [
-        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/manhua-aijiyanhouyutieshizi/"
+        "no_chapters"
       ],
       "selectionReasons": [
-        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -9514,7 +9512,7 @@
       "detailUrl": "https://zh.wikipedia.org/zh-hans/%E5%B7%B4%E7%88%BE%E6%9C%AD%E7%9A%84%E8%BB%8D%E9%9D%B4",
       "status": "unreachable",
       "rejectionReasons": [
-        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-hans/%E5%B7%B4%E7%88%BE%E6%9C%AD%E7%9A%84%E8%BB%8D%E9%9D%B4"
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-hans/%E5%B7%B4%E7%88%BE%E6%9C%AD%E7%9A%84%E8%BB%8D%E9%9D%B4"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -9544,10 +9542,9 @@
       "detailUrl": "https://www.dm5.cn/manhua-baerzadejunxue/",
       "status": "rejected",
       "rejectionReasons": [
-        "title_identity_mismatch"
+        "chapter_order_or_completeness_gate_failed"
       ],
       "selectionReasons": [
-        "title_identity_mismatch",
         "three_chapter_readability_gate_failed"
       ]
     },
@@ -9559,7 +9556,7 @@
       "detailUrl": "https://www.manhuagui.com/comic/8097/",
       "status": "unreachable",
       "rejectionReasons": [
-        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/8097/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7a906767d550>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/8097/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe857595160>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
@@ -10190,6 +10187,2270 @@
       "status": "unreachable",
       "rejectionReasons": [
         "ReadTimeout: HTTPSConnectionPool(host='www.icekr.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3c0f5ac43012d651",
+      "language": "zh-Hans",
+      "title": "后厨的战争",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/553862",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "3c0f5ac43012d651",
+      "language": "zh-Hans",
+      "title": "后厨的战争",
+      "domain": "inbrov.com",
+      "detailUrl": "https://www.inbrov.com/manhua/67256",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "573c6007fd6a2dcb",
+      "language": "zh-Hans",
+      "title": "图书馆战争SPITFIRE！",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-tushuguanzhanzheng-spitfire/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "573c6007fd6a2dcb",
+      "language": "zh-Hans",
+      "title": "图书馆战争SPITFIRE！",
+      "domain": "wikiwand.com",
+      "detailUrl": "https://www.wikiwand.com/zh-cn/articles/%E5%9C%96%E6%9B%B8%E9%A4%A8%E6%88%B0%E7%88%AD",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.wikiwand.com/zh-cn/articles/%E5%9C%96%E6%9B%B8%E9%A4%A8%E6%88%B0%E7%88%AD"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "573c6007fd6a2dcb",
+      "language": "zh-Hans",
+      "title": "图书馆战争SPITFIRE！",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-tushuguanzhanzheng-spitfire/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "dumanwu.com",
+      "detailUrl": "https://www.dumanwu.com/IVWWXyi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/30192_363_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "manhua3.com",
+      "detailUrl": "https://www.manhua3.com/ruluan",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "zymk.cn",
+      "detailUrl": "https://www.zymk.cn/1814/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "kanman.com",
+      "detailUrl": "https://www.kanman.com/105594/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "jiudianmanhua.com",
+      "detailUrl": "https://www.jiudianmanhua.com/manhua/66465/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/6996/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "m.ximalaya.com",
+      "detailUrl": "https://m.ximalaya.com/ask/t1785370",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/30192_12_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "xxsy.net",
+      "detailUrl": "https://www.xxsy.net/ask/qendyfoossk",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "f903d593380a7ff0",
+      "language": "zh-Hans",
+      "title": "如鸾",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/25909/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/25909/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fe8582a9160>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "manwame.com",
+      "detailUrl": "https://manwame.com/book/nvpukafeiting-2Yp3V",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "cn.baozimh.org",
+      "detailUrl": "https://cn.baozimh.org/manga/nupukapeiting-shiheizhengshu/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "m.dongman.la",
+      "detailUrl": "https://m.dongman.la/manhua/detail/8950/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "wikiwand.com",
+      "detailUrl": "https://www.wikiwand.com/zh-cn/articles/%E5%A5%B3%E5%83%95%E5%92%96%E5%95%A1%E5%BB%B3_(%E6%BC%AB%E7%95%AB)",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.wikiwand.com/zh-cn/articles/%E5%A5%B3%E5%83%95%E5%92%96%E5%95%A1%E5%BB%B3_(%E6%BC%AB%E7%95%AB)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-47240/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a9378dd48a989cbf",
+      "language": "zh-Hans",
+      "title": "女仆咖啡厅",
+      "domain": "kuyumanhua.com",
+      "detailUrl": "https://kuyumanhua.com/nupukafeiting/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "89040a2c030477b4",
+      "language": "zh-Hans",
+      "title": "恋上月夜花蝶",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/653063",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "89040a2c030477b4",
+      "language": "zh-Hans",
+      "title": "恋上月夜花蝶",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/16968",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "89040a2c030477b4",
+      "language": "zh-Hans",
+      "title": "恋上月夜花蝶",
+      "domain": "pipimanhua.net",
+      "detailUrl": "https://www.pipimanhua.net/book/2932",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "89040a2c030477b4",
+      "language": "zh-Hans",
+      "title": "恋上月夜花蝶",
+      "domain": "m.g-mh.org",
+      "detailUrl": "https://m.g-mh.org/manga/lianshangyueyehuadie-mankewenhua/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "89040a2c030477b4",
+      "language": "zh-Hans",
+      "title": "恋上月夜花蝶",
+      "domain": "m.bmanhua.com",
+      "detailUrl": "https://m.bmanhua.com/manhua/80/2.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 502 Server Error: Bad Gateway for url: https://m.bmanhua.com/manhua/80/2.html"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-quanjingfengsuo/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "soxs.cc",
+      "detailUrl": "https://www.soxs.cc/QuanJingFengSuo",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "dashumanhua.com",
+      "detailUrl": "https://www.dashumanhua.com/comic/quanjingfengsuo/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "item.jd.com",
+      "detailUrl": "https://item.jd.com/28403961691.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "taobao.com",
+      "detailUrl": "https://www.taobao.com/list/product/全境封锁书.htm",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "topbester.com",
+      "detailUrl": "https://topbester.com/ebook/view/171449.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "games.sina.cn",
+      "detailUrl": "https://games.sina.cn/gn/ol/2018-12-13/detail-ihmutuec8768659.d.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "manhuazhan.org",
+      "detailUrl": "https://www.manhuazhan.org/comic/446087",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&title=%3E%E5%AD%A6%E7%94%9F%E5%A6%B9%E6%B7%AB%E4%B9%B1%E7%9A%84%E6%97%B6%E6%9C%9F",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/search?language=1&title=%3E%E5%AD%A6%E7%94%9F%E5%A6%B9%E6%B7%AB%E4%B9%B1%E7%9A%84%E6%97%B6%E6%9C%9F"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "taptap.cn",
+      "detailUrl": "https://www.taptap.cn/video/2003724",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?title=%E5%AD%A6%E7%94%9F%E5%A6%B9%E6%B7%AB%E4%B9%B1%E7%9A%84%E6%97%B6%E6%9C%9F+",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://m.dm5.com/search?title=%E5%AD%A6%E7%94%9F%E5%A6%B9%E6%B7%AB%E4%B9%B1%E7%9A%84%E6%97%B6%E6%9C%9F+"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1168a5dfe2bd1e76",
+      "language": "zh-Hans",
+      "title": "全境封锁",
+      "domain": "yystv.cn",
+      "detailUrl": "https://www.yystv.cn/p/6046",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 468 Client Error:  for url: https://www.yystv.cn/p/6046"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d900c3316db2c58c",
+      "language": "zh-Hans",
+      "title": "内战v2",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/m224640/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d900c3316db2c58c",
+      "language": "zh-Hans",
+      "title": "内战v2",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-zhanzhengguaitan-v-2/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d900c3316db2c58c",
+      "language": "zh-Hans",
+      "title": "内战v2",
+      "domain": "tuku.cc",
+      "detailUrl": "https://www.tuku.cc/manga-52072/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b742ebf0253878b",
+      "language": "zh-Hans",
+      "title": "不列颠尼亚",
+      "domain": "zh.wikipedia.org",
+      "detailUrl": "https://zh.wikipedia.org/zh-my/%E5%BC%B7%E8%A5%B2%E9%AD%94%E5%A5%B3",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde) for url: https://zh.wikipedia.org/zh-my/%E5%BC%B7%E8%A5%B2%E9%AD%94%E5%A5%B3"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "9b742ebf0253878b",
+      "language": "zh-Hans",
+      "title": "不列颠尼亚",
+      "domain": "scribd.com",
+      "detailUrl": "https://www.scribd.com/document/991207335/Ventangle%E5%90%8C%E4%BA%BA%E6%89%A9%E5%B1%95-%E4%B8%8D%E5%88%97%E9%A2%A0%E5%B0%BC%E4%BA%9A-%E7%BB%9F%E5%BE%A1%E6%95%B0%E6%8D%AE%E4%B9%8B%E6%B5%B7",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0507b695c3f68fbf",
+      "language": "zh-Hans",
+      "title": "埃及艳后与铁十字",
+      "domain": "ykmh.net",
+      "detailUrl": "https://www.ykmh.net/manhua/aijiyanhouyutieshizi/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.ykmh.net/manhua/aijiyanhouyutieshizi/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0507b695c3f68fbf",
+      "language": "zh-Hans",
+      "title": "埃及艳后与铁十字",
+      "domain": "gugumanhua.com",
+      "detailUrl": "https://gugumanhua.com/6606.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "0507b695c3f68fbf",
+      "language": "zh-Hans",
+      "title": "埃及艳后与铁十字",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/38143/527305.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/38143/527305.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe8581376e0>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "ebff5d0b31eac32e",
+      "language": "zh-Hans",
+      "title": "彼岸之罪人战斗的理由",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-bianzhizuirenzhandoudeliyou/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "55e090d2dc28abe0",
+      "language": "zh-Hans",
+      "title": "恐惧本源：黑寡妇",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-kongjubenyuan-heiguafu/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-renchaoshaji/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "dm5.com",
+      "detailUrl": "https://dm5.com/search?language=1&title=%E9%BB%91%E6%BD%AE",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: invalid public URL"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&page=1&title=%E9%B8%A3%E6%BD%AE18+%E5%90%8C%E4%BA%BA",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&title=%E9%B8%A3%E6%BD%AE%E5%90%8C%E4%BA%BA",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&page=1&title=%E9%B8%A3%E6%BD%AE%E5%90%8C%E4%BA%BA+filetype%3A",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E7%A9%B4%E6%9D%80%E4%BA%BA",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "2719abdd51e5d9b9",
+      "language": "zh-Hans",
+      "title": "人潮杀机",
+      "domain": "dm5.com",
+      "detailUrl": "https://dm5.com/search?f=1&language=1&title=%E4%BA%BA%E7%8B%BC%E6%9C%BA",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: invalid public URL"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/547344",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/1252",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "godamanga.com",
+      "detailUrl": "https://godamanga.com/manga/xiuzhensimonianbiemingxingyusimonian-sanfudongman/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/webs/comic-next/31439",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/webs/comic-next/32376",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "177mhw.com",
+      "detailUrl": "https://177mhw.com/comic/8814",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='177mhw.com', port=443): Max retries exceeded with url: /comic/8814 (Caused by NewConnectionError(\"HTTPSConnection(host='177mhw.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "mkzhan.com",
+      "detailUrl": "https://www.mkzhan.com/212062/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "a940eac28adf06b0",
+      "language": "zh-Hans",
+      "title": "修真四万年（别名：星域四万年）",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/1252/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "36ba7d1e9b243e2f",
+      "language": "zh-Hans",
+      "title": "关於两个爱妻狂在商场相遇的短篇故事",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-guanwulianggeaiqikuangzaishangchangxiangyudeduanpiangushi/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/649918",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "bzmh.org",
+      "detailUrl": "https://bzmh.org/manga/dalaoshiyihouzhijidewo-yuewenmanhua",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "m.benbenmh.com",
+      "detailUrl": "https://m.benbenmh.com/manhua/22932",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://m.benbenmh.com/manhua/22932"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "manhuazhan.com",
+      "detailUrl": "https://www.manhuazhan.com/comic/234868",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/dalaoshiyihouzhijidewo",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5be017ab49d50a3a",
+      "language": "zh-Hans",
+      "title": "大佬失忆后只记得我",
+      "domain": "m.aiguoman.com",
+      "detailUrl": "https://m.aiguoman.com/comic/dalaoshiyihouzhijidewo",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-shaonvyuzhanche-congshuyutieyudemonv/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "wikiwand.com",
+      "detailUrl": "https://www.wikiwand.com/zh-cn/articles/%E5%B0%91%E5%A5%B3%E4%B8%8E%E6%88%98%E8%BD%A6",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.wikiwand.com/zh-cn/articles/%E5%B0%91%E5%A5%B3%E4%B8%8E%E6%88%98%E8%BD%A6"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/search?title=%E5%B0%91%E5%A5%B3%E4%B8%8E%E6%88%98%E8%BD%A6&language=1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?title=%E5%B0%91%E5%A5%B3%E4%B8%8E%E6%88%98%E8%BD%A6&language=1&f=2",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "sjmanhua.com",
+      "detailUrl": "https://www.sjmanhua.com/index/index/search.html?keyboard=%E5%B0%91%E5%A5%B3%E4%B8%8E%E6%88%98%E8%BD%A6",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "1bbbf29132e8d3f0",
+      "language": "zh-Hans",
+      "title": "少女与战车-枞树与铁羽的魔女",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/30186/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/30186/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe857fe7170>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fe72c5acc5c33589",
+      "language": "zh-Hans",
+      "title": "女王陛下的补给线",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-nvwangbixiadebugeixian/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fe72c5acc5c33589",
+      "language": "zh-Hans",
+      "title": "女王陛下的补给线",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-nvwangbixiadeyishijiezhanlue/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fe72c5acc5c33589",
+      "language": "zh-Hans",
+      "title": "女王陛下的补给线",
+      "domain": "1kkk.com",
+      "detailUrl": "https://www.1kkk.com/manhua61132/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fe72c5acc5c33589",
+      "language": "zh-Hans",
+      "title": "女王陛下的补给线",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/author/5535/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /author/5535/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe85851efc0>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "dumanwu.com",
+      "detailUrl": "https://www.dumanwu.com/XuzcjQf/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "cn.godamanga.com",
+      "detailUrl": "https://cn.godamanga.com/manga/sancunrenjian-asoul/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "duokanmh.com",
+      "detailUrl": "https://www.duokanmh.com/manhua/OoyarVZpM0",
+      "status": "rejected",
+      "rejectionReasons": [
+        "chapter_order_or_completeness_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/sancunrenjian",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "colamanga.com",
+      "detailUrl": "https://www.colamanga.com/manga-ld89241/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 521 Server Error: <none> for url: https://www.colamanga.com/manga-ld89241/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "manhuapu.com",
+      "detailUrl": "https://www.manhuapu.com/xuanhuan/sancunrenjian/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 502 Server Error: Bad Gateway for url: https://www.manhuapu.com/xuanhuan/sancunrenjian/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "e4f1b479707d597a",
+      "language": "zh-Hans",
+      "title": "三寸人间",
+      "domain": "aiguoman.com",
+      "detailUrl": "https://www.aiguoman.com/comic/sancunrenjian",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.aiguoman.com', port=443): Max retries exceeded with url: /comic/sancunrenjian (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.aiguoman.com', port=443) at 0x7fe855c73650>, 'Connection to www.aiguoman.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "8539b0159a1fa693",
+      "language": "zh-Hans",
+      "title": "乌鸦：为狼剥皮",
+      "domain": "shengfa.net.cn",
+      "detailUrl": "https://www.shengfa.net.cn/shenge-details.834111.1315383.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.shengfa.net.cn', port=443): Max retries exceeded with url: /shenge-details.834111.1315383.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.shengfa.net.cn', port=443) at 0x7fe8581956a0>, 'Connection to www.shengfa.net.cn timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-shimingzhaohuan-xiandaizhanzheng-feizaoriji/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "benbenmh.com",
+      "detailUrl": "https://www.benbenmh.com/manhua/11480",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.benbenmh.com/manhua/11480"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "bbs.a9vg.com",
+      "detailUrl": "https://bbs.a9vg.com/thread-2096402-1-1.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "m.manhuagou.com",
+      "detailUrl": "https://m.manhuagou.com/comic/207142",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -2] Name or service not known"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "cn.clamanhua.com",
+      "detailUrl": "https://cn.clamanhua.com/bookcla/22178/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://cn.clamanhua.com/bookcla/22178/"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "bk.taobao.com",
+      "detailUrl": "https://bk.taobao.com/k/shimingzhaohuan_451/75684624aa413cf52960d482a9b3af9b.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "jianshu.com",
+      "detailUrl": "https://www.jianshu.com/p/09d37252f673",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "acfun.cn",
+      "detailUrl": "https://www.acfun.cn/v/ac42896314",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "manhuabaiku.com",
+      "detailUrl": "https://www.manhuabaiku.com/comic/3054.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='www.manhuabaiku.com', port=443): Max retries exceeded with url: /comic/3054.html (Caused by NewConnectionError(\"HTTPSConnection(host='www.manhuabaiku.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "bbs.bbicn.com",
+      "detailUrl": "https://bbs.bbicn.com/forum.php?_dsign=1c52d36c&mod=viewthread&tid=394172",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/32728/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/32728/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe858195340>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "213d4a07a9813d51",
+      "language": "zh-Hans",
+      "title": "使命召唤：现代战争—肥皂日记",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/s/%E7%B3%BB_p239.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /s/%E7%B3%BB_p239.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe8582e15b0>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4b535f0e5f010958",
+      "language": "zh-Hans",
+      "title": "奠边府战歌",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://www.manhuaren.com/manhua-dianbianfuzhange/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4b535f0e5f010958",
+      "language": "zh-Hans",
+      "title": "奠边府战歌",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/m749129/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4b535f0e5f010958",
+      "language": "zh-Hans",
+      "title": "奠边府战歌",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/128602_1",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "4b535f0e5f010958",
+      "language": "zh-Hans",
+      "title": "奠边府战歌",
+      "domain": "manhuagui.com",
+      "detailUrl": "https://www.manhuagui.com/comic/30486/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.manhuagui.com', port=443): Max retries exceeded with url: /comic/30486/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.manhuagui.com', port=443) at 0x7fe855c8f110>, 'Connection to www.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?title=%E5%AF%9D%E5%8F%96%E3%82%8B",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&page=1&title=%E5%A6%BB%E5%AD%90%E8%A2%AB%E5%AF%9D%E5%8F%96+",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E6%98%BC%E5%AF%9Dntr%E6%9C%AC%E5%AD%90",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E9%B8%A0%E5%B1%8B%E3%82%BF%E3%83%9E",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E6%98%BC%E5%AF%9D%E3%82%B7%E3%82%A2%E3%83%B3",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&title=%E5%8F%B0%E6%BC%ABColossal",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "manhuaren.com",
+      "detailUrl": "https://manhuaren.com/search?f=2&language=1&title=%E5%AF%9D%E5%A4%A2%E7%8C%AB",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "dm5.com",
+      "detailUrl": "https://dm5.com/search?language=1&page=1&title=%E6%98%BC%E5%AF%9D+",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: invalid public URL"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "d31d0ede79a214ce",
+      "language": "zh-Hans",
+      "title": "寝台鸠舍",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/qintaijiushe",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5098f8589beb1f87",
+      "language": "zh-Hans",
+      "title": "少女与枪械 美国现役军火篇",
+      "domain": "dm5.cn",
+      "detailUrl": "https://www.dm5.cn/m1869148/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5098f8589beb1f87",
+      "language": "zh-Hans",
+      "title": "少女与枪械 美国现役军火篇",
+      "domain": "bjshaoyaoju.bukeshiguang.com",
+      "detailUrl": "https://bjshaoyaoju.bukeshiguang.com/book-91764.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "SSLError: HTTPSConnectionPool(host='bjshaoyaoju.bukeshiguang.com', port=443): Max retries exceeded with url: /book-91764.html (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)')))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5098f8589beb1f87",
+      "language": "zh-Hans",
+      "title": "少女与枪械 美国现役军火篇",
+      "domain": "bcthh.com",
+      "detailUrl": "https://bcthh.com/Re-aiO/9E5",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "SSLError: HTTPSConnectionPool(host='bcthh.com', port=443): Max retries exceeded with url: /Re-aiO/9E5 (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1011)')))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "5098f8589beb1f87",
+      "language": "zh-Hans",
+      "title": "少女与枪械 美国现役军火篇",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/37006/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/37006/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fe8502d7290>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "m.kuaikanmanhua.com",
+      "detailUrl": "https://m.kuaikanmanhua.com/engine/90745_363",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "mkzhan.com",
+      "detailUrl": "https://www.mkzhan.com/113438/268018.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "m.happymh.com",
+      "detailUrl": "https://m.happymh.com/manga/xiaoshimeimingmingchaoqiangqueguofenshadiao",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "gaierror: [Errno -5] No address associated with hostname"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "m.dm5.com",
+      "detailUrl": "https://m.dm5.com/search?language=1&title=%E7%BA%A2%E5%A7%AC%EF%BC%88%E6%8E%A5%EF%BC%89%E5%B0%8F%E5%B8%88%E5%A6%B9",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "youtube.com",
+      "detailUrl": "https://youtube.com/watch?pp=0gcJCdgAo7VqN5tD&v=YzmN_At3Z_s",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "fanqienovel.com",
+      "detailUrl": "https://fanqienovel.com/keyword/7637926",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "youtube.com",
+      "detailUrl": "https://www.youtube.com/watch?v=Ly5PhoSUz3c",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "mkzhan.com",
+      "detailUrl": "https://www.mkzhan.com/216850/1048148.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "taptap.cn",
+      "detailUrl": "https://www.taptap.cn/moment/208159199689967199",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "mhua5.com",
+      "detailUrl": "https://www.mhua5.com/index.php/comic/xiaoshimei",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='www.mhua5.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "m.manhuagui.com",
+      "detailUrl": "https://m.manhuagui.com/comic/22536/",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='m.manhuagui.com', port=443): Max retries exceeded with url: /comic/22536/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='m.manhuagui.com', port=443) at 0x7fe858372930>, 'Connection to m.manhuagui.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "132fe7e8792b4d6f",
+      "language": "zh-Hans",
+      "title": "小师妹",
+      "domain": "37rc.com",
+      "detailUrl": "https://www.37rc.com/index.php/chapter/8245",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectTimeout: HTTPSConnectionPool(host='www.37rc.com', port=443): Max retries exceeded with url: /index.php/chapter/8245 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.37rc.com', port=443) at 0x7fe8502d78c0>, 'Connection to www.37rc.com timed out. (connect timeout=15)'))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "dm5.com",
+      "detailUrl": "https://www.dm5.com/manhua-wangbulederen/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "youtube.com",
+      "detailUrl": "https://www.youtube.com/watch?v=2NSA6knVpAA",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "books.com.tw",
+      "detailUrl": "https://www.books.com.tw/products/E050148833",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.books.com.tw/products/E050148833"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "open.spotify.com",
+      "detailUrl": "https://open.spotify.com/track/4bWaKubwsiAQcN1KADRYmx",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "leiling.org",
+      "detailUrl": "https://leiling.org/archives/14757",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "kkbox.com",
+      "detailUrl": "https://www.kkbox.com/tw/en/song/GrbvazDSk9ZkyTIMGW",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://www.kkbox.com/tw/en/song/GrbvazDSk9ZkyTIMGW"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "open.spotify.com",
+      "detailUrl": "https://open.spotify.com/track/71XGuG6sJhvGDhas3Ri7lU",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "music.apple.com",
+      "detailUrl": "https://music.apple.com/hk/song/%E5%BF%98%E4%B8%8D%E4%BA%86%E7%9A%84%E4%BA%BA/1822518769",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "music.apple.com",
+      "detailUrl": "https://music.apple.com/tw/song/%E5%BF%98%E4%B8%8D%E4%BA%86%E7%9A%84%E4%BA%BA/1822518769",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "hao123.com",
+      "detailUrl": "https://www.hao123.com/manhua/detail/30032",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "kalamhw.com",
+      "detailUrl": "https://www.kalamhw.com/comic/122442.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "kalamh.cc",
+      "detailUrl": "https://www.kalamh.cc/comics/121454.html",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "98cfad18c8c63564",
+      "language": "zh-Hans",
+      "title": "忘不了的人",
+      "domain": "open.spotify.com",
+      "detailUrl": "https://open.spotify.com/track/6RtdI5n5PlcZfaiAzEHKt2",
+      "status": "rejected",
+      "rejectionReasons": [
+        "no_chapters"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "63f16368d2b08f44",
+      "language": "zh-Hans",
+      "title": "层层惊悚",
+      "domain": "18fo.com",
+      "detailUrl": "https://18fo.com/18fo/ihfi/ficjfd/1.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://www.18fo.com/18fo/ihfi/ficjfd/1.html"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "63f16368d2b08f44",
+      "language": "zh-Hans",
+      "title": "层层惊悚",
+      "domain": "9mqz.com",
+      "detailUrl": "https://9mqz.com/chapter/1230/100997.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ConnectionError: HTTPSConnectionPool(host='9mqz.com', port=443): Max retries exceeded with url: /chapter/1230/100997.html (Caused by NewConnectionError(\"HTTPSConnection(host='9mqz.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "63f16368d2b08f44",
+      "language": "zh-Hans",
+      "title": "层层惊悚",
+      "domain": "xxim.cc",
+      "detailUrl": "https://www.xxim.cc/a36642.html",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 404 Client Error: Not Found for url: https://xxim.cc/a36642.html"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "ac.qq.com",
+      "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/654769",
+      "status": "rejected",
+      "rejectionReasons": [
+        "non_comic_source"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/20691",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "m.benbenmh.com",
+      "detailUrl": "https://m.benbenmh.com/manhua/96785",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "HTTPError: 403 Client Error: Forbidden for url: https://m.benbenmh.com/manhua/96785"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "mangaupdates.com",
+      "detailUrl": "https://www.mangaupdates.com/series/gpbje4g/you-don-t-decrypt-at-all-do-you",
+      "status": "rejected",
+      "rejectionReasons": [
+        "title_identity_mismatch"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "ciweimao.com",
+      "detailUrl": "https://www.ciweimao.com/book/100387121",
+      "status": "unreachable",
+      "rejectionReasons": [
+        "ValueError: redirect_to_another_site"
+      ],
+      "selectionReasons": [
+        "title_identity_mismatch",
+        "three_chapter_readability_gate_failed"
+      ]
+    },
+    {
+      "workId": "fa12de4fbd0eeaaa",
+      "language": "zh-Hans",
+      "title": "您完全不解密是吗？",
+      "domain": "kuaikanmanhua.com",
+      "detailUrl": "https://www.kuaikanmanhua.com/web/topic/20691/",
+      "status": "rejected",
+      "rejectionReasons": [
+        "missing_or_repeated_image_bytes",
+        "chapter_identity_or_content_variation_gate_failed"
       ],
       "selectionReasons": [
         "title_identity_mismatch",
