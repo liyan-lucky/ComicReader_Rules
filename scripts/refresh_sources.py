@@ -137,6 +137,7 @@ def main():
                           routeRebind=check.get('routeRebind'),
                           imageCounts=[x.get("imageCount",0)for x in check.get("samples",[])],
                           order=check.get('chapterOrder',{}),
+                          bonusPanels=len(check.get('chapterOrder',{}).get('terminalBonus',{}).get('panelHashes',[])),
                           imageErrors=[x.get("imageErrors",[])for x in check.get("samples",[])],
                           proofCounts=[len(x.get('panelHashes',[]))for x in check.get('samples',[])])
             print(json.dumps(evidence,ensure_ascii=False),file=out,flush=True)

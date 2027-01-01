@@ -450,10 +450,15 @@ def audit(s,work,url):
         original_chapter_count=len(ch); latest_probe=None; latest_index=len(ch)-1
         probe_range=list(range(len(ch)-1,max(-1,len(ch)-21),-1))
         images_for_latest={}
+        bonus=None
+        bonus_urls=[]
+        bonus_page={}
         def probe_chapter(probe_index):
             chapter_title,chapter_url=ch[probe_index]
             try:
                 chapter_body=fetch(s,chapter_url,url,retries=1); found=images(chapter_body,chapter_url)
+                if probe_index==len(ch)-1 and chapter_title=='特典' and host(chapter_url)==reader.ROUTE_HOST:
+                    bonus_page[chapter_url]=chapter_body
             except requests.exceptions.HTTPError as ex:
                 if ex.response is not None and ex.response.status_code in (403,429):
                     raise
@@ -476,7 +481,18 @@ def audit(s,work,url):
                         latest_probe = (probe, found_set)
                 if latest_probe is not None and latest_probe[0]['readable']:
                     break
+        # A separate supplement is not a substitute for the latest regular
+        # episode. Keep the three standard probes intact and require a fourth
+        # proof covering every panel in the original trailing special.
+        if bonus_page and latest_index==len(ch)-2 and len(ch)>=4 and latest_probe and latest_probe[0]['readable']:
+            final_url=ch[-1][1]
+            bonus_urls=images_for_latest.get(final_url,[])
+            bonus=reader.full_bonus_proof(s,final_url,bonus_page[final_url],bonus_urls,MIN_IMAGES)
+            if bonus:
+                bonus_chapter=ch[-1]
+                ch=ch[:-1]
         inaccessible_tail=max(0,original_chapter_count-latest_index-1) if latest_probe and latest_probe[0]['readable'] else 0
+        if bonus:inaccessible_tail=0
         if inaccessible_tail: ch=ch[:latest_index+1]
         indexes=[0,len(ch)//2,len(ch)-1]; positions=['first','middle','latest']; samples=[]; image_sets=[]
         for pos,index in zip(positions,indexes):
@@ -509,6 +525,12 @@ def audit(s,work,url):
         true_panels=all(len(group)>=2 for group in panel_sets) and all(
             group-other for i,group in enumerate(panel_sets) for j,other in enumerate(panel_sets) if i!=j)
         readable=true_panels and all(x['readable'] for x in samples) and distinct_chapters and content_varies
+        if bonus:
+            if any(set(bonus_urls)&group for group in image_sets) or any(set(bonus['panelHashes'])&group for group in panel_sets):
+                readable=False
+            else:
+                order_audit['terminalBonus']=bonus
+                ch.append(bonus_chapter)
         ok=readable and order_audit['complete']
         reasons=[]
         if not true_panels: reasons.append('missing_or_repeated_image_bytes')

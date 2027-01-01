@@ -78,7 +78,7 @@ def episode_catalog(doc, url, fetch_page, limit=80):
     return [episodes[n] for n in sorted(episodes)]
 
 
-def route_pages(doc, url):
+def route_pages(doc, url, *, terminal_bonus=False):
     if site(url)!=ROUTE_HOST or not urlsplit(url).path.startswith('/read/'):
         return []
     for script in doc.select('script[type="application/json"]'):
@@ -93,6 +93,15 @@ def route_pages(doc, url):
             if not isinstance(row,dict) or 'currentChapterName' not in row:
                 continue
             ref = row.get('pages')
+            if terminal_bonus:
+                # Only a final, explicitly named public supplement in the site's own manifest.
+                title_ref=row.get('currentChapterName')
+                next_ref=row.get('nextChapter')
+                if (type(title_ref) is not int or not 0<=title_ref<len(values)
+                        or values[title_ref]!='特典' or 'nextChapter' not in row
+                        or type(next_ref) is not int or not 0<=next_ref<len(values)
+                        or values[next_ref] is not None):
+                    return []
             if type(ref) is not int or not 0 <= ref < len(values):
                 continue
             pages=values[ref]
@@ -103,8 +112,22 @@ def route_pages(doc, url):
             urls=[values[n] for n in pages]
             if all(isinstance(u,str) and u.startswith('https://') and
                    site(u) in {ROUTE_HOST, 'cdn.'+ROUTE_HOST} for u in urls):
+                if terminal_bonus and len(set(urls))!=len(urls):return []
                 return list(dict.fromkeys(urls))
     return []
+
+
+def full_bonus_proof(session, url, body, panels, minimum):
+    """Prove every page of a short publisher-declared bonus, never a partial main chapter."""
+    from bs4 import BeautifulSoup
+    if not max(4,(minimum+1)//2)<=len(panels)<minimum or len(panels)>12:return None
+    if route_pages(BeautifulSoup(body,'lxml'),url,terminal_bonus=True)!=panels:return None
+    hashes=[]
+    for panel in panels:
+        digest=image_digest(session,panel,url)
+        if digest in hashes:return None
+        hashes.append(digest)
+    return {'chapterUrl':url,'title':'特典','manifestCount':len(panels),'panelHashes':hashes}
 
 
 def require_public(url):

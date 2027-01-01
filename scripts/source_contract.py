@@ -1,4 +1,5 @@
 """Shared release-side replay checks; deliberately dependency free."""
+import re
 from urllib.parse import urlparse
 
 POLICY_VERSION='readability-v5'
@@ -26,7 +27,25 @@ def valid_audit(item: dict, min_images: int = 8) -> bool:
                 or len(s["panelHashes"])!=2 or any(not isinstance(d,str) or len(d)!=64 for d in s["panelHashes"])
                 for s in samples if isinstance(s,dict)) or len(positions)!=3:
             return False
-        expected=[chapter_urls[0],chapter_urls[len(chapter_urls)//2],chapter_urls[-1]]
+        regular=chapter_urls
+        extra=item['chapterOrder'].get('terminalBonus')
+        if extra is not None:
+            from reader_evidence import ROUTE_HOST,site
+            if (not isinstance(extra,dict) or len(chapters)<4 or site(item.get('detailUrl',''))!=ROUTE_HOST
+                    or site(chapter_urls[-1])!=ROUTE_HOST or not urlparse(chapter_urls[-1]).path.startswith('/read/')
+                    or not chapter_urls[-1].startswith('https://') or chapters[-1].get('title')!='特典'
+                    or extra.get('title')!='特典' or len(set(chapter_urls))!=len(chapter_urls)
+                    or extra.get('chapterUrl')!=chapter_urls[-1] or item['chapterOrder'].get('inaccessibleTailSkipped')!=0):
+                return False
+            count=extra.get('manifestCount')
+            hashes=extra.get('panelHashes')
+            if (type(count)!=int or not max(4,(min_images+1)//2)<=count<min_images or count>12
+                    or not isinstance(hashes,list) or len(hashes)!=count
+                    or not all(isinstance(h,str) and re.fullmatch(r'[0-9a-f]{64}',h) for h in hashes)
+                    or len(set(hashes))!=count or any(set(hashes).intersection(sample['panelHashes']) for sample in samples)):
+                return False
+            regular=chapter_urls[:-1]
+        expected=[regular[0],regular[len(regular)//2],regular[-1]]
         actual={sample.get("position"):sample.get("chapterUrl") for sample in samples}
         if [actual.get(label)for label in ("first","middle","latest")]!=expected:
             return False

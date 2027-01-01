@@ -138,6 +138,36 @@ def proof():
             for i,(pos,c) in enumerate(zip(("first","middle","latest"),ch))])
 
 
+def test_short_bonus_needs_every_public_page_in_addition_to_three_regular_probes(monkeypatch):
+    base='https://'+reader.ROUTE_HOST
+    url=base+'/read/9/特典'
+    panels=[base+'/p/'+str(i)+'.webp'for i in range(7)]
+    def body(name='特典',after=None,ordered=panels):
+        state=[{'currentChapterName':1,'nextChapter':2,'pages':3},name,after,list(range(4,4+len(ordered))),*ordered]
+        return '<script type="application/json">'+json.dumps(state)+'</script>'
+    hashes=[f'{n+12:064x}'for n in range(len(panels))]
+    decode=Mock(side_effect=hashes)
+    monkeypatch.setattr(reader,'image_digest',decode)
+    bonus=reader.full_bonus_proof(Mock(),url,body(),panels,8)
+    assert bonus['panelHashes']==hashes and decode.call_count==7
+    for bad in (body('第27话'),body(after=2),body(ordered=panels[::-1]),body(ordered=panels+[panels[0]])):
+        assert not reader.full_bonus_proof(Mock(),url,bad,panels,8)
+    data=proof()
+    data.update(domain=reader.ROUTE_HOST,detailUrl=base+'/comic/7',chapterCount=4)
+    data['chapters'].append({'title':'特典','url':url})
+    data['chapterOrder'].update(terminalBonus=bonus,inaccessibleTailSkipped=0)
+    assert valid_audit(data)
+    for change in (dict(manifestCount=8),dict(panelHashes=hashes[:-1]),
+                   dict(panelHashes=[hashes[0]]*7),dict(chapterUrl=base+'/read/other/特典'),
+                   dict(panelHashes=[data['samples'][0]['panelHashes'][0]]+hashes[1:])):
+        broken={**data,'chapterOrder':{**data['chapterOrder'],'terminalBonus':{**bonus,**change}}}
+        assert not valid_audit(broken)
+    data['samples'][2]['imageCount']=7
+    assert not valid_audit(data)
+    monkeypatch.setattr(reader,'image_digest',Mock(return_value=hashes[0]))
+    assert not reader.full_bonus_proof(Mock(),url,body(),panels,8)
+
+
 def test_legacy_evidence_preserved_but_fresh_checks_need_bytes(tmp_path):
     data=proof()
     assert search.eligible(data)
